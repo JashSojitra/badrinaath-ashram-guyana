@@ -11,7 +11,7 @@ export default function RequestForm() {
       <label htmlFor="note" className={label}>
         What will you help with?
       </label>
-      <p className={hint}>For example: &quot;Gauri, I post the class flyers&quot;.</p>
+      <p className={hint}>For example: &quot;I post the class flyers&quot;.</p>
       <textarea id="note" name="note" maxLength={500} rows={3} className={input} />
       <button disabled={pending} className={`${btn} btn-ink mt-4`}>
         {pending ? "Sending" : "Send request"}

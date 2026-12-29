@@ -20,7 +20,7 @@ const icons = {
 const contacts: { title: string; icon: keyof typeof icons | "whatsapp"; text: string; href?: string; note?: string }[] = [
   { title: "Where", icon: "pin", text: settings.address, href: settings.mapsUrl },
   { title: "Darshan", icon: "trishul", text: settings.darshan },
-  { title: "Call or WhatsApp", icon: "whatsapp", text: settings.phone, href: settings.whatsapp, note: "Gauri Dhanrajh" },
+  { title: "Call or WhatsApp", icon: "whatsapp", text: settings.phone, href: settings.whatsapp },
   { title: "Admissions", icon: "cap", text: settings.admissions.phone, href: settings.admissions.whatsapp, note: `${settings.admissions.name}, on WhatsApp` },
   { title: "Call in Guyana", icon: "phone", text: settings.localPhone, href: settings.localPhoneHref },
   { title: "Email", icon: "mail", text: settings.email, href: `mailto:${settings.email}` },

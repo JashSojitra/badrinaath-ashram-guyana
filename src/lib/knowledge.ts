@@ -70,7 +70,7 @@ export async function autoEntries(): Promise<AutoEntry[]> {
 
   add("about:name", "About the ashram", settings.fullName, "A tuition-free school that trains pandits and musicians at Spring Garden on the Essequibo Coast of Guyana, and home of the 50 ft murti of Bhagwan Shiva.");
   add("about:address", "About the ashram", "Address", settings.address);
-  add("about:contact", "About the ashram", "Phone, WhatsApp and email", `Call or WhatsApp Gauri Dhanrajh: ${settings.phone}. In Guyana: ${settings.localPhone}. Email: ${settings.email}. Admissions coordinator: ${settings.admissions.name}, WhatsApp ${settings.admissions.phone}.`);
+  add("about:contact", "About the ashram", "Phone, WhatsApp and email", `Call or WhatsApp: ${settings.phone}. In Guyana: ${settings.localPhone}. Email: ${settings.email}. Admissions coordinator: ${settings.admissions.name}, WhatsApp ${settings.admissions.phone}.`);
   add("about:darshan", "About the ashram", "Darshan", `${settings.darshan}. No booking needed.`);
   add("about:instagram", "About the ashram", "Updates", `News and dates are shared on Instagram: ${settings.social.instagram}`);
   add("about:history", "About the ashram", "History", HISTORY);

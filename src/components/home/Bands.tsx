@@ -101,7 +101,7 @@ export function ApplyBand() {
           <p className="t-lede mt-4 max-w-[34rem] text-ivory/85">Students join on an ongoing basis. The form takes a few minutes, and if you can&apos;t complete it, send a WhatsApp message instead.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={settings.applicationForm} target="_blank" rel="noreferrer" className="btn btn-gold">Fill out the application</a>
-            <a href={settings.whatsapp} target="_blank" rel="noreferrer" className="btn bg-ivory text-ink hover:bg-sand">WhatsApp Gauri Dhanrajh</a>
+            <a href={settings.whatsapp} target="_blank" rel="noreferrer" className="btn bg-ivory text-ink hover:bg-sand">Message us on WhatsApp</a>
           </div>
         </div>
       </div>

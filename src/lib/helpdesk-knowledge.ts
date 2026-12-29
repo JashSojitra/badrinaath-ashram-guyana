@@ -20,7 +20,7 @@ export function mandirKnowledge(live?: { events: WhatsOnItem[]; announcements: W
     "A tuition-free school that trains pandits and musicians, and home of the 50 ft murti of Bhagwan Shiva.",
     `Address: ${settings.address}`,
     `Darshan of Bhagwan Shiva: ${settings.darshan}.`,
-    `Call or WhatsApp: ${settings.phone} (Gauri Dhanrajh). In Guyana: ${settings.localPhone}. Email: ${settings.email}`,
+    `Call or WhatsApp: ${settings.phone}. In Guyana: ${settings.localPhone}. Email: ${settings.email}`,
     `Admissions coordinator: ${settings.admissions.name}, WhatsApp ${settings.admissions.phone}`,
     `Instagram: ${settings.social.instagram}`,
     `Sister mandir in Canada: ${settings.brampton.name}, ${settings.brampton.url}`,
