@@ -31,7 +31,7 @@ function Card({ it, i, onOpen }: { it: WhatsOnItem; i: number; onOpen: () => voi
       style={{ width: `calc(var(--row-h) * ${r})` }}
     >
       <button type="button" onClick={onOpen} className="group block w-full text-left" aria-label={`Open ${it.title}`}>
-        <span className="relative block overflow-hidden rounded-[1.3rem] bg-sand shadow-[0_1px_0_rgba(59,42,34,.06)] ring-1 ring-ink/[0.06] transition-[transform,box-shadow] duration-500 ease-[var(--ease-river)] group-hover:-translate-y-1.5 group-hover:shadow-[0_22px_50px_-18px_rgba(12,36,51,.45)]" style={{ height: "var(--row-h)" }}>
+        <span className="relative block overflow-hidden rounded-[1.3rem] bg-sand shadow-[0_1px_0_rgba(31,17,21,.06)] ring-1 ring-ink/[0.06] transition-[transform,box-shadow] duration-500 ease-[var(--ease-river)] group-hover:-translate-y-1.5 group-hover:shadow-[0_22px_50px_-18px_rgba(74,5,20,.45)]" style={{ height: "var(--row-h)" }}>
           {!fits && <Image src={it.image} alt="" fill sizes="12px" className="scale-125 object-cover opacity-70" aria-hidden />}
           <Image
             src={it.image}
@@ -40,7 +40,7 @@ function Card({ it, i, onOpen }: { it: WhatsOnItem; i: number; onOpen: () => voi
             sizes="(min-width: 768px) 30vw, 70vw"
             className={`transition-transform duration-[1.1s] ease-[var(--ease-river)] group-hover:scale-[1.04] ${fits ? "object-cover" : "object-contain"}`}
           />
-          {it.tag && <span className="absolute left-3 top-3 rounded-full bg-ivory/95 px-2.5 py-1 text-sm font-bold text-ink shadow-[0_2px_8px_-2px_rgba(12,36,51,.35)]">{it.tag}</span>}
+          {it.tag && <span className="absolute left-3 top-3 rounded-full bg-ivory/95 px-2.5 py-1 text-sm font-bold text-ink shadow-[0_2px_8px_-2px_rgba(74,5,20,.35)]">{it.tag}</span>}
           <span className="absolute bottom-3 right-3 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-ink text-ivory opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100" aria-hidden>
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <path d="M15 4h5v5M20 4l-7 7M9 20H4v-5M4 20l7-7" />
@@ -112,7 +112,7 @@ function Row({ id, title, hint, items, more, solo = false, onOpen }: { id: strin
       <ul
         ref={track}
         data-lenis-prevent-horizontal
-        className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain md:snap-proximity scroll-pl-12 pb-3 pl-12 pr-5 [--row-h:290px] [scrollbar-width:none] md:scroll-pl-[max(6rem,calc((100vw-88rem)/2+6rem))] md:pl-[max(6rem,calc((100vw-88rem)/2+6rem))] md:[--row-h:360px] [&::-webkit-scrollbar]:hidden"
+        className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain md:snap-proximity scroll-pl-5 pb-3 pl-5 pr-5 [--row-h:290px] [scrollbar-width:none] md:scroll-pl-[max(2rem,calc((100vw-88rem)/2+2rem))] md:pl-[max(2rem,calc((100vw-88rem)/2+2rem))] md:[--row-h:360px] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((it, i) => (
           <Card key={it.title} it={it} i={i} onOpen={() => onOpen(i)} />
@@ -121,7 +121,7 @@ function Row({ id, title, hint, items, more, solo = false, onOpen }: { id: strin
       </ul>
       <div className={`${wrapCls} mt-3`}>
         <div className="h-[3px] overflow-hidden rounded-full bg-ink/[0.08]">
-          <motion.div className="h-full origin-left rounded-full bg-gradient-to-r from-ganga via-gold to-leaf" style={{ scaleX: progress }} />
+          <motion.div className="h-full origin-left rounded-full bg-gradient-to-r from-terra-deep to-gold" style={{ scaleX: progress }} />
         </div>
       </div>
     </div>
@@ -286,7 +286,7 @@ export default function WhatsOn({
   return (
     <section id={id} aria-labelledby={`${id}-head`} className={`scroll-mt-20 overflow-hidden bg-ivory pb-20 pt-12 md:pb-28 md:pt-16 ${className}`}>
       <div className={wrapCls}>
-        <h2 data-sangam id={`${id}-head`} className="font-display t-1 max-w-[16ch]">
+        <h2 id={`${id}-head`} className="font-display t-1 max-w-[16ch]">
           {heading}
         </h2>
       </div>

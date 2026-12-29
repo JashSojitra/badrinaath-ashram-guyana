@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces/full.css";
+import "@fontsource/marcellus/latin-400.css";
+import "@fontsource/cinzel/latin-800.css";
 import "@fontsource/mukta/latin-400.css";
 import "@fontsource/mukta/latin-500.css";
 import "@fontsource/mukta/latin-600.css";
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c2433",
+  themeColor: "#930321",
 };
 
 const jsonLd = {
@@ -66,11 +67,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] btn btn-gold">
           Skip to content
         </a>
-        {/* shared temple-arch clip path, in object bounding box units so it fits any element */}
+        {/* shared round-arch clip path, after the ashram's own windows, in object bounding box units so it fits any element */}
         <svg width="0" height="0" aria-hidden className="absolute">
           <defs>
             <clipPath id="arch-clip" clipPathUnits="objectBoundingBox">
-              <path d="M0,1 L0,0.34 C0,0.2 0.12,0.12 0.26,0.08 C0.38,0.05 0.45,0.035 0.5,0 C0.55,0.035 0.62,0.05 0.74,0.08 C0.88,0.12 1,0.2 1,0.34 L1,1 Z" />
+              <path d="M0,1 L0,0.4 C0,0.18 0.22,0 0.5,0 C0.78,0 1,0.18 1,0.4 L1,1 Z" />
             </clipPath>
           </defs>
         </svg>

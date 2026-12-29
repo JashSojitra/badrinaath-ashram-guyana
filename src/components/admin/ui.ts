@@ -1,5 +1,5 @@
 // Shared class names for the admin dashboard, so every form and panel looks the same.
-export const card = "rounded-2xl bg-white p-5 ring-1 ring-ink/10 shadow-[0_10px_30px_-22px_rgba(12,36,51,.45)] sm:p-6";
+export const card = "rounded-2xl bg-white p-5 ring-1 ring-ink/10 shadow-[0_10px_30px_-22px_rgba(74,5,20,.45)] sm:p-6";
 export const label = "block text-sm font-semibold text-ink";
 export const hint = "mt-1 text-sm text-ink/60";
 export const input =

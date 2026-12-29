@@ -142,7 +142,7 @@ export default function StoryForm({ story, festivals, defaultFestival, canDelete
         )}
       </section>
 
-      <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center gap-3 rounded-2xl bg-ivory/95 px-4 py-3 shadow-[0_-10px_30px_-20px_rgba(12,36,51,.5)] ring-1 ring-ink/10">
+      <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center gap-3 rounded-2xl bg-ivory/95 px-4 py-3 shadow-[0_-10px_30px_-20px_rgba(74,5,20,.5)] ring-1 ring-ink/10">
         <label className="flex items-center gap-2 font-semibold">
           <input type="checkbox" name="published" checked={published} onChange={(e) => setPublished(e.target.checked)} className="h-5 w-5 accent-[var(--color-terra)]" />
           Published on the site

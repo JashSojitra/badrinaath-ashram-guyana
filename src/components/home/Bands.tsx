@@ -24,8 +24,12 @@ export function HanumanBand({ page = false }: { page?: boolean }) {
   return (
     <section aria-labelledby="hanuman" className="bg-ivory py-24 md:py-32">
       <div className={`${wrapCls} grid gap-10 md:grid-cols-12 md:items-center`}>
-        <div className="relative aspect-square w-full overflow-hidden rounded-full ring-8 ring-gold/25 max-md:mx-auto max-md:max-w-[340px] md:col-span-5">
-          <Image src="/img/p/hanuman.webp" alt="Murti of Hanuman Ji" fill sizes="(min-width: 768px) 38vw, 340px" className="object-cover object-[60%_50%]" />
+        <div className="relative mx-auto aspect-square w-full max-w-[340px] md:col-span-5 md:max-w-none">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/ring.svg" alt="" className="ring-turn absolute inset-0 h-full w-full" />
+          <div className="absolute inset-[14.5%] overflow-hidden rounded-full">
+            <Image src="/img/p/hanuman.webp" alt="Murti of Hanuman Ji" fill sizes="(min-width: 768px) 30vw, 260px" className="object-cover object-[60%_50%]" />
+          </div>
         </div>
         <div className="md:col-span-6 md:col-start-7">
           <SectionHead id="hanuman" title="Mandirs Chant Together at Hanuman Jayanti" lede="Each spring, mandirs come to Spring Garden to present the Hanuman Chalisa in competition." />
@@ -92,12 +96,12 @@ export function ApplyBand() {
   return (
     <section aria-labelledby="apply-band" className="bg-ivory pb-24 md:pb-32">
       <div className={wrapCls}>
-        <div className="relative overflow-hidden rounded-[2rem] bg-gold p-8 md:p-14">
-          <h2 id="apply-band" data-sangam className="font-display t-1 max-w-[15ch]">Applications Are Open All Year</h2>
-          <p className="t-lede mt-4 max-w-[34rem] text-ink/85">Students join on an ongoing basis. The form takes a few minutes, and if you can&apos;t complete it, send a WhatsApp message instead.</p>
+        <div className="relative overflow-hidden rounded-[2rem] bg-terra-deep p-8 text-ivory md:p-14">
+          <h2 id="apply-band" className="font-display t-1 max-w-[15ch]">Applications Are Open All Year</h2>
+          <p className="t-lede mt-4 max-w-[34rem] text-ivory/85">Students join on an ongoing basis. The form takes a few minutes, and if you can&apos;t complete it, send a WhatsApp message instead.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={settings.applicationForm} target="_blank" rel="noreferrer" className="btn btn-ink">Fill out the application</a>
-            <a href={settings.whatsapp} target="_blank" rel="noreferrer" className="btn bg-ivory hover:bg-white">WhatsApp Gauri Dhanrajh</a>
+            <a href={settings.applicationForm} target="_blank" rel="noreferrer" className="btn btn-gold">Fill out the application</a>
+            <a href={settings.whatsapp} target="_blank" rel="noreferrer" className="btn bg-ivory text-ink hover:bg-sand">WhatsApp Gauri Dhanrajh</a>
           </div>
         </div>
       </div>

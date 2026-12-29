@@ -48,7 +48,7 @@ export default function SectionHead({
   );
 
   return (
-    <div ref={ref} data-sangam id={id} className="scroll-mt-24">
+    <div ref={ref} id={id} className="scroll-mt-24">
       <h2 className={`font-display t-1 max-w-[16ch] ${light ? "text-ivory" : "text-ink"}`} aria-label={title}>
         {title.split(" ").map((word, i) => (
           <span key={i} aria-hidden className="w inline-block overflow-hidden pb-[0.08em] align-bottom">

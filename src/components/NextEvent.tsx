@@ -137,7 +137,7 @@ export function NextEventCard({ specials }: { specials: Special[] }) {
   return (
     <Link
       href="/events"
-      className="group mt-6 flex items-center gap-4 rounded-2xl bg-night px-5 py-4 text-ivory shadow-[0_18px_40px_-28px_rgba(12,36,51,.8)] transition-transform hover:-translate-y-0.5"
+      className="group mt-6 flex items-center gap-4 rounded-2xl bg-night px-5 py-4 text-ivory shadow-[0_18px_40px_-28px_rgba(74,5,20,.8)] transition-transform hover:-translate-y-0.5"
       aria-live="polite"
     >
       <Bell ring={n.start - n.now < 3 * 36e5} />

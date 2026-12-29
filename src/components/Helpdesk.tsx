@@ -146,7 +146,7 @@ export default function Helpdesk({ live }: { live?: { events: WhatsOnItem[]; cla
         whileTap={{ scale: 0.94 }}
         initial={false}
         animate={hidden ? { opacity: 0, y: 16, pointerEvents: "none" } : { opacity: 1, y: 0, pointerEvents: "auto" }}
-        className="group fixed bottom-24 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-ink text-ivory shadow-[0_12px_30px_-8px_rgba(12,36,51,.55)] transition-colors hover:bg-terra-deep md:bottom-8 md:right-8"
+        className="group fixed bottom-24 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-ink text-ivory shadow-[0_12px_30px_-8px_rgba(74,5,20,.55)] transition-colors hover:bg-terra-deep md:bottom-8 md:right-8"
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 10.5h7M8.5 14h4.5" />}
@@ -168,7 +168,7 @@ export default function Helpdesk({ live }: { live?: { events: WhatsOnItem[]; cla
             <motion.div
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-              className="relative rounded-2xl rounded-br-md bg-ivory p-4 pr-9 text-ink shadow-[0_18px_44px_-14px_rgba(12,36,51,.5)] ring-1 ring-ink/10"
+              className="relative rounded-2xl rounded-br-md bg-ivory p-4 pr-9 text-ink shadow-[0_18px_44px_-14px_rgba(74,5,20,.5)] ring-1 ring-ink/10"
             >
               <button
                 type="button"
@@ -224,7 +224,7 @@ export default function Helpdesk({ live }: { live?: { events: WhatsOnItem[]; cla
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
-            className="fixed inset-x-3 bottom-[9.6rem] z-50 flex max-h-[min(68svh,560px)] origin-bottom-right flex-col overflow-hidden rounded-[1.6rem] bg-ivory text-ink shadow-[0_30px_80px_-20px_rgba(12,36,51,.55)] ring-1 ring-ink/10 md:inset-x-auto md:bottom-24 md:right-8 md:w-[400px] md:max-h-[min(72vh,620px)]"
+            className="fixed inset-x-3 bottom-[9.6rem] z-50 flex max-h-[min(68svh,560px)] origin-bottom-right flex-col overflow-hidden rounded-[1.6rem] bg-ivory text-ink shadow-[0_30px_80px_-20px_rgba(74,5,20,.55)] ring-1 ring-ink/10 md:inset-x-auto md:bottom-24 md:right-8 md:w-[400px] md:max-h-[min(72vh,620px)]"
           >
             <header className="bg-night px-5 pb-3 pt-4 text-ivory">
               <div className="flex items-center gap-3">

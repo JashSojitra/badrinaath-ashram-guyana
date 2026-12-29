@@ -44,7 +44,7 @@ const items = [
 export default function MobileDock() {
   return (
     <nav data-chrome aria-label="Quick actions" className="fixed inset-x-3 bottom-3 z-40 md:hidden">
-      <ul className="grid grid-cols-4 gap-1 rounded-[1.4rem] bg-night/92 p-1.5 shadow-[0_12px_40px_rgb(12_36_51/0.35)] backdrop-blur-md">
+      <ul className="grid grid-cols-4 gap-1 rounded-[1.4rem] bg-night/92 p-1.5 shadow-[0_12px_40px_rgb(74_5_20/0.35)] backdrop-blur-md">
         {items.map((it) => {
           const cls = `flex flex-col items-center gap-0.5 rounded-[1rem] py-2 text-sm font-semibold transition-colors active:scale-95 ${it.gold ? "bg-gold text-ink" : "text-ivory/90 hover:bg-white/10"}`;
           return (

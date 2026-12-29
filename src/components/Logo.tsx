@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 /** The logo always goes home, to the very top (and from the home page, glides back up). */
-export default function Logo({ light = false }: { light?: boolean }) {
+export default function Logo() {
   const pathname = usePathname();
   const toTop = (e: React.MouseEvent) => {
     if (pathname !== "/") return; // other pages: the new page opens at the top by itself
@@ -17,16 +17,16 @@ export default function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" onClick={toTop} className="group flex items-center gap-3" aria-label="Badrinaath Ashram, home">
       <Image
-        src={light ? "/img/seal-white.png" : "/img/seal-colour.png"}
+        src="/img/seal-colour.png"
         alt=""
         width={56}
         height={56}
         priority
-        className="h-12 w-auto transition-transform duration-700 ease-[var(--ease-river)] group-hover:rotate-[20deg]"
+        className="h-14 w-auto transition-transform duration-700 ease-[var(--ease-river)] group-hover:rotate-[20deg]"
       />
-      <span className={`font-display leading-none ${light ? "text-ivory" : "text-ink"}`}>
-        <span className="block whitespace-nowrap text-lg font-medium sm:text-xl">Badrinaath</span>
-        <span className="block text-sm opacity-75">Ashram</span>
+      <span className="font-logo leading-none">
+        <span className="block whitespace-nowrap text-[1.15rem] text-terra-deep sm:text-[1.35rem]">Badrinaath</span>
+        <span className="mt-1 block text-[0.8rem] text-[#b9540f] sm:text-[0.9rem]">Ashram</span>
       </span>
     </Link>
   );

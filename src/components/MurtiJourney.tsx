@@ -22,7 +22,7 @@ function Stage({ active }: { active: number }) {
           step.photos.map((ph, k) => (
             <motion.figure
               key={`${step.year}-${ph.src}`}
-              className={`absolute overflow-hidden rounded-[1.6rem] bg-sand shadow-[0_30px_60px_-25px_rgba(12,36,51,.55)] ring-4 ring-ivory ${step.photos.length > 1 ? (k === 0 ? "left-0 top-0 h-[78%] w-[72%]" : "bottom-0 right-0 h-[62%] w-[58%]") : "inset-0"}`}
+              className={`absolute overflow-hidden rounded-[1.6rem] bg-sand shadow-[0_30px_60px_-25px_rgba(74,5,20,.55)] ring-4 ring-ivory ${step.photos.length > 1 ? (k === 0 ? "left-0 top-0 h-[78%] w-[72%]" : "bottom-0 right-0 h-[62%] w-[58%]") : "inset-0"}`}
               initial={{ opacity: 0, scale: 0.8, rotate: k === 0 ? -6 : 6, y: 40 }}
               animate={{ opacity: 1, scale: 1, rotate: k === 0 ? -2 : 3, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: -30, transition: { duration: 0.25 } }}

@@ -131,7 +131,7 @@ export default function PopupForm({ popup }: { popup: PopupRow | null }) {
       </div>
       <aside className="lg:sticky lg:top-10 lg:self-start">
         <p className="text-sm font-semibold text-ink/60">What visitors see</p>
-        <div className="mt-2 overflow-hidden rounded-[1.4rem] bg-ivory shadow-[0_24px_50px_-28px_rgba(12,36,51,.7)] ring-1 ring-ink/10">
+        <div className="mt-2 overflow-hidden rounded-[1.4rem] bg-ivory shadow-[0_24px_50px_-28px_rgba(74,5,20,.7)] ring-1 ring-ink/10">
           {src && (
             <div className="relative aspect-square bg-night">
               <Image src={src} alt="" fill sizes="352px" className="object-contain" />

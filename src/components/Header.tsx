@@ -10,42 +10,18 @@ import { nav, settings } from "@/content/site";
 
 export default function Header() {
   const pathname = usePathname();
-  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-  // every page opens on a dark band, so the header starts transparent everywhere
-  const darkTop = true;
-
-  // The header stays put. It only eases from transparent to solid once you're past the opening band,
-  // with a gap between the two thresholds so it can't flicker back and forth on small scrolls.
-  useEffect(() => {
-    let isSolid = false;
-    const onScroll = () => {
-      const y = window.scrollY;
-      const at = pathname === "/" ? (document.querySelector<HTMLElement>("[data-opening]")?.offsetHeight ?? window.innerHeight) - 90 : window.innerHeight * 0.55;
-      const next = isSolid ? y > at - 60 : y > at + 20;
-      if (next !== isSolid) {
-        isSolid = next;
-        setSolid(next || !darkTop);
-      }
-    };
-    setSolid(!darkTop);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [darkTop, pathname]);
 
   useEffect(() => setOpen(false), [pathname]);
-
-  const light = !solid;
 
   return (
     <>
       <header
         data-chrome
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-river)] ${solid ? "header-solid bg-ivory/85 shadow-[0_1px_0_rgb(59_42_34/0.08)] backdrop-blur-md" : "bg-transparent"} ${light ? "on-night" : ""}`}
+        className="fixed inset-x-0 top-0 z-50 bg-ivory shadow-[0_1px_0_rgb(147_3_33/0.14)]"
       >
         <div className="mx-auto flex h-[72px] max-w-[88rem] items-center justify-between gap-6 px-5 md:px-8">
-          <Logo light={light} />
+          <Logo />
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
@@ -57,22 +33,20 @@ export default function Header() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={`relative isolate block whitespace-nowrap rounded-full px-2 py-2 text-[15px] font-semibold transition-colors xl:px-3 xl:text-base ${
-                      light ? (active ? "text-ink" : "text-ivory/90 hover:text-gold") : active ? "text-ivory" : "text-ink/85 hover:text-terra-deep"
+                      active ? "text-ivory" : "text-ink/85 hover:text-terra-deep"
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="nav-active"
-                        className={`absolute inset-0 -z-10 rounded-full ${light ? "bg-ivory" : "bg-ink"}`}
+                        className={`absolute inset-0 -z-10 rounded-full bg-terra-deep`}
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
                     {item.label}
                   </Link>
                   <span
-                    className={`pointer-events-none absolute left-1/2 top-full w-max -translate-x-1/2 translate-y-1 rounded-md px-2.5 py-1 text-xs opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 ${
-                      light ? "bg-ivory text-ink" : "bg-ink text-ivory"
-                    }`}
+                    className={`pointer-events-none absolute left-1/2 top-full w-max -translate-x-1/2 translate-y-1 rounded-md px-2.5 py-1 text-xs opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 bg-ink text-ivory`}
                   >
                     {item.hint}
                   </span>
@@ -94,7 +68,7 @@ export default function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((o) => !o)}
-              className={`ml-1 grid h-11 w-11 place-items-center rounded-full lg:hidden ${light && !open ? "text-ivory" : "text-ink"}`}
+              className={`ml-1 grid h-11 w-11 place-items-center rounded-full lg:hidden text-ink`}
             >
               <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
               <span className="relative block h-3 w-6">

@@ -5,12 +5,8 @@ import { nav } from "@/content/site";
 export default function NotFound() {
   return (
     <section className="on-night grain relative flex min-h-[100svh] items-center overflow-hidden bg-night px-5 pb-24 pt-32 text-ivory md:px-8">
-      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-60" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden>
-        <path d="M-40,200 C300,160 520,380 760,420" fill="none" stroke="#3e94b8" strokeWidth="3" />
-        <path d="M600,-40 C640,160 700,320 760,420" fill="none" stroke="#8ca43e" strokeWidth="3" />
-        <path d="M1480,240 C1200,260 940,360 760,420" fill="none" stroke="#e6bc2e" strokeWidth="3" />
-        <path d="M760,420 C790,560 700,700 820,940" fill="none" stroke="#e6bc2e" strokeOpacity=".5" strokeWidth="3" strokeDasharray="6 10" />
-      </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/img/ring-saffron.svg" alt="" className="ring-turn pointer-events-none absolute left-1/2 top-1/2 -ml-[60vmax] -mt-[60vmax] h-[120vmax] w-[120vmax] max-w-none opacity-20" />
       <div className="relative mx-auto w-full max-w-3xl text-center">
         <Image src="/img/seal-white.png" alt="" width={96} height={96} className="mx-auto h-24 w-24" />
         <h1 className="font-display t-hero mt-3">This Path Doesn&apos;t Lead Anywhere</h1>

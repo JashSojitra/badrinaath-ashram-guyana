@@ -185,7 +185,7 @@ const fmtTime = (v: string) => new Date(`${v}:00Z`).toLocaleTimeString("en-CA", 
 const fmtDay = (v: string) => new Date(`${v}T00:00:00Z`).toLocaleDateString("en-CA", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
 
 function Preview({ src, title, when, tag }: { src: string; title: string; when: string; tag: string }) {
-  return (    <div className="mt-2 overflow-hidden rounded-[1.4rem] bg-night text-ivory shadow-[0_20px_40px_-24px_rgba(12,36,51,.7)]">
+  return (    <div className="mt-2 overflow-hidden rounded-[1.4rem] bg-night text-ivory shadow-[0_20px_40px_-24px_rgba(74,5,20,.7)]">
       <div className="relative aspect-[4/5]">
         {src ? <Image src={src} alt="" fill sizes="288px" className="object-contain" /> : <div className="grid h-full place-items-center text-ivory/40">No flyer yet</div>}
         {tag && <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">{tag}</span>}

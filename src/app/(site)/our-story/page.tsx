@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "@/components/ui/SiteImage";
 import PageHero from "@/components/PageHero";
-import RiverThread from "@/components/RiverThread";
 import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { archive, settings } from "@/content/site";
@@ -15,71 +14,69 @@ export default function OurStoryPage() {
   return (
     <>
       <PageHero title="Our Story" lede="Three generations of panditai: a guru, his student, and the student's son, who opened a free school for the next generation." image="/img/p/ashram-front.webp" imageAlt="The ashram seen from the road" position="20% 30%" />
-      <RiverThread>
-        <section aria-labelledby="senior" className="bg-ivory py-24 md:py-32">
-          <div className={`${wrapCls} grid gap-12 md:grid-cols-12 md:items-center`}>
-            <div className="arch relative mx-auto aspect-[3/4] w-[min(78vw,400px)] overflow-hidden bg-night md:col-span-4 md:w-full">
-              <Image src="/img/p/dhanrajh-senior.webp" alt="Pandit Dhanrajh Senior" fill sizes="(min-width: 768px) 32vw, 78vw" className="object-cover object-[62%_0%]" />
-            </div>
-            <div className="md:col-span-7 md:col-start-6">
-              <SectionHead id="senior" title="Pandit Dhanrajh Senior, 1934 to 2013" />
-              <p className={p}>He learned the Puranas, Upanishads, Vedas, Jyotish and Sanskrit from his guru, the late Pandit Badrinaath Sharma, and became a respected Katha Vaachak and Jyotish Acharya.</p>
-              <p className={p}>Aurora Satya Dharma Mandali in Essequibo was his home. From there he performed pujas and sanskars for thousands of devotees, and travelled to mandirs across Guyana, Trinidad, Barbados, America and Canada.</p>
-              <p className={p}>He and his wife, Hardai Sharma, had nine children. Her father was a sarangi player who came from India. Their sons Pandit Mahesh, the late Pandit Ishwarlal and Pandit Munesh carried his purohit karma forward.</p>
-            </div>
+      <section aria-labelledby="senior" className="bg-ivory py-24 md:py-32">
+        <div className={`${wrapCls} grid gap-12 md:grid-cols-12 md:items-center`}>
+          <div className="arch relative mx-auto aspect-[3/4] w-[min(78vw,400px)] overflow-hidden bg-night md:col-span-4 md:w-full">
+            <Image src="/img/p/dhanrajh-senior.webp" alt="Pandit Dhanrajh Senior" fill sizes="(min-width: 768px) 32vw, 78vw" className="object-cover object-[62%_0%]" />
           </div>
-          <div className={`${wrapCls} mt-16`}>
-            <ul className="-mr-5 flex snap-x gap-3 overflow-x-auto pr-5 [scrollbar-width:none] md:mr-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:pr-0 [&::-webkit-scrollbar]:hidden">
-              {archive.map((a) => (
-                <li key={a.src} className="relative aspect-square w-[58vw] shrink-0 snap-start overflow-hidden rounded-[1rem] bg-sand md:w-auto">
-                  <Image src={a.src} alt={a.alt} fill sizes="(min-width: 768px) 18vw, 58vw" className="object-cover sepia-[.18]" />
-                </li>
-              ))}
-            </ul>
+          <div className="md:col-span-7 md:col-start-6">
+            <SectionHead id="senior" title="Pandit Dhanrajh Senior, 1934 to 2013" />
+            <p className={p}>He learned the Puranas, Upanishads, Vedas, Jyotish and Sanskrit from his guru, the late Pandit Badrinaath Sharma, and became a respected Katha Vaachak and Jyotish Acharya.</p>
+            <p className={p}>Aurora Satya Dharma Mandali in Essequibo was his home. From there he performed pujas and sanskars for thousands of devotees, and travelled to mandirs across Guyana, Trinidad, Barbados, America and Canada.</p>
+            <p className={p}>He and his wife, Hardai Sharma, had nine children. Her father was a sarangi player who came from India. Their sons Pandit Mahesh, the late Pandit Ishwarlal and Pandit Munesh carried his purohit karma forward.</p>
           </div>
-          <p className={`${wrapCls} mt-4 text-sm text-ink/65`}>From the family&apos;s photographs of Pandit Dhanrajh Senior and his Dharampatni, Hardai</p>
-        </section>
+        </div>
+        <div className={`${wrapCls} mt-16`}>
+          <ul className="-mr-5 flex snap-x gap-3 overflow-x-auto pr-5 [scrollbar-width:none] md:mr-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:pr-0 [&::-webkit-scrollbar]:hidden">
+            {archive.map((a) => (
+              <li key={a.src} className="relative aspect-square w-[58vw] shrink-0 snap-start overflow-hidden rounded-[1rem] bg-sand md:w-auto">
+                <Image src={a.src} alt={a.alt} fill sizes="(min-width: 768px) 18vw, 58vw" className="object-cover sepia-[.18]" />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className={`${wrapCls} mt-4 text-sm text-ink/65`}>From the family&apos;s photographs of Pandit Dhanrajh Senior and his Dharampatni, Hardai</p>
+      </section>
 
-        <section aria-labelledby="munesh" className="bg-sand py-24 md:py-32">
-          <div className={`${wrapCls} grid gap-12 md:grid-cols-12 md:items-center`}>
-            <div className="md:col-span-7">
-              <SectionHead id="munesh" title="Pandit Munesh Dhanrajh" />
-              <p className={p}>He grew up learning panditai from his father. At an early age he moved from Essequibo to Bartica to take charge of Bartica Triveni Mandir, named for the meeting of three rivers: the Cuyuni, the Mazaruni and the Essequibo.</p>
-              <p className={p}>In 2023 he opened Brampton Triveni Mandir in Canada, where he is the Spiritual Leader.</p>
-              <a href={settings.brampton.url} target="_blank" rel="noreferrer" className="btn btn-ink mt-8">Visit Brampton Triveni Mandir</a>
-            </div>
-            <div className="arch relative mx-auto aspect-[4/5] w-[min(78vw,400px)] overflow-hidden bg-night md:col-span-4 md:col-start-9 md:w-full">
-              <Image src="/img/p/leaders-pandit-munesh-dhanrajh.webp" alt="Pandit Munesh Dhanrajh" fill sizes="(min-width: 768px) 32vw, 78vw" className="object-cover object-top" />
-            </div>
+      <section aria-labelledby="munesh" className="bg-sand py-24 md:py-32">
+        <div className={`${wrapCls} grid gap-12 md:grid-cols-12 md:items-center`}>
+          <div className="md:col-span-7">
+            <SectionHead id="munesh" title="Pandit Munesh Dhanrajh" />
+            <p className={p}>He grew up learning panditai from his father. At an early age he moved from Essequibo to Bartica to take charge of Bartica Triveni Mandir, named for the meeting of three rivers: the Cuyuni, the Mazaruni and the Essequibo.</p>
+            <p className={p}>In 2023 he opened Brampton Triveni Mandir in Canada, where he is the Spiritual Leader.</p>
+            <a href={settings.brampton.url} target="_blank" rel="noreferrer" className="btn btn-ink mt-8">Visit Brampton Triveni Mandir</a>
           </div>
-        </section>
+          <div className="arch relative mx-auto aspect-[4/5] w-[min(78vw,400px)] overflow-hidden bg-night md:col-span-4 md:col-start-9 md:w-full">
+            <Image src="/img/p/leaders-pandit-munesh-dhanrajh.webp" alt="Pandit Munesh Dhanrajh" fill sizes="(min-width: 768px) 32vw, 78vw" className="object-cover object-top" />
+          </div>
+        </div>
+      </section>
 
-        <section aria-labelledby="ashram" className="bg-ivory py-24 md:py-32">
-          <div className={wrapCls}>
-            <SectionHead id="ashram" title="How the Ashram Began" />
-            <ol className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-3">
-              {[
-                ["2009", "A school for music and dance", "Pandit Munesh opens a free school where the ashram stands today. Students come from all over the Essequibo Coast to learn singing, harmonium, dholak and kathak."],
-                ["2022", "A school for pandits", "Guyana has too few trained pandits, and families are letting go of their rites. He opens Badrinaath Ashram to train new ones, free of cost, with teachers brought from India."],
-                ["Today", "A new generation", "More than 15 young pandits are certified in Purohit Karma and Sangeet, and over 30 more students have learned music."],
-              ].map(([y, t, d]) => (
-                <li key={y} className="border-t-4 border-gold pt-5">
-                  <span className="font-display text-5xl font-black leading-none tracking-[-0.04em] text-terra-deep">{y}</span>
-                  <h3 className="font-display t-3 mt-4">{t}</h3>
-                  <p className="mt-2 text-ink/75">{d}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="relative mt-16 aspect-[16/9] overflow-hidden rounded-[2rem]">
-              <Image src="/img/p/group-flags.webp" alt="Students, teachers and families under the ashram's flags" fill sizes="92vw" className="object-cover object-[50%_45%]" />
-            </div>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/murti" className="btn btn-gold">The story of the murti</Link>
-              <Link href="/learn" className="btn bg-sand hover:bg-gold-soft">What students learn</Link>
-            </div>
+      <section aria-labelledby="ashram" className="bg-ivory py-24 md:py-32">
+        <div className={wrapCls}>
+          <SectionHead id="ashram" title="How the Ashram Began" />
+          <ol className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-3">
+            {[
+              ["2009", "A school for music and dance", "Pandit Munesh opens a free school where the ashram stands today. Students come from all over the Essequibo Coast to learn singing, harmonium, dholak and kathak."],
+              ["2022", "A school for pandits", "Guyana has too few trained pandits, and families are letting go of their rites. He opens Badrinaath Ashram to train new ones, free of cost, with teachers brought from India."],
+              ["Today", "A new generation", "More than 15 young pandits are certified in Purohit Karma and Sangeet, and over 30 more students have learned music."],
+            ].map(([y, t, d]) => (
+              <li key={y} className="border-t-4 border-gold pt-5">
+                <span className="font-display text-5xl font-black leading-none tracking-[-0.04em] text-terra-deep">{y}</span>
+                <h3 className="font-display t-3 mt-4">{t}</h3>
+                <p className="mt-2 text-ink/75">{d}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="relative mt-16 aspect-[16/9] overflow-hidden rounded-[2rem]">
+            <Image src="/img/p/group-flags.webp" alt="Students, teachers and families under the ashram's flags" fill sizes="92vw" className="object-cover object-[50%_45%]" />
           </div>
-        </section>
-      </RiverThread>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/murti" className="btn btn-gold">The story of the murti</Link>
+            <Link href="/learn" className="btn bg-sand hover:bg-gold-soft">What students learn</Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

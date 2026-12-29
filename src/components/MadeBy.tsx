@@ -75,9 +75,9 @@ export default function MadeBy() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="absolute bottom-[calc(100%+0.6rem)] left-0 w-[min(19rem,calc(100vw-1.5rem))] origin-bottom-left overflow-hidden rounded-[1.4rem] bg-night text-ivory shadow-[0_24px_60px_-16px_rgba(7,24,36,.7)] ring-1 ring-ivory/10"
+            className="absolute bottom-[calc(100%+0.6rem)] left-0 w-[min(19rem,calc(100vw-1.5rem))] origin-bottom-left overflow-hidden rounded-[1.4rem] bg-night text-ivory shadow-[0_24px_60px_-16px_rgba(46,4,14,.7)] ring-1 ring-ivory/10"
           >
-            <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-ganga via-gold to-leaf" aria-hidden />
+            <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-terra-deep to-gold" aria-hidden />
             <div className="p-5">
               <div className="flex items-center gap-3.5">
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-gold/70">
@@ -111,7 +111,7 @@ export default function MadeBy() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="made-by-card"
-        className={`group flex items-center gap-2 rounded-full py-1 pl-1 pr-3.5 text-[0.8rem] font-semibold shadow-[0_8px_24px_-10px_rgba(12,36,51,.45)] ring-1 transition-colors md:text-sm ${
+        className={`group flex items-center gap-2 rounded-full py-1 pl-1 pr-3.5 text-[0.8rem] font-semibold shadow-[0_8px_24px_-10px_rgba(74,5,20,.45)] ring-1 transition-colors md:text-sm ${
           open ? "bg-ink text-ivory ring-ink" : "bg-ivory/95 text-ink/80 ring-ink/10 hover:bg-ink hover:text-ivory"
         }`}
       >

@@ -8,13 +8,8 @@ const h = "font-display text-lg text-gold-soft";
 
 export default function Footer() {
   return (
-    <footer data-chrome className="on-night relative overflow-hidden bg-night pb-28 pt-28 text-ivory md:pb-12">
-      {/* the three rivers settle into the footer */}
-      <svg className="pointer-events-none absolute inset-x-0 top-0 h-24 w-full" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden>
-        <path d="M0,30 C300,70 520,0 760,40 S1200,80 1440,24" fill="none" stroke="#3e94b8" strokeWidth="2" opacity=".7" />
-        <path d="M0,46 C260,10 560,80 820,44 S1180,10 1440,48" fill="none" stroke="#8ca43e" strokeWidth="2" opacity=".7" />
-        <path d="M0,60 C340,40 600,30 880,58 S1260,70 1440,36" fill="none" stroke="#e6bc2e" strokeWidth="2" opacity=".8" />
-      </svg>
+    <footer data-chrome className="on-night relative overflow-hidden bg-night pb-28 pt-32 text-ivory md:pt-36 md:pb-12">
+      <div className="flames flames-saffron absolute inset-x-0 top-6 opacity-90" aria-hidden />
 
       <div className="mx-auto grid max-w-[88rem] gap-12 px-5 md:grid-cols-12 md:gap-x-8 md:px-8">
         {features.newsletter && (
@@ -29,7 +24,7 @@ export default function Footer() {
         <div className="md:col-span-12 xl:col-span-4">
           <div className="flex items-center gap-5">
             <Image src="/img/seal-white.png" alt="" width={112} height={112} className="h-24 w-24 md:h-28 md:w-28" />
-            <p className="font-display text-2xl font-bold leading-tight md:text-3xl">
+            <p className="font-logo text-2xl leading-tight md:text-3xl">
               Badrinaath Ashram
               <span className="mt-1 block max-w-[16ch] font-sans text-base font-medium leading-snug tracking-normal text-ivory/70">{settings.tagline}</span>
             </p>

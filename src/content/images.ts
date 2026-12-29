@@ -19,7 +19,8 @@ export const imageGroups: ImageGroup[] = [
     id: "opening",
     title: "Home page opening",
     slots: [
-      { src: "/img/approach/river.webp", label: "Sky and water", where: ["Home opening scene"], note: "Very wide landscape with the horizon near the bottom." },
+      { src: "/img/approach/mandir.webp", label: "Mandir cut-out, day", where: ["Home opening scene"], note: "Needs a see-through background. Replace the night one with the same shape." },
+      { src: "/img/approach/mandir-night.webp", label: "Mandir cut-out, night", where: ["Home opening scene"], note: "Same shape as the day cut-out." },
       { src: "/img/approach/murti.webp", label: "Murti cut-out, day", where: ["Home opening scene"], note: "Needs a see-through background. Replace the night one with the same shape." },
       { src: "/img/approach/murti-night.webp", label: "Murti cut-out, night", where: ["Home opening scene"], note: "Same shape as the day cut-out." },
       { src: "/img/approach/night.webp", label: "Murti at night", where: ["Home opening scene", "Murti page"] },

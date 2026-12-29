@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import EventsJsonLd from "@/components/seo/EventsJsonLd";
 import PageHero from "@/components/PageHero";
-import RiverThread from "@/components/RiverThread";
 import { WhatsOnLive as WhatsOn } from "@/components/Live";
 import { HanumanBand } from "@/components/home/Bands";
 import { settings } from "@/content/site";
@@ -19,10 +18,8 @@ export default function EventsPage() {
       <Suspense fallback={null}>
         <EventsJsonLd />
       </Suspense>
-      <RiverThread>
-        <WhatsOn id="coming-up" only="events" heading="Coming Up at the Ashram" />
-        <HanumanBand page />
-      </RiverThread>
+      <WhatsOn id="coming-up" only="events" heading="Coming Up at the Ashram" />
+      <HanumanBand page />
     </>
   );
 }

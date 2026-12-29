@@ -48,7 +48,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: 40, scale: 0.95 }}
               transition={{ type: "spring", stiffness: 420, damping: 30 }}
-              className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl bg-night px-4 py-3.5 text-ivory shadow-[0_18px_50px_rgba(12,36,51,.35)] ring-1 ring-ivory/10"
+              className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl bg-night px-4 py-3.5 text-ivory shadow-[0_18px_50px_rgba(74,5,20,.35)] ring-1 ring-ivory/10"
             >
               <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full ${t.tone === "error" ? "bg-terra text-ivory" : "bg-gold text-ink"}`}>
                 <Icon tone={t.tone} />

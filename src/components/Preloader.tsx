@@ -5,7 +5,7 @@ import { useImg } from "@/components/SiteImages";
 import Image from "@/components/ui/SiteImage";
 import { AnimatePresence, motion } from "motion/react";
 
-const ASSETS = ["/img/approach/river.webp", "/img/approach/murti.webp", "/img/seal-white.png"];
+const ASSETS = ["/img/approach/murti.webp", "/img/approach/mandir.webp", "/img/ring.svg"];
 
 /** A short veil while the opening scene's layers load. Never holds longer than about 2.5 seconds. */
 export default function Preloader() {
@@ -54,22 +54,22 @@ export default function Preloader() {
     <AnimatePresence>
       {!done && (
         <motion.div
-          className="preloader fixed inset-0 z-[200] grid place-items-center bg-night text-ivory"
+          className="preloader fixed inset-0 z-[200] grid place-items-center bg-sand text-ink"
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
           aria-hidden
         >
           <div className="flex flex-col items-center">
             <motion.div initial={{ rotate: -40, scale: 0.8, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}>
-              <Image src="/img/seal-white.png" alt="" width={120} height={120} priority className="h-[120px] w-[120px]" />
+              <Image src="/img/seal-colour.png" alt="" width={120} height={120} priority className="h-[120px] w-[120px]" />
             </motion.div>
-            <p className="font-display mt-6 text-2xl text-gold">Badrinaath Ashram</p>
-            <div className="mt-6 h-px w-56 overflow-hidden bg-ivory/15">
+            <p className="font-logo mt-6 text-2xl text-terra-deep">Badrinaath Ashram</p>
+            <div className="mt-6 h-px w-56 overflow-hidden bg-terra-deep/15">
               <div className="h-full bg-gold transition-[width] duration-150" style={{ width: `${pct}%` }} />
             </div>
-            <p className="mt-3 flex w-56 justify-between text-xs text-ivory/60">
+            <p className="mt-3 flex w-56 justify-between text-xs text-ink/60">
               <span>Lighting the diyas</span>
-              <span className="tabular-nums text-ivory">{pct}%</span>
+              <span className="tabular-nums text-ink">{pct}%</span>
             </p>
           </div>
         </motion.div>

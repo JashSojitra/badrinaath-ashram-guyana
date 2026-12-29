@@ -102,7 +102,7 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
           onDragEnd={(_, i) => {
             if (i.offset.y > 60 || i.velocity.y > 500) close();
           }}
-          className="fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[150] mx-auto max-w-[26rem] overflow-hidden rounded-[1.4rem] bg-ivory text-ink shadow-[0_24px_60px_-18px_rgba(7,24,36,.55)] ring-1 ring-ink/10 md:inset-x-auto md:bottom-8 md:left-8 md:mx-0"
+          className="fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[150] mx-auto max-w-[26rem] overflow-hidden rounded-[1.4rem] bg-ivory text-ink shadow-[0_24px_60px_-18px_rgba(46,4,14,.55)] ring-1 ring-ink/10 md:inset-x-auto md:bottom-8 md:left-8 md:mx-0"
         >
           <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-ganga via-gold to-leaf" aria-hidden />
           <div className="flex gap-4 p-4 pr-3">
