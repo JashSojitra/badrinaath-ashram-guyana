@@ -1,0 +1,147 @@
+// Site content that rarely changes. Things staff change often (events, classes, photos, stories) live in /admin.
+// Everything here comes from the ashram's own website, badrinaath.com, as of December 2026.
+
+export const settings = {
+  name: "Badrinaath Ashram",
+  fullName: "Badrinaath Ashram",
+  tagline: "Revitalizing Dharma One Student at a Time",
+  address: "Spring Garden, Essequibo Coast, Guyana",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=6.9848,-58.5145",
+  /** Google Maps has no listing for the ashram yet, so directions go to the middle of Spring Garden village. Swap in the exact pin when there is one. */
+  mapEmbed: "https://www.google.com/maps?q=6.9848,-58.5145&z=13&output=embed",
+  localPhone: "+592 627 7612",
+  localPhoneHref: "tel:+5926277612",
+  phone: "+1 (647) 573-6574",
+  phoneHref: "tel:+16475736574",
+  whatsapp: "https://wa.me/16475736574",
+  email: "badrinaathashram@gmail.com",
+  darshan: "Open every day, all day and all night",
+  /** Admissions coordinator in Guyana */
+  admissions: { name: "Mrs. Beena Persaud", phone: "+592 657 1278", whatsapp: "https://wa.me/5926571278" },
+  /** The Google Form the ashram already uses for student applications */
+  applicationForm: "https://docs.google.com/forms/d/e/1FAIpQLSeLujB0RI5DFIyae5UTmGN3SPR5TrvXGelluo3fGUeu4c02pg/viewform",
+  social: { instagram: "https://www.instagram.com/badrinaath_ashram/" },
+  /** The sister mandir in Canada, founded by the same family */
+  brampton: { name: "Brampton Triveni Mandir", url: "https://bramptontrivenimandir.com" },
+  developer: {
+    name: "Jash Sojitra",
+    linkedin: "https://www.linkedin.com/in/jashsojitra/",
+    photo: "/img/p/credit-jash-photo.webp",
+    role: "Applied AI/ML Researcher and Web Developer",
+    bio: "Computer Science at Algoma University, and part of the Brampton Triveni Mandir team. I designed and built this website for our mandir family.",
+  },
+};
+
+export const SITE_URL = "https://www.badrinaath.com";
+
+// The newsletter boxes stay hidden until the ashram has its own email list.
+export const features = { newsletter: false };
+
+export const nav = [
+  { label: "The Murti", href: "/murti", hint: "50 ft Badrinaath Mahadev" },
+  { label: "Learn", href: "/learn", hint: "Curriculum, Music, Teachers" },
+  { label: "Admissions", href: "/admissions", hint: "Free to Study, Free to Stay" },
+  { label: "Events", href: "/events", hint: "Hanuman Jayanti and More" },
+  { label: "Gallery", href: "/gallery", hint: "Classes, Pujas, Celebrations" },
+  { label: "Our Story", href: "/our-story", hint: "Three Generations of Panditai" },
+  { label: "Visit", href: "/visit", hint: "Darshan, Directions, Contact" },
+];
+
+export type Photo = { src: string; alt: string };
+
+export const stats = [
+  { value: 15, suffix: "+", label: "young pandits certified" },
+  { value: 30, suffix: "+", label: "more music students" },
+  { value: 50, suffix: " ft", label: "murti of Bhagwan Shiva" },
+];
+
+// What students learn, from the Purohit Karma certification curriculum.
+export const curriculum = [
+  { name: "Prayers and mantras", line: "Mantras, ashtakams, chalisas, aarti and prayers for all deities.", image: "/img/p/class-reciting.webp" },
+  { name: "Puja for every occasion", line: "How to conduct a puja from start to finish, including swasti vachanam, sankalp and offerings.", image: "/img/p/class-havan.webp" },
+  { name: "Vivaah Sanskar", line: "How to perform a Hindu wedding and its rites.", image: "/img/p/class-puja-pair.webp" },
+  { name: "Antyeshti Sanskaar", line: "Funeral rites, shraad and pinda, to guide families through loss.", image: "/img/p/puja-thali.webp" },
+  { name: "Sanskrit and Hindi", line: "Reading both languages fluently, straight from the shastras.", image: "/img/p/class-blackboard.webp" },
+];
+
+export const paths = [
+  { name: "Karma Kand", line: "Taught by qualified teachers from India, with Pt. Munesh Dhanrajh personally overseeing each student's progress.", image: "/img/p/teacher-recitation.webp", href: "/learn#curriculum" },
+  { name: "Purohit Karma", line: "Mundan, vivaah, last rites and more, taught with the local reeti, the traditions Guyanese families keep.", image: "/img/p/class-puja-circle.webp", href: "/learn#curriculum" },
+  { name: "Music", line: "Singing, harmonium and dholak, for student pandits and for anyone in the community who wants to learn.", image: "/img/p/class-harmonium-group.webp", href: "/learn#music" },
+];
+
+export const teachers = [
+  { name: "Guruji Tushar Chanoriya", role: "Hindustani music", bio: "Classically trained in Hindustani music. He plays and teaches vocals, harmonium, dholak and keyboard.", image: "/img/p/teacher-tushar.webp" },
+  { name: "Pandit Sarvar Ji", role: "Sanskrit and Katha", bio: "Studied Katha in Varanasi and Vrindavan, with a specialty in the Shrimad Bhagwat Puran.", image: "/img/p/teacher-sarvar.webp" },
+];
+
+export const provided = [
+  { name: "A place to stay", line: "Free accommodation. Rooms and washrooms are shared with other students." },
+  { name: "Vegetarian meals", line: "Free meals for the whole of your stay." },
+  { name: "Transportation", line: "May be arranged for students who live in Essequibo." },
+  { name: "Stipends", line: "For working students. The ashram covers all other living expenses." },
+];
+
+export const admissionSteps = [
+  { name: "Apply online", line: "Fill out the application form. It asks about you, your family and anything you already know of Hindi, Sanskrit or music." },
+  { name: "Send your documents", line: `Email them to ${settings.email}, or WhatsApp ${settings.admissions.name}.` },
+  { name: "Interview", line: "If you are selected, the ashram contacts you for an interview." },
+  { name: "Decision", line: "The ashram lets you know the outcome." },
+];
+
+export const journey: { year: string; text: string; card?: string; photos: Photo[] }[] = [
+  { year: "2017", text: "On a family visit to Haridwar, Pandit Munesh Dhanrajh sees a 100 ft murti of Bhagwan Shiva, and the dream of one for Essequibo begins.", photos: [{ src: "/img/p/journey-haridwar.webp", alt: "The Shiva murti in Haridwar that inspired the project" }] },
+  { year: "2021", text: "A team in India starts making the murti in sections. Pandit Munesh adjusts the hands, feet and face, and above all the eyes: closed, for Bhagwan Shiva's serene expression.", card: "Made in India, section by section", photos: [] },
+  { year: "2023", text: "The murti reaches Spring Garden, on the Essequibo Coast.", card: "Home to Essequibo", photos: [] },
+  {
+    year: "2024",
+    text: "Local Essequibo contractors begin raising it.",
+    photos: [
+      { src: "/img/p/journey-unpainted.webp", alt: "The unpainted murti rising inside bamboo scaffolding" },
+      { src: "/img/p/journey-scaffolding.webp", alt: "The murti on its base with scaffolding around it" },
+    ],
+  },
+  {
+    year: "2025",
+    text: "The Grand Inauguration in February, with a six-session Maha Shiv Puran Yajna from February 12 to 16. The vyas was Dr. Yudhishthir Dhanrajh, Pandit Munesh's son.",
+    photos: [
+      { src: "/img/p/journey-painting.webp", alt: "The murti being painted, still in scaffolding" },
+      { src: "/img/p/murti-flags.webp", alt: "The finished murti under strings of flags" },
+    ],
+  },
+];
+
+export const murtiPhotos: Photo[] = [
+  { src: "/img/p/murti-day.webp", alt: "Badrinaath Mahadev against a blue sky" },
+  { src: "/img/approach/night.webp", alt: "The murti lit up at night" },
+  { src: "/img/p/murti-fields.webp", alt: "The murti beside the green fields of Spring Garden" },
+  { src: "/img/p/murti-flags.webp", alt: "Flags strung around the murti" },
+];
+
+export const archive: Photo[] = [1, 2, 3, 4, 5].map((n) => ({
+  src: `/img/p/archive-${n}.webp`,
+  alt: n === 5 ? "Hardai, Dharampatni of Pandit Dhanrajh Senior" : "From the family's photographs of Pandit Dhanrajh Senior",
+}));
+
+// Celebrations staff can file a story under in /admin.
+export const festivals = [
+  { key: "hanuman-jayanti", name: "Hanuman Jayanti" },
+  { key: "maha-shivratri", name: "Maha Shivratri" },
+  { key: "phagwah", name: "Phagwah" },
+  { key: "ram-navami", name: "Ram Navami" },
+  { key: "janmashtami", name: "Janmashtami" },
+  { key: "navratri", name: "Navratri" },
+  { key: "diwali", name: "Diwali" },
+  { key: "yajna", name: "Yajna" },
+  { key: "graduation", name: "Graduation" },
+];
+
+/** The photo wall on the home page and the gallery, before albums are added in /admin. */
+export const albums = [
+  { id: "murti", title: "Badrinaath Mahadev", photos: ["murti-day", "murti-flags", "murti-fields", "journey-unpainted", "journey-scaffolding"] },
+  { id: "puja", title: "Learning Puja and Karma Kand", photos: ["class-havan", "class-puja-pair", "class-puja-circle", "puja-thali", "class-reciting", "teacher-recitation"] },
+  { id: "sangeet", title: "Sangeet Classes", photos: ["class-harmonium-group", "class-harmonium", "class-satsang", "class-altar"] },
+  { id: "chant", title: "Students Chanting Together", photos: ["students-singing", "students-stage", "class-floor", "class-hall"] },
+  { id: "class", title: "Lessons at the Ashram", photos: ["class-blackboard", "class-pavilion", "class-evening", "class-mandir"] },
+  { id: "family", title: "The Ashram Family", photos: ["group-gate", "group-flags", "certificates", "group-celebration", "ashram-front"] },
+].map((a) => ({ ...a, photos: a.photos.map((p) => `/img/p/${p}.webp`) }));
