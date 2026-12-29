@@ -1,5 +1,4 @@
 // Every photo on the public site that admins can swap from the dashboard.
-import { settings } from "./site";
 
 export type ImageSlot = { src: string; label: string; where: string[]; note?: string };
 export type ImageGroup = { id: string; title: string; slots: ImageSlot[] };
@@ -79,7 +78,6 @@ export const imageGroups: ImageGroup[] = [
       p("leaders-pandit-munesh-dhanrajh", "Pandit Munesh Dhanrajh", "Our Story"),
       p("dhanrajh-senior", "Pandit Dhanrajh Senior", "Home", "Our Story"),
       ...[1, 2, 3, 4, 5].map((n) => p(`archive-${n}`, `Family photograph ${n}`, "Our Story")),
-      { src: settings.developer.photo, label: "Website credit photo", where: ["Made by card"] },
     ],
   },
   {

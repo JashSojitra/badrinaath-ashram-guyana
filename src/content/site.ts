@@ -26,7 +26,6 @@ export const settings = {
   developer: {
     name: "Jash Sojitra",
     linkedin: "https://www.linkedin.com/in/jashsojitra/",
-    photo: "/img/p/credit-jash-photo.webp",
   },
 };
 
