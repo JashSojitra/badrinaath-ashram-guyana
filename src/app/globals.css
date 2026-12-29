@@ -404,25 +404,39 @@ html.lite .ring-turn { animation: none; }
   .on-sky .btn-ghost-light:hover { box-shadow: inset 0 0 0 1.5px var(--color-terra-deep); background: #fff; }
 }
 
-/* the opening. --band is the crimson strip the words sit on. --ring is the halo; the murti is sized and placed from it */
+/* the opening. --line is where the treetops start, measured up from the bottom; --ring is the halo; the murti is
+   sized and placed from the ring, so he always sits in it like the logo */
 .opening-stage {
-  --band: 16.75rem;
-  --room: calc(100svh - var(--band) - 72px);
-  --ring: min(var(--room) * 1.02, 47vw);
-  --ring-x: calc(100vw - var(--ring) / 2 - max(1.5vw, (100vw - 92rem) / 4));
-  --ring-y: calc(100svh - var(--band) - var(--ring) * 0.49);
-  --murti: calc(var(--ring) * 1.45);
-  --mandir: min(44vw, max(var(--room) * 0.95, (var(--room) - 25svh) * 1.75));
+  --line: clamp(10.5rem, 25svh, 17rem);
+  --room: calc(100svh - var(--line) - 72px);
+  --ring: min(104svh, 66vw);
+  --ring-x: 73vw;
+  --ring-y: calc(72px + var(--ring) * 0.485);
+  --murti: calc(var(--ring) * 1.32);
+  --mandir: min(46vw, max(var(--room) * 1.05, (var(--room) - 21svh) * 1.86));
+  --mandir-x: 25.5vw;
 }
-@media (min-width: 768px) { .opening-stage { --band: 9.5rem; } }
-@media (max-height: 720px) and (orientation: portrait) { .opening-stage { --band: 14.75rem; } }
-@media (max-height: 480px) and (orientation: landscape) { .opening-stage { --band: 6.25rem; } }
-.opening-sky { position: absolute; left: -3%; right: -3%; top: -1%; height: calc((100svh - var(--band)) / 0.66); }
-.opening-band { position: absolute; inset: calc(100svh - var(--band)) 0 auto; height: 100svh; background: linear-gradient(180deg, var(--color-terra-deep), var(--color-night) var(--band)); border-top: 3px solid var(--color-gold); }
+@media (max-width: 767px) { .opening-stage { --line: 18rem; } }
+@media (max-height: 720px) and (orientation: portrait) { .opening-stage { --line: 16.5rem; } }
+@media (max-height: 480px) and (orientation: landscape) { .opening-stage { --line: 6.75rem; --ring: 78svh; --ring-x: 80vw; } }
+.opening-sky { position: absolute; left: -3%; right: -3%; top: -1%; height: calc((100svh - var(--line) - 5svh) / 0.71); min-height: 104%; }
+.opening-glow { position: absolute; left: calc(var(--ring-x) - var(--ring) * 0.75); top: calc(var(--ring-y) - var(--ring) * 0.75); width: calc(var(--ring) * 1.5); height: calc(var(--ring) * 1.5); background: radial-gradient(closest-side, rgb(255 250 236 / 0.95) 40%, rgb(255 246 226 / 0.5) 66%, transparent); }
 .opening-ring { position: absolute; width: var(--ring); height: var(--ring); left: calc(var(--ring-x) - var(--ring) / 2); top: calc(var(--ring-y) - var(--ring) / 2); }
-.opening-murti { position: absolute; aspect-ratio: 1120 / 2170; height: var(--murti); top: calc(var(--ring-y) - var(--ring) * 0.4); left: calc(var(--ring-x) - var(--murti) * 0.245); }
-.opening-mandir { position: absolute; aspect-ratio: 1640 / 880; width: var(--mandir); bottom: calc(var(--band) - 0.75rem); left: calc((100vw - var(--ring) - max(1.5vw, (100vw - 92rem) / 4)) / 2 - var(--mandir) / 2 + 0.5vw); }
+.opening-murti { position: absolute; aspect-ratio: 1120 / 2170; height: var(--murti); top: calc(var(--ring-y) - var(--ring) * 0.43); left: calc(var(--ring-x) - var(--murti) * 0.24); }
+.opening-mandir { position: absolute; aspect-ratio: 1640 / 880; width: var(--mandir); bottom: calc(var(--line) - var(--mandir) * 0.09); left: calc(var(--mandir-x) - var(--mandir) / 2); }
+.opening-trees { position: absolute; --w: max(116vw, 100svh); width: var(--w); aspect-ratio: 2800 / 640; left: calc(50% - var(--w) / 2); top: calc(100svh - var(--line) - var(--w) * 0.075); transform-origin: 40% 0%; }
+.opening-shade { position: absolute; inset: auto 0 0; height: var(--line); pointer-events: none; background: linear-gradient(0deg, rgb(46 4 14 / 0.96), rgb(46 4 14 / 0.78) 48%, rgb(46 4 14 / 0.3) 78%, transparent); }
+.mist { position: absolute; left: 0; right: 0; pointer-events: none; }
+.mist-far { height: 17svh; bottom: calc(var(--line) - 6svh); }
+.mist-in, .mist i { position: absolute; inset: 0; }
+.mist i { left: -30%; right: -30%; background: radial-gradient(26% 46% at 24% 54%, rgb(255 250 242 / 0.8), transparent), radial-gradient(22% 40% at 60% 58%, rgb(244 249 255 / 0.65), transparent), radial-gradient(18% 34% at 86% 52%, rgb(255 246 232 / 0.6), transparent); animation: mist 38s ease-in-out infinite alternate; }
+.mist i + i { transform: scaleX(-1); opacity: 0.6; animation: mist-back 52s ease-in-out infinite alternate; }
+@keyframes mist { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
+@keyframes mist-back { from { transform: scaleX(-1) translateX(-8%); } to { transform: scaleX(-1) translateX(8%); } }
+html.lite .mist i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .mist i { animation: none; } }
 @media (max-aspect-ratio: 4/5) {
-  .opening-stage { --room: calc(87svh - var(--band) - 72px); --ring: min(var(--room) * 0.98, 97vw); --ring-x: 50vw; --ring-y: calc(100svh - var(--band) - var(--ring) * 0.48); --mandir: calc(var(--room) * 0.62); }
-  .opening-mandir { left: calc(50% - var(--mandir) * 0.46); }
+  .opening-stage { --room: calc(87svh - var(--line) - 72px); --ring: min(var(--room) * 1.16, 110vw); --ring-x: 50vw; --ring-y: calc(72px + 14svh + var(--ring) * 0.49); --murti: calc(var(--ring) * 1.36); --mandir: calc(var(--room) * 0.72); --mandir-x: 48vw; }
+  .opening-trees { top: calc(100svh - var(--line) - var(--w) * 0.1); }
 }
+@media (max-aspect-ratio: 4/5) and (min-width: 768px) { .opening-stage { --line: 13.5rem; } }

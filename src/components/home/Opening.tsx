@@ -12,8 +12,10 @@ import { isLite } from "@/lib/lite";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /*
-  The logo as a place: the murti framed by the ring of trishuls comes first, then the name, then a smaller mandir,
-  with the words on their own crimson band below. Sizes live in .opening-stage (globals.css). One swipe or wheel flick flies
+  The logo as a place you can stand in. From far to near: sky and river, a warm glow, the great ring of
+  trishuls, the murti, mist, the mandir among the trees, and the canopy the words sit on. The murti is always the
+  biggest and clearest thing; mist and glow hold everything else back. Sizes live in .opening-stage
+  (globals.css). One swipe or wheel flick flies
   past the murti, through the trishul arch on the mandir's shikhara, and out to the murti after dark.
   Scrolling back up to the top plays it in reverse. Only transforms, opacity and one clip move.
 */
@@ -46,6 +48,8 @@ export default function Opening() {
         .fromTo(q(".ring-in"), { scale: 0.6, rotate: -50 }, { scale: 1, rotate: 0, duration: 2.6 }, 0.1)
         .fromTo(q(".murti-in"), { yPercent: 14 }, { yPercent: 0, duration: 2.2 }, 0.1)
         .fromTo(q(".mandir-in"), { yPercent: 26 }, { yPercent: 0, duration: 2 }, 0.3)
+        .fromTo(q(".trees-in"), { yPercent: 45 }, { yPercent: 0, duration: 2.2 }, 0.35)
+        .fromTo(q(".mist-in"), { opacity: 0 }, { opacity: 1, duration: 2.4, ease: "power1.out" }, 0.5)
         .fromTo(q(".in"), { y: 30 }, { y: 0, duration: 1.2, stagger: 0.08 }, 0.4);
     },
     { scope: root, dependencies: [ready, reduced] },
@@ -78,7 +82,7 @@ export default function Opening() {
       const q = gsap.utils.selector(root);
       const portal = q<HTMLElement>(".portal")[0];
       const mandir = q<HTMLElement>(".mandir-fly")[0];
-      const band = q<HTMLElement>(".band-fly")[0];
+      const band = q<HTMLElement>(".trees-fly")[0];
       const S1 = 5;
       const tall = () => window.innerWidth / window.innerHeight <= 0.8;
       gsap.set(mandir, { transformOrigin: `${ARCH.cx * 100}% ${ARCH.cy * 100}%` });
@@ -98,9 +102,10 @@ export default function Opening() {
         const w = w0 * sc + (vw * 1.06 - w0 * sc) * open, h = h0 * sc + (vh * 1.9 - h0 * sc) * open;
         const y = cy + (vh * 0.86 - cy) * open;
         gsap.set(mandir, { x: cx - cx0, y: cy - cy0, scale: sc + open * 3 });
-        // the band stays under the mandir's feet the whole way
+        // the trees stay around the mandir's feet the whole way
         const feet = cy + (1 - ARCH.cy) * r.height * (sc + open * 3);
-        gsap.set(band, { y: feet - 12 * sc - band.offsetTop });
+        const feet0 = r.top - top0 + r.height;
+        gsap.set(band, { y: (feet - feet0) * 0.84, scale: 1 + (sc - 1) * 0.28 });
         const L = cx - w / 2, T = y - h / 2, rx = (w / 2) * (1 - open), ry = Math.min(h * 0.42, w * 0.62) * (1 - open);
         const px = (n: number) => `${n.toFixed(1)}px`;
         portal.style.clipPath = `inset(${px(T)} ${px(vw - L - w)} ${px(vh - T - h)} ${px(L)} round ${px(rx)} ${px(rx)} 0 0 / ${px(ry)} ${px(ry)} 0 0)`;
@@ -112,6 +117,7 @@ export default function Opening() {
         .to(q(".sky-fly"), { scale: 1.35, duration: 0.7 }, 0)
         .to(q(".ring-fly"), { scale: 2.6, rotate: 70, duration: 0.55, ease: "power1.in" }, 0)
         .to(q(".ring-fly"), { opacity: 0, duration: 0.18 }, 0.36)
+        .to(q(".mist"), { scale: 1.8, opacity: 0, duration: 0.3, ease: "power1.in" }, 0.04)
         .to(q(".murti-fly"), { scale: 1.75, xPercent: 34, duration: 0.6, ease: "power1.in" }, 0)
         .fromTo(q(".cloud-l"), { x: "-70vw", scale: 0.9, opacity: 0 }, { x: "-20vw", scale: 2.6, opacity: 0.95, duration: 0.2, ease: "power1.in" }, 0.06)
         .to(q(".cloud-l"), { x: "-150vw", scale: 5, opacity: 0, duration: 0.22, ease: "power1.in" }, 0.26)
@@ -236,20 +242,21 @@ export default function Opening() {
   return (
     <section ref={root} data-opening aria-label="Welcome" className={`on-night relative bg-night text-ivory ${reduced ? "h-[100svh]" : "h-[200svh]"}`}>
       <div className="opening-stage sticky top-0 h-[100svh] overflow-hidden">
-        {/* open sky; the horizon stays hidden behind the band */}
+        {/* sky and river, edge to edge, with the warm glow of the logo's saffron low in the sky */}
         <div className="sky-fly absolute inset-0 origin-[50%_60%]">
-          <div data-depth="12" className="opening-sky">
-            <div className="sky-in absolute inset-0 origin-top">
-              <Image src="/img/approach/sky.webp" alt="" fill priority sizes="(max-aspect-ratio: 4/5) 230vw, 135vw" className="object-cover object-[30%_0%]" />
+          <div data-depth="14" className="opening-sky">
+            <div className="sky-in absolute inset-0 origin-[50%_70%]">
+              <Image src="/img/approach/sky.webp" alt="" fill priority sizes="(max-aspect-ratio: 4/5) 230vw, 120vw" className="object-cover object-[30%_0%]" />
             </div>
           </div>
+          <div className="opening-glow" aria-hidden />
         </div>
         <div className="after-dark absolute inset-0 bg-[linear-gradient(180deg,rgba(14,6,20,.94)_0%,rgba(74,5,20,.82)_100%)] opacity-0" aria-hidden />
 
-        {/* the logo's disc and ring, a halo for the murti; both lean together so it stays centred */}
-        <div data-depth="22" className="absolute inset-0" aria-hidden>
+        {/* the logo's ring, a great halo behind the murti */}
+        <div data-depth="24" className="absolute inset-0" aria-hidden>
           <div className="ring-fly opening-ring">
-            <div className="absolute inset-[13%] rounded-full bg-[radial-gradient(circle,#fff_0%,rgba(255,255,255,.82)_60%,rgba(228,242,253,.7)_100%)]" />
+            <div className="absolute inset-[13%] rounded-full bg-[radial-gradient(circle_at_50%_40%,#fff_0%,rgba(255,255,255,.8)_38%,rgba(255,246,230,.7)_70%,rgba(255,226,184,.75)_100%)]" />
             <div className="ring-in absolute inset-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/img/ring.svg" alt="" className="ring-turn absolute inset-0 h-full w-full" />
@@ -257,16 +264,19 @@ export default function Opening() {
           </div>
         </div>
 
-        <div data-depth="22" className="absolute inset-0">
+        <div data-depth="40" className="absolute inset-0">
           <div className="murti-fly opening-murti origin-[45%_18%]">
             <div className="murti-in absolute inset-0">
-              <Image src="/img/approach/murti.webp" alt="The 50 ft murti of Bhagwan Shiva at Badrinaath Ashram" fill priority sizes="(max-aspect-ratio: 4/5) 90vw, 45vw" className="object-contain object-top" />
-              <Image src="/img/approach/murti-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 90vw, 45vw" className="after-dark object-contain object-top opacity-0" />
+              <Image src="/img/approach/murti.webp" alt="The 50 ft murti of Bhagwan Shiva at Badrinaath Ashram" fill priority sizes="(max-aspect-ratio: 4/5) 100vw, 45vw" className="object-contain object-top" />
+              <Image src="/img/approach/murti-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 100vw, 45vw" className="after-dark object-contain object-top opacity-0" />
             </div>
           </div>
         </div>
 
-        <div data-depth="34" className="absolute inset-0">
+        {/* mist between the murti and the mandir */}
+        <div className="mist mist-far" aria-hidden><div className="mist-in"><i /><i /></div></div>
+
+        <div data-depth="64" className="absolute inset-0">
           <div ref={box} className="opening-mandir">
             <div className="mandir-fly absolute inset-0">
               <div className="mandir-in absolute inset-0">
@@ -277,8 +287,16 @@ export default function Opening() {
           </div>
         </div>
 
-        {/* the band the words sit on */}
-        <div className="band-fly opening-band" aria-hidden />
+        {/* the canopy, nearest the camera */}
+        <div data-depth="96" className="pointer-events-none absolute inset-0" aria-hidden>
+          <div className="trees-fly opening-trees">
+            <div className="trees-in absolute inset-0">
+              <Image src="/img/approach/canopy.webp" alt="" fill priority sizes="(max-aspect-ratio: 4/5) 260vw, 116vw" className="object-cover object-top" />
+              <span className="absolute inset-x-0 top-[99%] h-[70svh] bg-[#0d0a07]" />
+            </div>
+          </div>
+        </div>
+        <div className="copy-out opening-shade" aria-hidden />
 
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           {(["l", "r"] as const).map((s, i) => (

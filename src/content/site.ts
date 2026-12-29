@@ -35,7 +35,8 @@ export const settings = {
 export const SITE_URL = "https://www.badrinaath.com";
 
 // The newsletter boxes stay hidden until the ashram has its own email list.
-export const features = { newsletter: false };
+// The "Ask the Ashram" chat window is off for now; set helpdesk to true to bring it back.
+export const features: { newsletter: boolean; helpdesk: boolean } = { newsletter: false, helpdesk: false };
 
 export const nav = [
   { label: "The Murti", href: "/murti", hint: "50 ft Badrinaath Mahadev" },

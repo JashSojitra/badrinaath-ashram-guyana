@@ -1,5 +1,7 @@
 # Ask the Ashram: the website helpdesk
 
+**Off for now.** The chat window is hidden. To bring it back, set `helpdesk: true` under `features` in `src/content/site.ts`.
+
 The "Ask the Ashram" button on every page answers visitors' questions.
 
 - **Topic buttons** (Darshan Times, Directions, How to Apply…) always use built-in scripted answers. They're free and instant.

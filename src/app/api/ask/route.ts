@@ -1,3 +1,4 @@
+import { features } from "@/content/site";
 import { HELPDESK_RULES } from "@/lib/helpdesk-knowledge";
 import { knowledgeText } from "@/lib/knowledge";
 
@@ -42,6 +43,7 @@ async function bump(key: string, ttlSeconds: number) {
 type Turn = { role: "user" | "assistant"; text: string };
 
 export async function POST(request: Request) {
+  if (!features.helpdesk) return Response.json({ mode: "scripted", reason: "off" });
   const key = clean(process.env.ANTHROPIC_API_KEY);
   // without both a key and a counter we can't promise the monthly cap, so stay scripted
   if (!key || !redisUrl() || !redisToken()) return Response.json({ mode: "scripted", reason: "not-configured" });

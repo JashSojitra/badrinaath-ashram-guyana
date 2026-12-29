@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { wrapCls } from "@/lib/ui";
-import { settings } from "@/content/site";
+import { features, settings } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -13,10 +13,10 @@ const sections: { h: string; p: React.ReactNode }[] = [
     h: "Visiting the website",
     p: <>You can browse the whole site without signing in or giving us anything. We count page visits with Vercel Web Analytics, which uses no cookies and does not identify you.</>,
   },
-  {
+  ...(features.helpdesk ? [{
     h: "The helpdesk",
     p: <>Questions typed into the helpdesk are sent to Anthropic to write an answer. We don&apos;t save your questions, and please don&apos;t type personal details into it.</>,
-  },
+  }] : []),
   {
     h: "Staff sign in",
     p: <>Ashram volunteers sign in to the admin dashboard with Google. We store their name, email address and profile photo so we know who made each change. Visitors never need to sign in.</>,
