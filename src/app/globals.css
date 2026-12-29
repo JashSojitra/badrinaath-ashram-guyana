@@ -2,6 +2,9 @@
 
 /* short phone screens, such as a link opened inside Instagram */
 @custom-variant short (@media (max-height: 720px) and (orientation: portrait));
+/* the opening's two layouts: murti above the mandir on phones, side by side on anything wider */
+@custom-variant stack (@media (max-aspect-ratio: 4/5));
+@custom-variant wide (@media not (max-aspect-ratio: 4/5));
 
 @theme {
   /* text scale: four text sizes; titles use the three display sizes below (.t-1, .t-2, .t-hero) */
@@ -399,4 +402,19 @@ html.lite .ring-turn { animation: none; }
 @layer components {
   .on-sky .btn-ghost-light { color: var(--color-terra-deep); box-shadow: inset 0 0 0 1.5px rgb(147 3 33 / 0.45); }
   .on-sky .btn-ghost-light:hover { box-shadow: inset 0 0 0 1.5px var(--color-terra-deep); background: #fff; }
+}
+
+/* the opening: --band is the crimson strip the words sit on; the murti and mandir are sized from what is left */
+.opening-stage { --band: 16.75rem; --murti: min(118svh, 74vw); --mandir: min(55vw, max(62svh, min(50vw, (72svh - var(--band) - 72px) * 1.86))); }
+@media (min-width: 768px) { .opening-stage { --band: 9.5rem; } }
+@media (max-height: 720px) and (orientation: portrait) { .opening-stage { --band: 14.75rem; } }
+@media (max-height: 480px) and (orientation: landscape) { .opening-stage { --band: 6.25rem; --murti: 105svh; } }
+.opening-sky { position: absolute; left: -3%; right: -3%; top: -1%; height: calc((100svh - var(--band)) / 0.66); }
+.opening-band { position: absolute; inset: calc(100svh - var(--band)) 0 auto; height: 100svh; background: linear-gradient(180deg, var(--color-terra-deep), var(--color-night) var(--band)); border-top: 3px solid var(--color-gold); }
+.opening-murti { position: absolute; aspect-ratio: 1120 / 2170; height: var(--murti); top: max(72px + 3svh, 100svh - var(--band) + 1rem - var(--murti)); right: max(1.5vw, 20vw - var(--murti) * 0.258); }
+.opening-mandir { position: absolute; aspect-ratio: 1640 / 880; width: var(--mandir); bottom: calc(var(--band) - 0.75rem); right: 42vw; }
+@media (max-aspect-ratio: 4/5) {
+  .opening-stage { --room: calc(86svh - var(--band) - 72px); --murti: calc(var(--room) * 1.42); --mandir: calc(var(--room) * 0.74); }
+  .opening-murti { top: calc(72px + 14svh); right: auto; left: calc(50% - var(--murti) * 0.25); }
+  .opening-mandir { right: auto; left: calc(50% - var(--mandir) * 0.44); }
 }

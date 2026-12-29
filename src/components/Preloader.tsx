@@ -5,7 +5,7 @@ import { useImg } from "@/components/SiteImages";
 import Image from "@/components/ui/SiteImage";
 import { AnimatePresence, motion } from "motion/react";
 
-const ASSETS = ["/img/approach/sky.webp", "/img/approach/murti.webp", "/img/approach/mandir.webp", "/img/approach/treetops.webp", "/img/ring.svg"];
+const ASSETS = ["/img/approach/sky.webp", "/img/approach/murti.webp", "/img/approach/mandir.webp"];
 
 /** A short veil while the opening scene's layers load. Never holds longer than about 2.5 seconds. */
 export default function Preloader() {
