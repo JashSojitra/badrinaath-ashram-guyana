@@ -117,7 +117,7 @@ export const journey: { year: string; text: string; photos: Photo[] }[] = [
   },
   {
     year: "2025",
-    text: "The Grand Inauguration in February, with a six-session Maha Shiv Puran Yajna from February 12 to 16. The vyas was Dr. Yudhishthir Dhanrajh, Pandit Munesh's son.",
+    text: "The Grand Inauguration in February, with a six-session Maha Shivapuran Yajna from February 12 to 16. The officiating Vyas was Dr. Yudhishthir Dhanrajh, Pandit Munesh's son.",
     photos: [
       { src: "/img/p/journey-painting.webp", alt: "The murti being painted, still in scaffolding" },
       { src: "/img/p/murti-flags.webp", alt: "The finished murti under strings of flags" },

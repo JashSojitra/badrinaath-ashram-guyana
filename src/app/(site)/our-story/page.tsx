@@ -52,16 +52,16 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      {/* short on purpose: his full bio is on its way */}
       <section aria-labelledby="yudhishthir" className="bg-ivory py-24 md:py-32">
         <div className={`${wrapCls} grid gap-12 md:grid-cols-12 md:items-center`}>
           <div className="arch relative mx-auto aspect-[4/5] w-[min(78vw,400px)] overflow-hidden bg-night md:col-span-4 md:w-full">
-            <Image src="/img/p/leaders-dr-yudhishthir-dhanrajh.webp" alt="Dr. Yudhishthir Dhanrajh speaking from the vyas peeth, with a harmonium" fill sizes="(min-width: 768px) 32vw, 78vw" className="object-cover object-top" />
+            <Image src="/img/p/leaders-dr-yudhishthir-dhanrajh.webp" alt="Dr. Yudhishthir Dhanrajh speaking from the Vyas peeth, with a harmonium" fill sizes="(min-width: 768px) 32vw, 78vw" className="object-cover object-top" />
           </div>
           <div className="md:col-span-7 md:col-start-6">
             <SectionHead id="yudhishthir" title="Dr. Yudhishthir Dhanrajh" />
-            <p className={p}>Pandit Munesh&apos;s son carries the family&apos;s panditai into its third generation, as a spiritual leader and jyotishi.</p>
-            <p className={p}>In February 2025 he was the vyas of the Maha Shiv Puran Yajna held for the inauguration of the 50 ft murti of Bhagwan Shiva at the ashram.</p>
+            <p className={p}>Born and raised in Guyana, he carries the family&apos;s Purohit Parampara into its third generation as a katha vachak, jyotish acharya and spiritual leader. He is a Vyas like his grandfather, the late Pandit Dhanrajh Senior, and his father, Pandit Munesh Dhanrajh, who both trained him in Purohit Karma.</p>
+            <p className={p}>After a university degree in Biomedical Science, he studied Sanskrit, Jyotish and Dharma Shastra in Kashi, and the Shrimad Bhagwat Mahapuran in Vrindavan. He now serves at Brampton Triveni Mandir in Canada, where his kathas bring together Hindi, English, Sanskrit, bhajans and kirtan.</p>
+            <p className={p}>In February 2025 he was the officiating Vyas of the Maha Shivapuran Yajna for the inauguration of the 50 ft murti of Bhagwan Shiva at the ashram, which took place on Magh Purnima.</p>
           </div>
         </div>
       </section>
