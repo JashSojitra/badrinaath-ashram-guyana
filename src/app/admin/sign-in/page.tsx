@@ -17,8 +17,8 @@ async function SignIn({ searchParams }: { searchParams: Promise<{ error?: string
     <div className="grid min-h-svh place-items-center bg-night px-5 py-16 text-ivory">
       <div className="w-full max-w-sm text-center">
         <Image src="/img/seal-white.png" alt="" width={80} height={80} className="mx-auto h-20 w-20" />
-        <h1 className="font-display mt-6 text-4xl">Mandir admin</h1>
-        <p className="mt-3 text-ivory/70">Update flyers, events, classes and the popup. Sign in with the Google account you use for mandir work.</p>
+        <h1 className="font-display mt-6 text-4xl">Ashram admin</h1>
+        <p className="mt-3 text-ivory/70">Update flyers, events, classes and the popup. Sign in with the Google account you use for ashram work.</p>
         <div className="mt-8">
           <GoogleButton />
         </div>
