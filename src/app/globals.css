@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* short phone screens, such as a link opened inside Instagram */
+@custom-variant short (@media (max-height: 720px) and (orientation: portrait));
+
 @theme {
   /* text scale: four text sizes; titles use the three display sizes below (.t-1, .t-2, .t-hero) */
   --text-xs: 0.875rem;

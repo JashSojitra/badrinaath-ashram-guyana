@@ -247,7 +247,7 @@ export default function Opening() {
 
         {/* the logo's disc and ring */}
         <div data-depth="26" className="absolute inset-0" aria-hidden>
-          <div className="ring-fly absolute left-[73vw] top-[calc(36px+46svh)] -ml-[min(56svh,34vw)] -mt-[min(56svh,34vw)] h-[min(112svh,68vw)] w-[min(112svh,68vw)] portrait:left-1/2 portrait:top-[50svh] portrait:-ml-[60vw] portrait:-mt-[60vw] portrait:h-[120vw] portrait:w-[120vw]">
+          <div className="ring-fly absolute left-[73vw] top-[calc(36px+46svh)] -ml-[min(56svh,34vw)] -mt-[min(56svh,34vw)] h-[min(112svh,68vw)] w-[min(112svh,68vw)] portrait:left-1/2 portrait:top-[50svh] portrait:-ml-[min(60vw,28svh)] portrait:-mt-[min(60vw,28svh)] portrait:h-[min(120vw,56svh)] portrait:w-[min(120vw,56svh)]">
             <div className="absolute inset-[13%] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,.95)_0%,rgba(255,255,255,.6)_55%,rgba(209,235,253,.35)_100%)]" />
             <div className="ring-in absolute inset-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -267,7 +267,7 @@ export default function Opening() {
 
         {/* the window through the mandir's arch, out to the murti after dark; it sits behind nothing but the arch itself */}
         <div data-depth="64" className="absolute inset-0">
-          <div ref={box} className="absolute bottom-[4svh] left-[15vw] aspect-[1640/880] w-[min(72vw,138svh)] portrait:bottom-[19svh] portrait:left-[-19vw] portrait:w-[138vw]">
+          <div ref={box} className="absolute bottom-[4svh] left-[15vw] aspect-[1640/880] w-[min(72vw,138svh)] portrait:bottom-[19svh] portrait:left-1/2 portrait:-ml-[min(69vw,32svh)] portrait:w-[min(138vw,64svh)]">
             <div className="mandir-fly absolute inset-0">
               <div className="mandir-in absolute inset-0">
                 <Image src="/img/approach/mandir.webp" alt="Triveni Mandir in Guyana, with its flags" fill priority sizes="(orientation: portrait) 138vw, 72vw" className="object-contain" />
@@ -281,7 +281,7 @@ export default function Opening() {
 
         {/* treetops, nearest the camera */}
         <div data-depth="110" className="pointer-events-none absolute inset-x-[-6%] bottom-[-15svh] portrait:bottom-[2svh]">
-          <div className="trees-fly aspect-[2600/600] w-full origin-bottom portrait:ml-[-70vw] portrait:w-[250vw]">
+          <div className="trees-fly aspect-[2600/600] w-full origin-bottom portrait:relative portrait:left-1/2 portrait:-ml-[max(56vw,min(125vw,58svh))] portrait:w-[max(112vw,min(250vw,116svh))]">
             <div className="trees-in absolute inset-0">
               <Image src="/img/approach/treetops.webp" alt="" fill priority sizes="(orientation: portrait) 250vw, 112vw" className="object-cover object-top" />
               {/* ground under the treetops, for tall phones */}
@@ -302,8 +302,8 @@ export default function Opening() {
         <div className="copy-out pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_14%_24%,rgba(255,255,255,.72),transparent)] portrait:bg-[linear-gradient(180deg,rgba(255,255,255,.6)_0%,transparent_30%)]" />
         <div className="copy-out pointer-events-none absolute inset-x-0 bottom-0 h-[38%] scrim-up [--scrim-a:.96] portrait:h-[44%]" />
         <h1 className="copy-out font-logo absolute inset-x-0 top-[calc(72px+2.5svh)] px-5 text-center leading-[1.02] text-terra-deep landscape:top-[calc(72px+7svh)] landscape:text-left md:px-8 2xl:pl-[max(2rem,calc((100vw-92rem)/2+2rem))]">
-          <span className="in block text-[min(12.8vw,9svh)] landscape:text-[min(5.6vw,12svh)]">Badrinaath</span>
-          <span className="in block text-[min(8.6vw,6svh)] text-[#a8480a] landscape:text-[min(3.9vw,8.4svh)]">Ashram</span>
+          <span className="in block text-[min(12.8vw,6.6svh)] landscape:text-[min(5.6vw,12svh)]">Badrinaath</span>
+          <span className="in block text-[min(8.6vw,4.4svh)] text-[#a8480a] landscape:text-[min(3.9vw,8.4svh)]">Ashram</span>
         </h1>
         <div className="copy-out absolute inset-x-0 bottom-0 z-10">
           <div className="mx-auto flex max-w-[92rem] flex-col gap-4 px-5 pb-[6.4rem] max-md:portrait:items-center max-md:portrait:text-center md:flex-row md:items-end md:justify-between md:px-8 md:pb-8">
@@ -343,10 +343,10 @@ export default function Opening() {
         <div className="night-copy invisible absolute inset-x-0 bottom-0 z-10 opacity-0">
           <div className="mx-auto max-w-[92rem] px-5 pb-[7rem] md:px-8 md:pb-14">
             <h2 className="font-display t-1 max-w-[9ch] portrait:max-w-[13ch]">Open All Day and All Night</h2>
-            <p className="t-lede mt-4 max-w-[30rem] text-ivory/85">Darshan of Bhagwan Shiva is open every day. Come by daylight, or after dark when the lights are on.</p>
-            <div className="mt-6 flex flex-wrap gap-2.5">
+            <p className="t-lede mt-4 max-w-[30rem] text-ivory/85 short:hidden">Darshan of Bhagwan Shiva is open every day. Come by daylight, or after dark when the lights are on.</p>
+            <div className="mt-6 flex flex-wrap gap-2.5 short:mt-4">
               <Link href="/visit" className="btn btn-gold">Plan your visit</Link>
-              <Link href="/murti" className="btn btn-ghost-light">How the murti was built</Link>
+              <Link href="/murti" className="btn btn-ghost-light short:hidden">How the murti was built</Link>
             </div>
           </div>
         </div>
