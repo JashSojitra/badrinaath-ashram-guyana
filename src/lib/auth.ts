@@ -19,7 +19,7 @@ export function authOptions() {
     appName: "Badrinaath Ashram",
     baseURL: baseURL(),
     // both addresses work while the domain moves (and the vercel.app one stays as a backup)
-    trustedOrigins: ["https://badrinaath.com", "https://www.badrinaath.com", "https://badrinaath-ashram.vercel.app"],
+    trustedOrigins: ["https://badrinaath.com", "https://www.badrinaath.com", "https://badrinaath-ashram-guyana.vercel.app"],
     secret: process.env.BETTER_AUTH_SECRET,
     database: pool(),
     socialProviders: {

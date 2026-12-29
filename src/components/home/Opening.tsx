@@ -6,24 +6,25 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Magnetic from "../Magnetic";
+import CssPetals from "../three/CssPetals";
 import { isLite } from "@/lib/lite";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /*
-  The ashram's logo, brought to life. The logo's own ring of trishuls turns in a blue sky; inside it stands
-  the real murti, with the mandir in front, both cut out of their photographs. Scrolling turns day into
-  night and moves in to the murti after dark. Only opacity and transforms move, so phones keep up.
+  The ashram's logo as a place you can fly through. Sky and river behind, the logo's ring of trishuls, the
+  real murti inside it, the mandir in front and treetops nearest the camera. One swipe or wheel flick flies
+  past the murti, through the trishul arch on the mandir's shikhara, and out to the murti after dark.
+  Scrolling back up to the top plays it in reverse. Only transforms, opacity and one clip move.
 */
 
-// a fixed star field, so the server and the browser draw the same sky
-const STARS = Array.from({ length: 90 }, (_, i) => {
-  const r = (n: number) => ((Math.sin(i * 127.1 + n * 311.7) * 43758.5453) % 1 + 1) % 1;
-  return { x: +(r(1) * 100).toFixed(2), y: +(r(2) * 72).toFixed(2), s: +(0.8 + r(3) * 1.5).toFixed(2), o: +(0.35 + r(4) * 0.6).toFixed(2) };
-});
+// the arch around the trishul, as fractions of the mandir cut-out
+const ARCH = { cx: 0.426, cy: 0.436, w: 0.104, h: 0.31 };
 
 export default function Opening() {
   const root = useRef<HTMLElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const [reduced, setReduced] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -35,113 +36,311 @@ export default function Opening() {
     return () => window.removeEventListener("ashram:ready", onReady);
   }, []);
 
-  // entrance, after the loading veil lifts
+  // entrance, after the loading veil lifts: the camera settles into the scene
   useGSAP(
     () => {
       if (!ready || reduced) return;
       const q = gsap.utils.selector(root);
       gsap
         .timeline({ defaults: { ease: "expo.out" } })
-        .fromTo(q(".ring-in"), { scale: 0.7, rotate: -40 }, { scale: 1, rotate: 0, duration: 2.4 }, 0)
-        .fromTo(q(".murti-in"), { y: isLite() ? 60 : 160 }, { y: 0, duration: 2 }, 0.1)
-        .fromTo(q(".mandir-in"), { y: isLite() ? 40 : 120 }, { y: 0, duration: 1.8 }, 0.35)
-        .fromTo(q(".in"), { y: 26 }, { y: 0, duration: 1.2, stagger: 0.08 }, 0.2);
+        .fromTo(q(".sky-in"), { scale: 1.18 }, { scale: 1.04, duration: 2.8 }, 0)
+        .fromTo(q(".ring-in"), { scale: 0.6, rotate: -50 }, { scale: 1, rotate: 0, duration: 2.6 }, 0.1)
+        .fromTo(q(".murti-in"), { yPercent: 14 }, { yPercent: 0, duration: 2.2 }, 0.1)
+        .fromTo(q(".mandir-in"), { yPercent: 26 }, { yPercent: 0, duration: 2 }, 0.3)
+        .fromTo(q(".trees-in"), { yPercent: 60 }, { yPercent: 0, duration: 2 }, 0.45)
+        .fromTo(q(".in"), { y: 30 }, { y: 0, duration: 1.2, stagger: 0.08 }, 0.4);
     },
     { scope: root, dependencies: [ready, reduced] },
   );
 
-  // day to night
+  // the scene leans with the pointer, near layers more than far ones (computers with a mouse only)
+  useGSAP(
+    () => {
+      if (reduced || isLite() || !window.matchMedia("(pointer: fine)").matches) return;
+      const layers = gsap.utils.toArray<HTMLElement>("[data-depth]", root.current).map((el) => ({
+        d: Number(el.dataset.depth),
+        x: gsap.quickTo(el, "x", { duration: 1.1, ease: "power3.out" }),
+        y: gsap.quickTo(el, "y", { duration: 1.1, ease: "power3.out" }),
+      }));
+      const move = (e: PointerEvent) => {
+        if (window.scrollY > 4) return;
+        const nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
+        layers.forEach((l) => { l.x(-nx * l.d); l.y(-ny * l.d * 0.5); });
+      };
+      window.addEventListener("pointermove", move, { passive: true });
+      return () => window.removeEventListener("pointermove", move);
+    },
+    { scope: root, dependencies: [reduced], revertOnUpdate: true },
+  );
+
+  // the flight
   useGSAP(
     () => {
       if (reduced) return;
       const q = gsap.utils.selector(root);
-      gsap
-        .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: isLite() ? true : 0.6 } })
-        .to(q(".copy-out"), { autoAlpha: 0, y: -40, duration: 0.18 }, 0)
-        .to(q(".after-dark"), { opacity: 1, duration: 0.3 }, 0.05)
-        .to(q(".daylight"), { opacity: 0, duration: 0.3 }, 0.05)
-        .to(q(".scene"), { scale: 1.25, duration: 0.6, ease: "power1.in" }, 0.05)
-        .fromTo(q(".night-photo"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.22 }, 0.46)
-        .fromTo(q(".night-photo img"), { scale: 1.22 }, { scale: 1, duration: 0.54, ease: "power1.out" }, 0.46)
-        .fromTo(q(".night-copy"), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.18 }, 0.62);
+      const portal = q<HTMLElement>(".portal")[0];
+      const mandir = q<HTMLElement>(".mandir-fly")[0];
+      const S1 = 4.2;
+      const tall = () => window.innerHeight > window.innerWidth;
+      gsap.set(mandir, { transformOrigin: `${ARCH.cx * 100}% ${ARCH.cy * 100}%` });
+      const p = { k: 0 };
+      // k from 0 to 1: the mandir comes toward us with its arch moving to the middle of the screen.
+      // k from 1 to 2: the arch opens until it fills the screen.
+      const paint = () => {
+        const r = box.current!.getBoundingClientRect();
+        const vw = window.innerWidth, vh = portal.offsetHeight;
+        const top0 = portal.getBoundingClientRect().top;
+        const cx0 = r.left + ARCH.cx * r.width, cy0 = r.top - top0 + ARCH.cy * r.height;
+        const w0 = ARCH.w * r.width, h0 = ARCH.h * r.height;
+        const a = Math.min(p.k, 1), t = Math.max(p.k - 1, 0);
+        const glide = a * a * (3 - 2 * a), open = t * t * (3 - 2 * t);
+        const sc = 1 + (S1 - 1) * a * a;
+        const cx = cx0 + (vw / 2 - cx0) * glide, cy = cy0 + (vh * 0.56 - cy0) * glide;
+        const w = w0 * sc + (vw * 1.06 - w0 * sc) * open, h = h0 * sc + (vh * 1.9 - h0 * sc) * open;
+        const y = cy + (vh * 0.86 - cy) * open;
+        gsap.set(mandir, { x: cx - cx0, y: cy - cy0, scale: sc + open * 3 });
+        const L = cx - w / 2, T = y - h / 2, rx = (w / 2) * (1 - open), ry = Math.min(h * 0.42, w * 0.62) * (1 - open);
+        const px = (n: number) => `${n.toFixed(1)}px`;
+        portal.style.clipPath = `inset(${px(T)} ${px(vw - L - w)} ${px(vh - T - h)} ${px(L)} round ${px(rx)} ${px(rx)} 0 0 / ${px(ry)} ${px(ry)} 0 0)`;
+      };
+      paint();
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } });
+      tl.to(q(".copy-out"), { autoAlpha: 0, y: -50, duration: 0.16 }, 0)
+        .to(q(".sky-fly"), { scale: 1.35, duration: 0.7 }, 0)
+        .to(q(".ring-fly"), { scale: 2.6, rotate: 70, duration: 0.55, ease: "power1.in" }, 0)
+        .to(q(".ring-fly"), { opacity: 0, duration: 0.18 }, 0.36)
+        .to(q(".murti-fly"), { scale: 1.75, xPercent: 34, duration: 0.6, ease: "power1.in" }, 0)
+        .to(q(".trees-fly"), { scale: 2, yPercent: 190, duration: 0.34, ease: "power1.in" }, 0)
+        .fromTo(q(".cloud-l"), { x: "-70vw", scale: 0.9, opacity: 0 }, { x: "-20vw", scale: 2.6, opacity: 0.95, duration: 0.2, ease: "power1.in" }, 0.06)
+        .to(q(".cloud-l"), { x: "-150vw", scale: 5, opacity: 0, duration: 0.22, ease: "power1.in" }, 0.26)
+        .fromTo(q(".cloud-r"), { x: "70vw", scale: 0.9, opacity: 0 }, { x: "24vw", scale: 2.6, opacity: 0.95, duration: 0.2, ease: "power1.in" }, 0.1)
+        .to(q(".cloud-r"), { x: "150vw", scale: 5, opacity: 0, duration: 0.22, ease: "power1.in" }, 0.3)
+        .to(q(".after-dark"), { opacity: 1, duration: 0.34 }, 0.2)
+        .fromTo(portal, { opacity: 0 }, { opacity: 1, duration: 0.14 }, 0.12)
+        .to(p, { k: 1, duration: 0.52, ease: "none", onUpdate: paint }, 0)
+        .to(p, { k: 2, duration: 0.24, ease: "power1.in", onUpdate: paint }, 0.52)
+        // the murti's face waits in the middle of the arch, then settles beside the words
+        .fromTo(q(".portal-img"), { scale: 0.5, x: () => (tall() ? 0 : window.innerWidth * -0.15), y: () => window.innerHeight * (tall() ? 0.21 : 0.12) }, { scale: 0.8, duration: 0.42 }, 0.1)
+        .to(q(".portal-img"), { scale: 1, x: 0, y: 0, duration: 0.3, ease: "power2.out" }, 0.52)
+        .fromTo(q(".night-copy"), { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.82);
+
+      const end = () => root.current!.offsetHeight - window.innerHeight;
+      let gliding = false;
+      const st = ScrollTrigger.create({
+        trigger: root.current,
+        start: "top top",
+        end: "bottom bottom",
+        invalidateOnRefresh: true,
+        onRefresh: paint,
+        // scrollbar, keyboard or anything else that moves the page: follow it exactly
+        onUpdate: (self) => {
+          if (!gliding) tl.progress(self.progress);
+        },
+      });
+
+      // One gesture plays the whole flight. The first swipe or wheel flick is caught before the page moves,
+      // then one tween drives the flight and the scroll together.
+      const html = document.documentElement;
+      const lenis = () => (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+      const block = (e: Event) => {
+        if (gliding && e.cancelable) e.preventDefault();
+      };
+      let tween: gsap.core.Tween | undefined;
+      const glide = (to: 0 | 1) => {
+        if (gliding) return;
+        gliding = true;
+        lenis()?.stop();
+        // the pointer lean lets go so the flight starts square on
+        gsap.to(q("[data-depth]"), { x: 0, y: 0, duration: 0.4, overwrite: "auto" });
+        html.style.overflow = "hidden";
+        const from = tl.progress();
+        const o = { t: from };
+        const e = end();
+        tween = gsap.to(o, {
+          t: to,
+          duration: (to ? 2.9 : 1.9) * Math.max(0.35, Math.abs(to - from)),
+          ease: to ? "sine.inOut" : "power2.inOut",
+          onUpdate: () => {
+            tl.progress(o.t);
+            window.scrollTo(0, o.t * e);
+          },
+          onComplete: () => {
+            html.style.overflow = "";
+            lenis()?.start();
+            // a short grace so the last swipe's tail doesn't start the reverse
+            setTimeout(() => (gliding = false), 250);
+          },
+        });
+      };
+
+      let touchY = 0;
+      const atTop = () => window.scrollY < 4;
+      const inside = () => window.scrollY > 4 && window.scrollY < end() - 4;
+      const onWheel = (e: WheelEvent) => {
+        if (gliding) return block(e);
+        if (atTop() && e.deltaY > 0) {
+          e.preventDefault();
+          glide(1);
+        }
+      };
+      const onTouchStart = (e: TouchEvent) => (touchY = e.touches[0].clientY);
+      const onTouchMove = (e: TouchEvent) => {
+        if (gliding) return block(e);
+        if (atTop() && touchY - e.touches[0].clientY > 6) {
+          e.preventDefault();
+          glide(1);
+        }
+      };
+      const onKey = (e: KeyboardEvent) => {
+        if (!atTop() || gliding || (e.target as HTMLElement).closest("a,button,input,textarea,[role=dialog]")) return;
+        if (["ArrowDown", "PageDown", " "].includes(e.key)) {
+          e.preventDefault();
+          glide(1);
+        }
+      };
+      let lastY = window.scrollY;
+      const onScroll = () => {
+        const y = window.scrollY;
+        if (!gliding && inside() && y < lastY) glide(0);
+        lastY = y;
+      };
+      const fly = () => glide(1);
+      const el = root.current!;
+      window.addEventListener("ashram:fly", fly);
+      // listen on the opening itself, so the phone menu and the helpdesk keep their own scrolling
+      el.addEventListener("wheel", onWheel, { passive: false });
+      el.addEventListener("touchstart", onTouchStart, { passive: true });
+      el.addEventListener("touchmove", onTouchMove, { passive: false });
+      window.addEventListener("keydown", onKey);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => {
+        tween?.kill();
+        st.kill();
+        window.removeEventListener("ashram:fly", fly);
+        el.removeEventListener("wheel", onWheel);
+        el.removeEventListener("touchstart", onTouchStart);
+        el.removeEventListener("touchmove", onTouchMove);
+        window.removeEventListener("keydown", onKey);
+        window.removeEventListener("scroll", onScroll);
+        html.style.overflow = "";
+        lenis()?.start();
+      };
     },
-    { scope: root, dependencies: [reduced] },
+    { scope: root, dependencies: [reduced], revertOnUpdate: true },
   );
 
+  const cue = () => window.dispatchEvent(new Event("ashram:fly"));
+
   return (
-    <section ref={root} data-opening aria-label="Welcome" className={`relative bg-sand ${reduced ? "h-[100svh]" : "h-[260svh]"}`}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[linear-gradient(180deg,#73b9f8_0%,#bcdcfb_52%,#fff_100%)]">
-        <div className="after-dark absolute inset-0 bg-[linear-gradient(180deg,#0a0610_0%,#25061a_60%,#4a0514_100%)] opacity-0" aria-hidden>
-          <svg className="absolute inset-0 h-full w-full">
-            {STARS.map((s, i) => (
-              <circle key={i} cx={`${s.x}%`} cy={`${s.y}%`} r={s.s} fill="#ffe9d6" opacity={s.o} />
-            ))}
-          </svg>
+    <section ref={root} data-opening aria-label="Welcome" className={`on-night relative bg-night text-ivory ${reduced ? "h-[100svh]" : "h-[200svh]"}`}>
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        {/* sky and river, edge to edge */}
+        <div className="sky-fly absolute inset-0 origin-[50%_60%]">
+          <div data-depth="14" className="absolute inset-[-2%]">
+            <div className="sky-in absolute inset-0">
+              <Image src="/img/approach/sky.webp" alt="" fill priority sizes="(orientation: portrait) 230vw, 104vw" className="object-cover object-[30%_100%]" />
+            </div>
+          </div>
         </div>
+        <div className="after-dark absolute inset-0 bg-[linear-gradient(180deg,rgba(14,6,20,.94)_0%,rgba(74,5,20,.82)_100%)] opacity-0" aria-hidden />
 
-        <div className="scene absolute inset-0 origin-[74%_35%] portrait:origin-[50%_45%]">
-          {/* the logo's disc and ring */}
-          <div className="absolute left-[75vw] top-[55svh] h-[min(112svh,66vw)] w-[min(112svh,66vw)] -translate-x-1/2 -translate-y-1/2 portrait:left-1/2 portrait:top-[50svh] portrait:h-[118vw] portrait:w-[118vw]" aria-hidden>
-            <div className="daylight absolute inset-[13%] rounded-full bg-[radial-gradient(circle_at_50%_60%,#fff_0%,#eaf6ff_45%,#d1ebfd_100%)]" />
+        {/* the logo's disc and ring */}
+        <div data-depth="26" className="absolute inset-0" aria-hidden>
+          <div className="ring-fly absolute left-[73vw] top-[calc(36px+46svh)] -ml-[min(56svh,34vw)] -mt-[min(56svh,34vw)] h-[min(112svh,68vw)] w-[min(112svh,68vw)] portrait:left-1/2 portrait:top-[50svh] portrait:-ml-[60vw] portrait:-mt-[60vw] portrait:h-[120vw] portrait:w-[120vw]">
+            <div className="absolute inset-[13%] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,.95)_0%,rgba(255,255,255,.6)_55%,rgba(209,235,253,.35)_100%)]" />
             <div className="ring-in absolute inset-0">
-              <div className="ring-turn absolute inset-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/img/ring.svg" alt="" className="daylight absolute inset-0 h-full w-full" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/img/ring-saffron.svg" alt="" className="after-dark absolute inset-0 h-full w-full opacity-0" />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/img/ring.svg" alt="" className="ring-turn absolute inset-0 h-full w-full" />
             </div>
-          </div>
-
-          <div className="murti-in absolute left-[77vw] top-[13svh] aspect-[1120/2170] h-[108svh] -translate-x-1/2 portrait:left-[52%] portrait:top-[25svh] portrait:h-[74svh]">
-            <Image src="/img/approach/murti.webp" alt="The 50 ft murti of Bhagwan Shiva at Badrinaath Ashram" fill priority sizes="(orientation: portrait) 90vw, 45vw" className="object-contain object-top" />
-            <Image src="/img/approach/murti-night.webp" alt="" fill sizes="(orientation: portrait) 90vw, 45vw" className="after-dark object-contain object-top opacity-0" />
-          </div>
-
-          <div className="mandir-in absolute bottom-[2svh] left-[31vw] aspect-[1640/880] w-[min(56vw,112svh)] portrait:bottom-[21svh] portrait:left-1/2 portrait:w-[124vw] portrait:-translate-x-1/2">
-            <Image src="/img/approach/mandir.webp" alt="Triveni Mandir in Guyana, with its flags" fill priority sizes="(orientation: portrait) 124vw, 56vw" className="object-contain" />
-            <Image src="/img/approach/mandir-night.webp" alt="" fill sizes="(orientation: portrait) 124vw, 50vw" className="after-dark object-contain opacity-0" />
           </div>
         </div>
 
-        {/* morning mist at their feet */}
-        <div className="daylight pointer-events-none absolute inset-x-0 bottom-0 h-[19svh] bg-[linear-gradient(0deg,#fff_22%,rgba(255,255,255,.72)_52%,transparent_100%)] portrait:h-[36svh] portrait:bg-[linear-gradient(0deg,#fff_62%,rgba(255,255,255,.8)_78%,transparent_100%)]" />
-        <div className="after-dark pointer-events-none absolute inset-x-0 bottom-0 h-[34svh] bg-[linear-gradient(0deg,#2e040e_15%,transparent_100%)] opacity-0 portrait:h-[46svh] portrait:bg-[linear-gradient(0deg,#2e040e_64%,transparent_100%)]" />
+        <div data-depth="40" className="absolute inset-0">
+          <div className="murti-fly absolute left-[74vw] top-[calc(72px+3svh)] -ml-[calc(118svh*0.258)] aspect-[1120/2170] h-[118svh] origin-[45%_18%] portrait:left-[53%] portrait:top-[calc(72px+15svh)] portrait:-ml-[calc(78svh*0.258)] portrait:h-[78svh]">
+            <div className="murti-in absolute inset-0">
+              <Image src="/img/approach/murti.webp" alt="The 50 ft murti of Bhagwan Shiva at Badrinaath Ashram" fill priority sizes="(orientation: portrait) 100vw, 45vw" className="object-contain object-top" />
+              <Image src="/img/approach/murti-night.webp" alt="" fill sizes="(orientation: portrait) 100vw, 45vw" className="after-dark object-contain object-top opacity-0" />
+            </div>
+          </div>
+        </div>
 
-        <div className="copy-out absolute inset-x-0 top-[calc(72px+3svh)] px-5 text-center landscape:top-[calc(72px+9svh)] landscape:text-left md:px-8">
-          <div className="mx-auto max-w-[92rem]">
-            <h1 className="font-logo in leading-[1.02] text-terra-deep">
-              <span className="block text-[min(12.6vw,9svh)] landscape:text-[min(5.5vw,12svh)]">Badrinaath</span>
-              <span className="block text-[min(8.6vw,6svh)] text-[#b9540f] landscape:text-[min(3.8vw,8.4svh)]">Ashram</span>
-            </h1>
-            <div className="hidden landscape:block">
-              <p className="in mt-5 max-w-[24rem] text-lg leading-snug text-ink">A free school for Guyana&apos;s future pandits, and home of the 50 ft Shiva murti.</p>
-              <div className="in mt-6 flex flex-wrap gap-2.5">
+        {/* the window through the mandir's arch, out to the murti after dark; it sits behind nothing but the arch itself */}
+        <div data-depth="64" className="absolute inset-0">
+          <div ref={box} className="absolute bottom-[4svh] left-[15vw] aspect-[1640/880] w-[min(72vw,138svh)] portrait:bottom-[19svh] portrait:left-[-19vw] portrait:w-[138vw]">
+            <div className="mandir-fly absolute inset-0">
+              <div className="mandir-in absolute inset-0">
+                <Image src="/img/approach/mandir.webp" alt="Triveni Mandir in Guyana, with its flags" fill priority sizes="(orientation: portrait) 138vw, 72vw" className="object-contain" />
+                <Image src="/img/approach/mandir-night.webp" alt="" fill sizes="(orientation: portrait) 138vw, 72vw" className="after-dark object-contain opacity-0" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {!reduced && <div className="copy-out absolute inset-0"><CssPetals /></div>}
+
+        {/* treetops, nearest the camera */}
+        <div data-depth="110" className="pointer-events-none absolute inset-x-[-6%] bottom-[-15svh] portrait:bottom-[2svh]">
+          <div className="trees-fly aspect-[2600/600] w-full origin-bottom portrait:ml-[-70vw] portrait:w-[250vw]">
+            <div className="trees-in absolute inset-0">
+              <Image src="/img/approach/treetops.webp" alt="" fill priority sizes="(orientation: portrait) 250vw, 112vw" className="object-cover object-top" />
+              {/* ground under the treetops, for tall phones */}
+              <span className="absolute inset-x-0 top-[99%] h-[12svh] bg-[#1b2612]" />
+            </div>
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-0" aria-hidden>
+          {(["l", "r"] as const).map((s, i) => (
+            <div key={s} className={`cloud-${s} absolute left-1/2 top-[38%] -ml-[45vmin] aspect-[900/420] w-[90vmin] opacity-0`}>
+              <Image src={`/img/approach/cloud-${i + 1}.webp`} alt="" fill sizes="90vmin" className="object-contain" />
+            </div>
+          ))}
+        </div>
+
+        {/* words over the scene */}
+        <div className="copy-out pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_14%_24%,rgba(255,255,255,.72),transparent)] portrait:bg-[linear-gradient(180deg,rgba(255,255,255,.6)_0%,transparent_30%)]" />
+        <div className="copy-out pointer-events-none absolute inset-x-0 bottom-0 h-[38%] scrim-up [--scrim-a:.96] portrait:h-[44%]" />
+        <h1 className="copy-out font-logo absolute inset-x-0 top-[calc(72px+2.5svh)] px-5 text-center leading-[1.02] text-terra-deep landscape:top-[calc(72px+7svh)] landscape:text-left md:px-8 2xl:pl-[max(2rem,calc((100vw-92rem)/2+2rem))]">
+          <span className="in block text-[min(12.8vw,9svh)] landscape:text-[min(5.6vw,12svh)]">Badrinaath</span>
+          <span className="in block text-[min(8.6vw,6svh)] text-[#a8480a] landscape:text-[min(3.9vw,8.4svh)]">Ashram</span>
+        </h1>
+        <div className="copy-out absolute inset-x-0 bottom-0 z-10">
+          <div className="mx-auto flex max-w-[92rem] flex-col gap-4 px-5 pb-[6.4rem] max-md:portrait:items-center max-md:portrait:text-center md:flex-row md:items-end md:justify-between md:px-8 md:pb-8">
+            <p className="in max-w-[27rem] leading-snug md:text-lg [text-shadow:0_2px_14px_rgba(46,4,14,.9)]">
+              <span className="font-semibold">A free school for Guyana&apos;s future pandits, and home of the 50 ft Shiva murti.</span>
+              <span className="mt-1 block text-sm text-ivory/80">Pictured with Triveni Mandir, Guyana</span>
+            </p>
+            <div className="in flex flex-wrap items-center gap-2.5 max-md:portrait:justify-center">
+              <Magnetic>
                 <Link href="/admissions" className="btn btn-gold">Apply to study</Link>
+              </Magnetic>
+              <Magnetic>
                 <Link href="/visit" className="btn bg-ivory text-terra-deep hover:bg-sand">Plan your visit</Link>
-              </div>
+              </Magnetic>
+              {!reduced && (
+                <button type="button" onClick={cue} className="ml-1 hidden items-center gap-3 rounded-full py-2 pl-2 pr-4 text-sm font-semibold text-ivory/90 hover:text-gold-soft lg:flex">
+                  <span className="grid h-9 w-6 shrink-0 justify-center rounded-full pt-1.5 ring-1 ring-ivory/60" aria-hidden>
+                    <span className="block h-2 w-1 animate-[wheel_1.6s_ease-in-out_infinite] rounded-full bg-gold" />
+                  </span>
+                  Scroll to enter
+                </button>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="copy-out absolute inset-x-0 bottom-0 px-5 pb-[6.4rem] text-center landscape:hidden">
-          <p className="in mx-auto max-w-[21rem] leading-snug text-ink">A free school for Guyana&apos;s future pandits, and home of the 50 ft Shiva murti.</p>
-          <div className="in mt-4 flex justify-center gap-2.5">
-            <Link href="/admissions" className="btn btn-gold">Apply to study</Link>
-            <Link href="/visit" className="btn bg-terra-deep text-ivory hover:bg-terra">Plan your visit</Link>
-          </div>
-        </div>
-        <p className="copy-out absolute bottom-5 right-8 hidden text-sm text-ink/75 md:landscape:block">Triveni Mandir and Badrinaath Mahadev, Guyana</p>
-
-        {/* after dark */}
-        <div className="night-photo invisible absolute inset-0 overflow-hidden bg-black opacity-0">
-          {/* set off to one side (or higher, on phones) so the words never cover the face */}
-          <div className="absolute inset-0 landscape:left-[14vw] landscape:w-screen portrait:-top-[30svh] portrait:h-[130svh]">
-            <Image src="/img/approach/night.webp" alt="The murti lit up in blue light at night" fill sizes="(orientation: portrait) 220vw, 100vw" className="object-cover object-[52%_40%]" />
+        {/* through the arch: the murti after dark */}
+        <div className="portal absolute inset-0 overflow-hidden bg-black opacity-0" style={{ clipPath: "inset(50%)" }}>
+          <div className="portal-img absolute inset-0 origin-[65%_42%] portrait:origin-[50%_34%]">
+            {/* set off to one side (or higher, on phones) so the words never cover the face */}
+            <div className="absolute inset-0 landscape:left-[14vw] landscape:w-screen portrait:-top-[30svh] portrait:h-[130svh]">
+              <Image src="/img/approach/night.webp" alt="The murti lit up in blue light at night" fill sizes="(orientation: portrait) 220vw, 100vw" className="object-cover object-[52%_40%]" />
+            </div>
           </div>
           <div className="absolute inset-x-0 bottom-0 h-[58%] scrim-up [--scrim-a:0.98]" />
         </div>
-        <div className="night-copy on-night invisible absolute inset-x-0 bottom-0 z-10 text-ivory opacity-0">
+        <div className="night-copy invisible absolute inset-x-0 bottom-0 z-10 opacity-0">
           <div className="mx-auto max-w-[92rem] px-5 pb-[7rem] md:px-8 md:pb-14">
             <h2 className="font-display t-1 max-w-[9ch] portrait:max-w-[13ch]">Open All Day and All Night</h2>
             <p className="t-lede mt-4 max-w-[30rem] text-ivory/85">Darshan of Bhagwan Shiva is open every day. Come by daylight, or after dark when the lights are on.</p>

@@ -20,7 +20,7 @@ export default function MadeBy() {
   const [overHero, setOverHero] = useState(true);
   // the home hero has its own text in that corner, so wait until it's scrolled past
   useEffect(() => {
-    const check = () => setOverHero(window.scrollY < window.innerHeight * 2.2);
+    const check = () => setOverHero(window.scrollY < window.innerHeight * 1.7);
     check();
     window.addEventListener("scroll", check, { passive: true });
     return () => window.removeEventListener("scroll", check);

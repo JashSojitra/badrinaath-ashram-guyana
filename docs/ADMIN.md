@@ -38,7 +38,7 @@ Any Postgres works (Supabase, for example): just set `DATABASE_URL` to its conne
 2. **APIs & Services → OAuth consent screen**: choose External, app name "Badrinaath Ashram", support email badrinaathashram@gmail.com. Only the basic scopes (email, profile) are needed.
    - Then **publish** the consent screen (home page link and /privacy link, no logo). While it says "Testing", only emails listed as test users can sign in.
 3. **Credentials → Create credentials → OAuth client ID → Web application**. Under **Authorized redirect URIs**, add one for each address the site uses:
-   - `https://badrinaath-ashram.vercel.app/api/auth/callback/google`
+   - `https://badrinaath-ashram-guyana.vercel.app/api/auth/callback/google`
    - `https://www.badrinaath.com/api/auth/callback/google` (once the domain is moved)
    - `http://localhost:3000/api/auth/callback/google` (for local work)
 4. Copy the client ID and secret.
@@ -52,7 +52,7 @@ Project → **Settings → Environment Variables**:
 | `GOOGLE_CLIENT_ID` | from step 2 |
 | `GOOGLE_CLIENT_SECRET` | from step 2 |
 | `BETTER_AUTH_SECRET` | any random 32+ characters, e.g. the output of `openssl rand -base64 32` |
-| `BETTER_AUTH_URL` | the address people use, e.g. `https://badrinaath-ashram.vercel.app` (change it to `https://www.badrinaath.com` when the domain moves) |
+| `BETTER_AUTH_URL` | the address people use, e.g. `https://badrinaath-ashram-guyana.vercel.app` (change it to `https://www.badrinaath.com` when the domain moves) |
 | `SUPER_ADMIN_EMAILS` | your Google email, e.g. `jash221434@gmail.com`. Comma-separate more than one. |
 
 Then **Deployments → Redeploy**. Open /admin, sign in, and you're the super admin.

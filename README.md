@@ -22,7 +22,7 @@ npm run build && npm start
 | `src/content/whatsOn.ts` | Starting events and classes (none yet). Once the database is connected they are edited at /admin |
 | `src/content/images.ts` | Every photo slot staff can replace at /admin |
 | `src/lib/tz.ts` | The one time zone constant, `America/Guyana` |
-| `src/components/home/Opening.tsx` | The opening: the logo's ring of trishuls in a blue sky, the murti inside it, the mandir in front, then night falls as you scroll |
+| `src/components/home/Opening.tsx` | The opening: sky and river, the logo's ring, the murti, the mandir and treetops in depth. One swipe flies through the mandir's trishul arch to the murti at night |
 | `public/img/approach/` | Its layers: murti and mandir cut-outs, each by day and by night, and the night photo |
 | `public/img/ring.svg`, `flames.svg` | The logo's trishul ring, traced, and the same ring unrolled into a border |
 | `src/app/globals.css` | Colours sampled from the logo: crimson, saffron, sky blue, black. Headings are Marcellus, the name is Cinzel |

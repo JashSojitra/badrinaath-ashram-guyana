@@ -27,7 +27,7 @@ export default function Helpdesk({ live }: { live?: { events: WhatsOnItem[]; cla
   const [overHero, setOverHero] = useState(true);
   // on the home page the hero has its own buttons in that corner, so wait until it's scrolled past
   useEffect(() => {
-    const check = () => setOverHero(window.scrollY < window.innerHeight * 2.2);
+    const check = () => setOverHero(window.scrollY < window.innerHeight * 1.7);
     check();
     window.addEventListener("scroll", check, { passive: true });
     return () => window.removeEventListener("scroll", check);
