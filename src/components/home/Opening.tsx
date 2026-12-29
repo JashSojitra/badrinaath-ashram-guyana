@@ -12,7 +12,7 @@ import { isLite } from "@/lib/lite";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /*
-  One calm picture: open sky, the murti on one side and the mandir on the other, neither covering the other,
+  The logo as a place: the murti framed by the ring of trishuls comes first, then the name, then a smaller mandir,
   with the words on their own crimson band below. Sizes live in .opening-stage (globals.css). One swipe or wheel flick flies
   past the murti, through the trishul arch on the mandir's shikhara, and out to the murti after dark.
   Scrolling back up to the top plays it in reverse. Only transforms, opacity and one clip move.
@@ -43,6 +43,7 @@ export default function Opening() {
       gsap
         .timeline({ defaults: { ease: "expo.out" } })
         .fromTo(q(".sky-in"), { scale: 1.18 }, { scale: 1.04, duration: 2.8 }, 0)
+        .fromTo(q(".ring-in"), { scale: 0.6, rotate: -50 }, { scale: 1, rotate: 0, duration: 2.6 }, 0.1)
         .fromTo(q(".murti-in"), { yPercent: 14 }, { yPercent: 0, duration: 2.2 }, 0.1)
         .fromTo(q(".mandir-in"), { yPercent: 26 }, { yPercent: 0, duration: 2 }, 0.3)
         .fromTo(q(".in"), { y: 30 }, { y: 0, duration: 1.2, stagger: 0.08 }, 0.4);
@@ -109,6 +110,8 @@ export default function Opening() {
       const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } });
       tl.to(q(".copy-out"), { autoAlpha: 0, y: -50, duration: 0.16 }, 0)
         .to(q(".sky-fly"), { scale: 1.35, duration: 0.7 }, 0)
+        .to(q(".ring-fly"), { scale: 2.6, rotate: 70, duration: 0.55, ease: "power1.in" }, 0)
+        .to(q(".ring-fly"), { opacity: 0, duration: 0.18 }, 0.36)
         .to(q(".murti-fly"), { scale: 1.75, xPercent: 34, duration: 0.6, ease: "power1.in" }, 0)
         .fromTo(q(".cloud-l"), { x: "-70vw", scale: 0.9, opacity: 0 }, { x: "-20vw", scale: 2.6, opacity: 0.95, duration: 0.2, ease: "power1.in" }, 0.06)
         .to(q(".cloud-l"), { x: "-150vw", scale: 5, opacity: 0, duration: 0.22, ease: "power1.in" }, 0.26)
@@ -243,10 +246,19 @@ export default function Opening() {
         </div>
         <div className="after-dark absolute inset-0 bg-[linear-gradient(180deg,rgba(14,6,20,.94)_0%,rgba(74,5,20,.82)_100%)] opacity-0" aria-hidden />
 
+        {/* the logo's disc and ring, a halo for the murti; both lean together so it stays centred */}
+        <div data-depth="22" className="absolute inset-0" aria-hidden>
+          <div className="ring-fly opening-ring">
+            <div className="absolute inset-[13%] rounded-full bg-[radial-gradient(circle,#fff_0%,rgba(255,255,255,.82)_60%,rgba(228,242,253,.7)_100%)]" />
+            <div className="ring-in absolute inset-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/img/ring.svg" alt="" className="ring-turn absolute inset-0 h-full w-full" />
+            </div>
+          </div>
+        </div>
+
         <div data-depth="22" className="absolute inset-0">
           <div className="murti-fly opening-murti origin-[45%_18%]">
-            {/* soft light so the dark hair and blue skin stand off the sky */}
-            <span className="absolute -inset-x-[45%] -top-[6%] h-[70%] bg-[radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,.45)_55%,transparent)]" aria-hidden />
             <div className="murti-in absolute inset-0">
               <Image src="/img/approach/murti.webp" alt="The 50 ft murti of Bhagwan Shiva at Badrinaath Ashram" fill priority sizes="(max-aspect-ratio: 4/5) 90vw, 45vw" className="object-contain object-top" />
               <Image src="/img/approach/murti-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 90vw, 45vw" className="after-dark object-contain object-top opacity-0" />
