@@ -27,8 +27,6 @@ export const settings = {
     name: "Jash Sojitra",
     linkedin: "https://www.linkedin.com/in/jashsojitra/",
     photo: "/img/p/credit-jash-photo.webp",
-    role: "Applied AI/ML Researcher and Web Developer",
-    bio: "Computer Science at Algoma University, and part of the Brampton Triveni Mandir team. I designed and built this website for our mandir family.",
   },
 };
 

@@ -4,7 +4,6 @@ import CrashWatch from "@/components/CrashWatch";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import { HelpdeskLive } from "@/components/Live";
-import MadeBy from "@/components/MadeBy";
 import StaffShortcut from "@/components/StaffShortcut";
 import MobileDock from "@/components/MobileDock";
 import Footer from "@/components/Footer";
@@ -43,7 +42,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileDock />
         {features.helpdesk && <HelpdeskLive />}
-        <MadeBy />
         <StaffShortcut />
         <ScrollChrome />
       </SmoothScroll>
