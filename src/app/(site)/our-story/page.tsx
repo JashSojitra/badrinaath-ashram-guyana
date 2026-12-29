@@ -6,14 +6,14 @@ import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { archive, settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Our Story", alternates: { canonical: "/our-story" }, description: "From Pandit Dhanrajh Senior of Essequibo to his son Pandit Munesh Dhanrajh: how Badrinaath Ashram became a free school for pandits in Guyana." };
+export const metadata: Metadata = { title: "Our Story", alternates: { canonical: "/our-story" }, description: "From Pandit Dhanrajh Senior of Essequibo to his son Pandit Munesh and grandson Dr. Yudhishthir Dhanrajh: how Badrinaath Ashram became a free school for pandits in Guyana." };
 
 const p = "t-lede mt-5 max-w-[38rem] text-ink/80";
 
 export default function OurStoryPage() {
   return (
     <>
-      <PageHero title="Our Story" lede="Three generations of panditai: a guru, his student, and the student's son, who opened a free school for the next generation." image="/img/p/ashram-front.webp" imageAlt="The ashram seen from the road" position="20% 30%" />
+      <PageHero title="Our Story" lede="Three generations of panditai: Pandit Dhanrajh Senior, his son Pandit Munesh, who opened this free school, and his grandson Dr. Yudhishthir." image="/img/p/ashram-front.webp" imageAlt="The ashram seen from the road" position="20% 30%" />
       <section aria-labelledby="senior" className="bg-ivory py-24 md:py-32">
         <div className={`${wrapCls} grid gap-12 md:grid-cols-12 md:items-center`}>
           <div className="arch relative mx-auto aspect-[3/4] w-[min(78vw,400px)] overflow-hidden bg-night md:col-span-4 md:w-full">
@@ -52,7 +52,21 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      <section aria-labelledby="ashram" className="bg-ivory py-24 md:py-32">
+      {/* short on purpose: his full bio is on its way */}
+      <section aria-labelledby="yudhishthir" className="bg-ivory py-24 md:py-32">
+        <div className={`${wrapCls} grid gap-12 md:grid-cols-12 md:items-center`}>
+          <div className="arch relative mx-auto aspect-[4/5] w-[min(78vw,400px)] overflow-hidden bg-night md:col-span-4 md:w-full">
+            <Image src="/img/p/leaders-dr-yudhishthir-dhanrajh.webp" alt="Dr. Yudhishthir Dhanrajh speaking from the vyas peeth, with a harmonium" fill sizes="(min-width: 768px) 32vw, 78vw" className="object-cover object-top" />
+          </div>
+          <div className="md:col-span-7 md:col-start-6">
+            <SectionHead id="yudhishthir" title="Dr. Yudhishthir Dhanrajh" />
+            <p className={p}>Pandit Munesh&apos;s son carries the family&apos;s panditai into its third generation, as a spiritual leader and jyotishi.</p>
+            <p className={p}>In February 2025 he was the vyas of the Maha Shiv Puran Yajna held for the inauguration of the 50 ft murti of Bhagwan Shiva at the ashram.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ashram" className="bg-sand py-24 md:py-32">
         <div className={wrapCls}>
           <SectionHead id="ashram" title="How the Ashram Began" />
           <ol className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-3">
@@ -73,7 +87,7 @@ export default function OurStoryPage() {
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/murti" className="btn btn-gold">The story of the murti</Link>
-            <Link href="/learn" className="btn bg-sand hover:bg-gold-soft">What students learn</Link>
+            <Link href="/learn" className="btn bg-ivory hover:bg-gold-soft">What students learn</Link>
           </div>
         </div>
       </section>

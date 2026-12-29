@@ -45,7 +45,7 @@ export const nav = [
   { label: "Visit", href: "/visit", hint: "Darshan, Directions, Contact" },
 ];
 
-export type Photo = { src: string; alt: string };
+export type Photo = { src: string; alt: string; /** landscape shots get a landscape frame */ wide?: boolean };
 
 export const stats = [
   { value: 15, suffix: "+", label: "young pandits certified" },
@@ -87,16 +87,32 @@ export const admissionSteps = [
   { name: "Decision", line: "The ashram lets you know the outcome." },
 ];
 
-export const journey: { year: string; text: string; card?: string; photos: Photo[] }[] = [
+export const journey: { year: string; text: string; photos: Photo[] }[] = [
   { year: "2017", text: "On a family visit to Haridwar, Pandit Munesh Dhanrajh sees a 100 ft murti of Bhagwan Shiva, and the dream of one for Essequibo begins.", photos: [{ src: "/img/p/journey-haridwar.webp", alt: "The Shiva murti in Haridwar that inspired the project" }] },
-  { year: "2021", text: "A team in India starts making the murti in sections. Pandit Munesh adjusts the hands, feet and face, and above all the eyes: closed, for Bhagwan Shiva's serene expression.", card: "Made in India, section by section", photos: [] },
-  { year: "2023", text: "The murti reaches Spring Garden, on the Essequibo Coast.", card: "Home to Essequibo", photos: [] },
+  {
+    year: "2021",
+    text: "A team in India starts making the murti in sections. Pandit Munesh adjusts the hands, feet and face, and above all the eyes: closed, for Bhagwan Shiva's serene expression.",
+    photos: [
+      { src: "/img/p/journey-face.webp", alt: "The unpainted face of the murti, eyes closed" },
+      { src: "/img/p/journey-face-hand.webp", alt: "A worker steadying the face section, held by a forklift", wide: true },
+    ],
+  },
+  {
+    year: "2023",
+    text: "The murti reaches Spring Garden, on the Essequibo Coast.",
+    photos: [
+      { src: "/img/p/journey-sections.webp", alt: "Sections of the murti lying on the sand at the ashram", wide: true },
+      { src: "/img/p/journey-head-moved.webp", alt: "The head of the murti being moved by forklift", wide: true },
+    ],
+  },
   {
     year: "2024",
     text: "Local Essequibo contractors begin raising it.",
     photos: [
+      { src: "/img/p/journey-body.webp", alt: "The body of the murti standing on its base, before the head was added" },
+      { src: "/img/p/journey-crane.webp", alt: "A crane lifting the trishul up beside the murti" },
+      { src: "/img/p/journey-trishul.webp", alt: "The top of the trishul being lowered into place" },
       { src: "/img/p/journey-unpainted.webp", alt: "The unpainted murti rising inside bamboo scaffolding" },
-      { src: "/img/p/journey-scaffolding.webp", alt: "The murti on its base with scaffolding around it" },
     ],
   },
   {
