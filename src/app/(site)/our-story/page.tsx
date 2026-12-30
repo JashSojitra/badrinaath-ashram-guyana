@@ -62,6 +62,7 @@ export default function OurStoryPage() {
             <p className={p}>Born and raised in Guyana, he carries the family&apos;s Purohit Parampara into its third generation as a katha vachak, jyotish acharya and spiritual leader. He is a Vyas like his grandfather, the late Pandit Dhanrajh Senior, and his father, Pandit Munesh Dhanrajh, who both trained him in Purohit Karma.</p>
             <p className={p}>After a university degree in Biomedical Science, he studied Sanskrit, Jyotish and Dharma Shastra in Kashi, and the Shrimad Bhagwat Mahapuran in Vrindavan. He now serves at Brampton Triveni Mandir in Canada, where his kathas bring together Hindi, English, Sanskrit, bhajans and kirtan.</p>
             <p className={p}>In February 2025 he was the officiating Vyas of the Maha Shivapuran Yajna for the inauguration of the 50 ft murti of Bhagwan Shiva at the ashram, which took place on Magh Purnima.</p>
+            <a href={settings.brampton.url} target="_blank" rel="noreferrer" className="btn btn-ink mt-8">Visit Brampton Triveni Mandir</a>
           </div>
         </div>
       </section>
