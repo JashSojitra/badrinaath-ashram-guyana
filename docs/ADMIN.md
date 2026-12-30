@@ -34,9 +34,9 @@ Any Postgres works (Supabase, for example): just set `DATABASE_URL` to its conne
 
 ### 2. Google sign-in
 
-1. Go to <https://console.cloud.google.com>, signed in with the ashram's Google account, and create a project named "Badrinaath Ashram website".
-2. **APIs & Services → OAuth consent screen**: choose External, app name "Badrinaath Ashram", support email badrinaathashram@gmail.com. Only the basic scopes (email, profile) are needed.
-   - Then **publish** the consent screen (home page link and /privacy link, no logo). While it says "Testing", only emails listed as test users can sign in.
+1. Go to <https://console.cloud.google.com>, signed in as bramptontrivenimandir@gmail.com (the family's main account), and open the project "Badrinaath Ashram website".
+2. **APIs & Services → OAuth consent screen**: choose External, app name "Badrinaath Ashram", support email bramptontrivenimandir@gmail.com. Only the basic scopes (email, profile) are needed.
+   - Then **publish** the consent screen (home page link and /privacy link, no logo). While it says "Testing", only emails listed under Audience → Test users can sign in, so add each staff member's Google email there first. Publish once badrinaath.com is attached.
 3. **Credentials → Create credentials → OAuth client ID → Web application**. Under **Authorized redirect URIs**, add one for each address the site uses:
    - `https://badrinaath-ashram-guyana.vercel.app/api/auth/callback/google`
    - `https://www.badrinaath.com/api/auth/callback/google` (once the domain is moved)

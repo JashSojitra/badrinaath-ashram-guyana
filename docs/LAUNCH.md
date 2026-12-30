@@ -1,6 +1,6 @@
 # Launch checklist
 
-Everything is made under the **ashram's own Google account**, never reused from the Brampton site.
+The Google side lives in the Brampton Triveni Mandir Google account, in its own project. The ashram has its own database and keys, never shared with the Brampton site.
 Paste each key into Vercel → the project → Settings → Environment Variables, then redeploy.
 
 ## 1. Before the domain moves
@@ -20,7 +20,7 @@ The public site works without any of these. They switch on the dashboard, the he
 
 ## 2. Moving badrinaath.com
 
-1. Find out who holds the domain (Wix or another registrar).
+1. The domain is at GoDaddy, in the same account as the Brampton one. It has no email records (checked Dec 30, 2026).
 2. Add `badrinaath.com` and `www.badrinaath.com` to the Vercel project.
 3. Copy any email records (MX, SPF, DKIM) before changing anything.
 4. Point the domain at Vercel using the records Vercel shows. If you use Cloudflare, keep both records "DNS only".
