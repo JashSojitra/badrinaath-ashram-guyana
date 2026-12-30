@@ -12,7 +12,7 @@ export default function Page() {
           <ListBody
             me={me}
             title="Events and notices"
-            intro="These flyers fill the events strip on the home, Events and Visit pages. Events with a date sort themselves by date and come down after the day; use the arrows for the rest."
+            intro="Shown on the home, Events and Visit pages. Dated events sort themselves and come down after the day."
             kinds={[
               { kind: "event", heading: "Events", add: "Add an event" },
               { kind: "notice", heading: "Notices and announcements", add: "Add a notice" },

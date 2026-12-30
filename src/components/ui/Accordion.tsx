@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion } from "motion/react";
 
 export type QA = { q: string; a: React.ReactNode };
 
@@ -27,7 +26,7 @@ export default function Accordion({ items, light = false }: { items: QA[]; light
                 <span className="font-display text-lg font-bold leading-snug">{it.q}</span>
                 <span className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors ${isOpen ? "bg-gold text-ink" : light ? "bg-ivory/10" : "bg-sand"}`} aria-hidden>
                   <span className="absolute h-[2px] w-3.5 rounded bg-current" />
-                  <motion.span className="absolute h-3.5 w-[2px] rounded bg-current" animate={{ scaleY: isOpen ? 0 : 1 }} transition={{ duration: 0.25 }} />
+                  <span className={`absolute h-3.5 w-[2px] rounded bg-current transition-transform duration-[250ms] ${isOpen ? "scale-y-0" : ""}`} />
                 </span>
               </button>
             </h3>

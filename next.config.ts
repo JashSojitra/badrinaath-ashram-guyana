@@ -21,6 +21,13 @@ const nextConfig: NextConfig = {
       { source: "/:path*", has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
+  // Small photos for slow connections: AVIF where the browser has it, few sizes, kept for a month.
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [480, 640, 828, 1080, 1440, 1920],
+    imageSizes: [32, 96, 200, 320],
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

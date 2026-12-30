@@ -440,3 +440,34 @@ html.lite .mist i { animation: none; }
   .opening-trees { top: calc(100svh - var(--line) - var(--w) * 0.1); }
 }
 @media (max-aspect-ratio: 4/5) and (min-width: 768px) { .opening-stage { --line: 13.5rem; } }
+
+/* small entrances and exits, in plain CSS so no animation library has to download */
+@keyframes a-fade { from { opacity: 0; } }
+@keyframes a-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes a-toast { from { opacity: 0; transform: translateY(24px) scale(0.94); } }
+@keyframes a-pop { from { opacity: 0; transform: translateY(40px) scale(0.85) rotate(var(--r, -4deg)); } }
+@keyframes a-card { from { opacity: 0; transform: translateY(140px); } }
+@keyframes a-menu { from { clip-path: circle(0% at 92% 36px); } to { clip-path: circle(150% at 92% 36px); } }
+@keyframes a-seal { from { opacity: 0; transform: rotate(-40deg) scale(0.8); } }
+@keyframes a-drift { from { transform: scale(1.08); } }
+@keyframes a-fill { from { transform: scaleX(0); } }
+@keyframes a-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes a-lift { to { clip-path: inset(0 0 100% 0); } }
+.a-fade { animation: a-fade 0.3s ease both; }
+.a-rise { animation: a-rise 0.35s var(--ease-river) both; }
+.a-toast { animation: a-toast 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.a-pop { animation: a-pop 0.6s cubic-bezier(0.3, 1.35, 0.5, 1) both; }
+.a-card { animation: a-card 0.5s cubic-bezier(0.3, 1.2, 0.5, 1) both; }
+.a-card[data-closing] { animation: a-card 0.25s ease-in reverse both; }
+.a-menu { animation: a-menu 0.55s var(--ease-river) both; }
+.a-menu[data-closing] { animation: a-fade 0.35s ease reverse both; }
+.a-veil[data-closing] { animation: a-lift 0.9s cubic-bezier(0.76, 0, 0.24, 1) both; }
+.a-seal { animation: a-seal 1.1s var(--ease-river) both; }
+.a-drift { animation: a-drift 5.5s linear both; }
+.a-fill { animation: a-fill 4.5s linear both; }
+.a-draw { stroke-dasharray: 1; animation: a-draw 0.45s ease-out 0.15s both; }
+@media (prefers-reduced-motion: reduce) {
+  .a-rise, .a-toast, .a-pop, .a-card, .a-menu, .a-seal { animation-name: a-fade; }
+  .a-drift, .a-fill { animation: none; }
+}
+html.slow [data-opening] { height: 100svh; }

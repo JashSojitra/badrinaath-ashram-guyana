@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { btnSmall, hint, label } from "./ui";
 
-const MAX_SIDE = 1800;
+const MAX_SIDE = 1600;
 const MAX_UPLOAD = 4 * 1024 * 1024;
 
 function withTimeout<T>(p: Promise<T>, ms: number, what: string) {
@@ -22,7 +22,7 @@ function loadImage(file: File) {
   });
 }
 
-// Shrinks the flyer in the browser (long side 1800px, WebP or JPG), so uploads are quick even on phone data.
+// Shrinks the flyer in the browser (long side 1600px, WebP or JPG), so uploads are quick even on phone data.
 async function shrink(file: File, img: HTMLImageElement): Promise<{ blob: Blob; w: number; h: number }> {
   const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
   const w = Math.round(img.naturalWidth * scale);
@@ -34,8 +34,8 @@ async function shrink(file: File, img: HTMLImageElement): Promise<{ blob: Blob; 
   if (!ctx) throw new Error("no canvas");
   ctx.drawImage(img, 0, 0, w, h);
   const toBlob = (type: string, q: number) => withTimeout(new Promise<Blob | null>((r) => canvas.toBlob(r, type, q)), 10000, "slow");
-  let blob = await toBlob("image/webp", 0.86);
-  if (!blob || blob.type !== "image/webp") blob = await toBlob("image/jpeg", 0.88);
+  let blob = await toBlob("image/webp", 0.8);
+  if (!blob || blob.type !== "image/webp") blob = await toBlob("image/jpeg", 0.82);
   if (!blob) throw new Error("no blob");
   return { blob, w, h };
 }
@@ -54,7 +54,7 @@ async function prepare(file: File) {
 }
 
 /** Shrinks a photo in the browser and stores it. Returns its new address and size. */
-export async function uploadImage(file: File): Promise<{ url: string; w: number; h: number }> {
+export async function uploadImage(file: File, onProgress?: (pct: number) => void): Promise<{ url: string; w: number; h: number; preview: string }> {
   if (file.type && !/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Use a JPG, PNG or WebP image. iPhone HEIC photos: share them as JPG first.");
   const { blob, w, h } = await prepare(file);
   const ext = { "image/webp": ".webp", "image/jpeg": ".jpg", "image/png": ".png" }[blob.type] ?? ".jpg";
@@ -62,12 +62,20 @@ export async function uploadImage(file: File): Promise<{ url: string; w: number;
   fd.append("file", new File([blob], file.name.replace(/\.\w+$/, "") + ext, { type: blob.type }));
   fd.append("w", String(w));
   fd.append("h", String(h));
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 60000);
-  const res = await fetch("/api/admin/upload", { method: "POST", body: fd, signal: ctrl.signal }).finally(() => clearTimeout(timer));
-  const json = await res.json().catch(() => ({ error: res.status === 413 ? "That image is too big. Try a smaller copy." : "Upload failed. Try again." }));
-  if (!res.ok) throw new Error(json.error ?? "Upload failed.");
-  return json;
+  // XMLHttpRequest rather than fetch, because it reports how much has gone up (slow connections need to see it moving)
+  const json = await new Promise<{ url: string; w: number; h: number }>((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", "/api/admin/upload");
+    x.timeout = 240000;
+    x.responseType = "json";
+    x.upload.onprogress = (e) => e.lengthComputable && onProgress?.(Math.round((e.loaded / e.total) * 100));
+    x.onload = () => (x.status < 300 && x.response?.url ? resolve(x.response) : reject(new Error(x.response?.error ?? (x.status === 413 ? "That image is too big. Try a smaller copy." : "Upload failed. Try again."))));
+    x.onerror = () => reject(new Error("The connection dropped. Choose the photo again to retry."));
+    x.ontimeout = () => reject(new Error("The upload took too long. Check the connection and try again."));
+    x.send(fd);
+  });
+  // shown from this device, so the photo isn't downloaded again just to preview it
+  return { ...json, preview: URL.createObjectURL(blob) };
 }
 
 export default function ImageField({
@@ -76,13 +84,14 @@ export default function ImageField({
   title = "Flyer",
   onChange,
 }: {
-  onChange?: (url: string) => void;
+  onChange?: (url: string, preview: string) => void;
   initial?: { url: string; w: number; h: number };
   name?: string;
   title?: string;
 }) {
-  const [img, setImg] = useState(initial?.url ? initial : null);
+  const [img, setImg] = useState<{ url: string; w: number; h: number; preview?: string } | null>(initial?.url ? initial : null);
   const [busy, setBusy] = useState(false);
+  const [pct, setPct] = useState(0);
   const [error, setError] = useState("");
   const [over, setOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -91,13 +100,14 @@ export default function ImageField({
     if (!file) return;
     if (file.type && !/^image\/(jpeg|png|webp)$/.test(file.type)) return setError("Use a JPG, PNG or WebP image. iPhone HEIC photos: share them as JPG first.");
     setBusy(true);
+    setPct(0);
     setError("");
     try {
-      const json = await uploadImage(file);
+      const json = await uploadImage(file, setPct);
       setImg(json);
-      onChange?.(json.url);
+      onChange?.(json.url, json.preview);
     } catch (e) {
-      setError(e instanceof Error ? (e.name === "AbortError" ? "The upload took too long. Check the connection and try again." : e.message) : "Upload failed.");
+      setError(e instanceof Error ? e.message : "Upload failed.");
     } finally {
       setBusy(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -123,7 +133,12 @@ export default function ImageField({
       >
         {img ? (
           <div className="relative h-48 w-full shrink-0 overflow-hidden rounded-xl bg-night sm:w-40">
-            <Image src={img.url} alt="Current flyer" fill sizes="160px" className="object-contain" />
+            {img.preview ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={img.preview} alt="Current photo" className="absolute inset-0 h-full w-full object-contain" />
+            ) : (
+              <Image src={img.url} alt="Current photo" fill sizes="160px" className="object-contain" />
+            )}
           </div>
         ) : (
           <div className="grid h-48 w-full shrink-0 place-items-center rounded-xl bg-white text-ink/40 ring-1 ring-ink/10 sm:w-40">
@@ -135,12 +150,20 @@ export default function ImageField({
           </div>
         )}
         <div className="text-center sm:text-left">
-          <p className="font-semibold">{busy ? "Uploading…" : img ? "Replace the image" : "Drop the flyer here"}</p>
-          <p className="mt-1 text-sm text-ink/60">or</p>
-          <button type="button" disabled={busy} onClick={() => inputRef.current?.click()} className={`${btnSmall} mt-2 bg-white`}>
-            Choose a file
-          </button>
-          {img && <p className="mt-2 text-sm text-ink/50">{img.w} × {img.h}px</p>}
+          {busy ? (
+            <div role="status">
+              <p className="font-semibold">{pct < 100 ? `Uploading, ${pct}%` : "Almost done"}</p>
+              <div className="mt-2 h-2 w-48 overflow-hidden rounded-full bg-ink/10"><div className="h-full bg-gold transition-[width]" style={{ width: `${pct}%` }} /></div>
+              <p className="mt-2 text-sm text-ink/60">Keep this page open. You can fill in the rest while it goes up.</p>
+            </div>
+          ) : (
+            <>
+              <button type="button" onClick={() => inputRef.current?.click()} className={`${btnSmall} !min-h-11 bg-white`}>
+                {img ? "Change photo" : "Choose a photo"}
+              </button>
+              <p className="mt-2 hidden text-sm text-ink/60 lg:block">or drop one here</p>
+            </>
+          )}
           <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" tabIndex={-1} onChange={(e) => upload(e.target.files?.[0])} aria-label={`${title} image`} />
         </div>
       </div>

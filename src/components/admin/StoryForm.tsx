@@ -1,18 +1,19 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { deleteStory, saveStory } from "@/app/admin/actions";
 import { useToast } from "@/components/ui/Toast";
 import type { Story, StoryPhoto } from "@/lib/stories";
+import { useSave } from "./useOnce";
 import ImageField, { uploadImage } from "./ImageField";
 import { btn, btnSmall, card, hint, input, label } from "./ui";
 
 type Props = { story: Story | null; festivals: { key: string; name: string }[]; defaultFestival?: string; canDelete: boolean };
 
 export default function StoryForm({ story, festivals, defaultFestival, canDelete }: Props) {
-  const [state, action, pending] = useActionState(saveStory, null);
+  const [state, submit, pending] = useSave(saveStory);
   const toast = useToast();
   const router = useRouter();
   const [photos, setPhotos] = useState<StoryPhoto[]>(story?.photos ?? []);
@@ -56,7 +57,7 @@ export default function StoryForm({ story, festivals, defaultFestival, canDelete
     });
 
   return (
-    <form action={action} className="grid gap-6 pb-24">
+    <form onSubmit={submit} className="grid gap-6 pb-24">
       <input type="hidden" name="id" value={story?.id ?? ""} />
       <input type="hidden" name="photos" value={JSON.stringify(photos)} />
 

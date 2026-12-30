@@ -24,7 +24,7 @@ async function SignIn({ searchParams }: { searchParams: Promise<{ error?: string
         </div>
         {error && <p className="mt-4 text-sm font-semibold text-gold-soft">Google sign-in didn&apos;t finish. Try again.</p>}
         <p className="mt-8 text-sm text-ivory/60">New here? Sign in, then ask for access. A super admin approves each person.</p>
-        <Link href="/" className="mt-6 inline-block text-sm font-semibold text-ivory/80 underline underline-offset-4 hover:text-gold-soft">
+        <Link href="/" prefetch={false} className="mt-6 inline-block text-sm font-semibold text-ivory/80 underline underline-offset-4 hover:text-gold-soft">
           Back to the website
         </Link>
       </div>

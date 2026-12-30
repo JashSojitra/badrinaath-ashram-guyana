@@ -12,7 +12,7 @@ export default function Page() {
           <ListBody
             me={me}
             title="Classes"
-            intro="Classes running at the ashram. They show in the classes strip on the home page and on the Learn page, where the label becomes a filter."
+            intro="Shown on the home and Learn pages."
             kinds={[{ kind: "class", heading: "Classes", add: "Add a class" }]}
           />
         )}

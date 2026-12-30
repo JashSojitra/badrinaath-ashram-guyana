@@ -1,5 +1,6 @@
 "use client";
 
+import { reach } from "./useOnce";
 import { TZ } from "@/lib/tz";
 import { useState, useTransition } from "react";
 import { saveTimers } from "@/app/admin/actions";
@@ -33,13 +34,13 @@ export default function TimersForm({ initial }: { initial: TimerSettings }) {
 
   const save = () =>
     start(async () => {
-      const r = await saveTimers(t);
+      const r = await reach(saveTimers(t));
       toast({ title: r.ok ? "Saved" : "Not saved", body: r.message, tone: r.ok ? "success" : "error" });
       if (r.ok) setDirty(false);
     });
 
   return (
-    <div className="grid gap-6 pb-24">
+    <div className="grid gap-6 pb-32 lg:pb-24">
       <section className={card} aria-labelledby="t-aarti">
         <h2 id="t-aarti" className="font-display text-2xl">Daily aarti</h2>
         <p className={hint}>The flame timer counts down to the next one. The dial marks each time.</p>
@@ -101,7 +102,7 @@ export default function TimersForm({ initial }: { initial: TimerSettings }) {
         </button>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-ivory/95 px-4 py-3 backdrop-blur lg:left-64">
+      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 border-t lg:bottom-0 border-ink/10 bg-ivory/95 px-4 py-3 backdrop-blur lg:left-64">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <p className="text-sm text-ink/70">{dirty ? "You have unsaved changes." : "All changes saved."}</p>
           <button type="button" disabled={pending || !dirty} onClick={save} className={`${btn} btn-gold disabled:opacity-50`}>

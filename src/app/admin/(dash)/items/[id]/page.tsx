@@ -23,8 +23,8 @@ async function Body({ params, searchParams }: { params: Promise<{ id: string }>;
         const back = (item?.kind ?? kind) === "class" ? "/admin/classes" : "/admin/events";
         return (
           <>
-            <Link href={back} className="text-sm font-semibold text-ink/60 hover:text-ink">← Back</Link>
-            <h1 className={`${h1} mb-8 mt-2`}>{item ? `Edit “${item.title}”` : NEW_TITLE[kind]}</h1>
+            <Link href={back} className="inline-flex min-h-11 items-center text-sm font-semibold text-ink/70 hover:text-ink">← Back</Link>
+            <h1 className={`${h1} mb-5 mt-1`}>{item ? `Edit “${item.title}”` : NEW_TITLE[kind]}</h1>
             <ItemForm item={item} kind={kind} />
           </>
         );

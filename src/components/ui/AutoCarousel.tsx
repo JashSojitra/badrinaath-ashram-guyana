@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "@/components/ui/SiteImage";
-import { AnimatePresence, motion } from "motion/react";
+import Crossfade from "./Crossfade";
 import type { Photo } from "@/content/site";
 
 /**
@@ -77,23 +77,13 @@ export default function AutoCarousel({
       }}
     >
       <div className={`relative h-full w-full overflow-hidden bg-night ${frameClassName}`}>
-        <AnimatePresence initial={false}>
-          {/* the new photo fades in on top while the old one stays put underneath, so the background never flashes through */}
-          <motion.div
-            key={p.src + i}
-            className="absolute inset-0"
-            initial={{ opacity: 0, zIndex: 1 }}
-            animate={{ opacity: 1, zIndex: 1 }}
-            exit={{ opacity: 1, zIndex: 0, transition: { duration: 0.9 } }}
-            transition={{ duration: 0.9, ease: "easeInOut" }}
-          >
-            {/* soft fill behind photos that don't match the frame's shape */}
-            <Image src={p.src} alt="" fill sizes="12px" className="scale-125 object-cover opacity-60" aria-hidden />
-            <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: interval / 1000 + 1, ease: "linear" }}>
-              <Image src={p.src} alt={p.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-            </motion.div>
-          </motion.div>
-        </AnimatePresence>
+        <Crossfade id={`${i}-${tick}`}>
+          {/* soft fill behind photos that don't match the frame's shape */}
+          <Image src={p.src} alt="" fill sizes="12px" className="scale-125 object-cover opacity-60" aria-hidden />
+          <div className="a-drift absolute inset-0" style={{ animationDuration: `${interval + 1000}ms` }}>
+            <Image src={p.src} alt={p.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          </div>
+        </Crossfade>
         <div className="pointer-events-none absolute inset-x-0 top-0 h-20 scrim-down [--scrim-a:0.5]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 scrim-up [--scrim-a:0.75]" />
 
@@ -103,13 +93,7 @@ export default function AutoCarousel({
             <span key={k} className="h-[3px] flex-1 overflow-hidden rounded-full bg-ivory/30">
               {k < i && <span className="block h-full w-full bg-ivory" />}
               {k === i && (
-                <motion.span
-                  key={`${i}-${tick}`}
-                  className="block h-full origin-left bg-gold"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: running ? 1 : reduced ? 1 : undefined }}
-                  transition={{ duration: interval / 1000, ease: "linear" }}
-                />
+                <span key={`${i}-${tick}`} className="a-fill block h-full origin-left bg-gold" style={{ animationDuration: `${interval}ms`, animationPlayState: running ? "running" : "paused" }} />
               )}
             </span>
           ))}

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
-import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
+import Crossfade from "./ui/Crossfade";
 import { wrapCls } from "@/lib/ui";
 import * as bundled from "@/content/whatsOn";
 import type { WhatsOnItem } from "@/content/whatsOn";
@@ -18,15 +18,11 @@ function frameRatio(it: WhatsOnItem) {
   return Math.min(MAX_RATIO, Math.max(MIN_RATIO, it.w / it.h));
 }
 
-function Card({ it, i, onOpen }: { it: WhatsOnItem; i: number; onOpen: () => void }) {
+function Card({ it, onOpen }: { it: WhatsOnItem; onOpen: () => void }) {
   const r = frameRatio(it);
   const fits = Math.abs(r - it.w / it.h) < 0.01;
   return (
-    <motion.li
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.6, delay: Math.min(i, 5) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+    <li
       className="shrink-0 snap-start"
       style={{ width: `calc(var(--row-h) * ${r})` }}
     >
@@ -52,19 +48,22 @@ function Card({ it, i, onOpen }: { it: WhatsOnItem; i: number; onOpen: () => voi
           <span className="font-display mt-0.5 block text-lg font-extrabold leading-snug tracking-[-0.01em] group-hover:underline group-hover:decoration-gold group-hover:decoration-2 group-hover:underline-offset-4">{it.title}</span>
         </span>
       </button>
-    </motion.li>
+    </li>
   );
 }
 
 function Row({ id, title, hint, items, more, solo = false, onOpen }: { id: string; title: string; hint: string; items: WhatsOnItem[]; more?: { label: string; href: string }; solo?: boolean; onOpen: (i: number) => void }) {
   const track = useRef<HTMLUListElement>(null);
-  const { scrollXProgress } = useScroll({ container: track });
-  const progress = useSpring(scrollXProgress, { stiffness: 200, damping: 30 });
+  const bar = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
 
   useEffect(() => {
     const el = track.current!;
-    const on = () => setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+    const on = () => {
+      const room = el.scrollWidth - el.clientWidth;
+      if (bar.current) bar.current.style.transform = `scaleX(${room > 8 ? el.scrollLeft / room : 1})`;
+      setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft > room - 8 });
+    };
     on();
     el.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
@@ -115,13 +114,13 @@ function Row({ id, title, hint, items, more, solo = false, onOpen }: { id: strin
         className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain md:snap-proximity scroll-pl-5 pb-3 pl-5 pr-5 [--row-h:290px] [scrollbar-width:none] md:scroll-pl-[max(2rem,calc((100vw-88rem)/2+2rem))] md:pl-[max(2rem,calc((100vw-88rem)/2+2rem))] md:[--row-h:360px] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((it, i) => (
-          <Card key={it.title} it={it} i={i} onOpen={() => onOpen(i)} />
+          <Card key={it.title} it={it} onOpen={() => onOpen(i)} />
         ))}
         <li className="w-4 shrink-0" aria-hidden />
       </ul>
       <div className={`${wrapCls} mt-3`}>
         <div className="h-[3px] overflow-hidden rounded-full bg-ink/[0.08]">
-          <motion.div className="h-full origin-left rounded-full bg-gradient-to-r from-terra-deep to-gold" style={{ scaleX: progress }} />
+          <div ref={bar} className="h-full origin-left rounded-full bg-gradient-to-r from-terra-deep to-gold" />
         </div>
       </div>
     </div>
@@ -151,39 +150,23 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
 
   const external = it.action && /^(https?:|mailto:|tel:)/.test(it.action.href);
   return (
-    <motion.div
+    <div
       role="dialog"
       aria-modal="true"
       aria-label={it.title}
-      className="fixed inset-0 z-[160] flex items-end justify-center bg-night/80 backdrop-blur-md md:items-center md:p-8"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      className="a-fade fixed inset-0 z-[160] flex items-end justify-center bg-night/80 backdrop-blur-md md:items-center md:p-8"
       onClick={onClose}
     >
-      <motion.div
-        initial={{ y: 60, opacity: 0, scale: 0.98 }}
-        animate={{ y: 0, opacity: 1, scale: 1 }}
-        exit={{ y: 40, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 300, damping: 32 }}
+      <div
         onClick={(e) => e.stopPropagation()}
-        className="grid max-h-[92svh] w-full max-w-5xl overflow-hidden rounded-t-[1.8rem] bg-ivory md:grid-cols-[1.25fr_1fr] md:rounded-[1.8rem]"
+        className="a-rise grid max-h-[92svh] w-full max-w-5xl overflow-hidden rounded-t-[1.8rem] bg-ivory md:grid-cols-[1.25fr_1fr] md:rounded-[1.8rem]"
       >
         <div className="relative min-h-[46svh] overflow-hidden bg-night md:min-h-[70svh]">
           {/* crossfade: the next flyer fades in over the current one, so the dark background never flashes */}
-          <AnimatePresence initial={false}>
-            <motion.div
-              key={it.image}
-              className="absolute inset-0"
-              initial={{ opacity: 0, zIndex: 1 }}
-              animate={{ opacity: 1, zIndex: 1 }}
-              exit={{ opacity: 1, zIndex: 0, transition: { duration: 0.3 } }}
-              transition={{ duration: 0.3 }}
-            >
-              <Image src={it.image} alt="" fill sizes="12px" className="scale-125 object-cover opacity-40 blur-xl" aria-hidden />
-              <Image src={it.image} alt={it.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-contain p-3 md:p-6" />
-            </motion.div>
-          </AnimatePresence>
+          <Crossfade id={it.image} ms={300}>
+            <Image src={it.image} alt="" fill sizes="12px" className="scale-125 object-cover opacity-40 blur-xl" aria-hidden />
+            <Image src={it.image} alt={it.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-contain p-3 md:p-6" />
+          </Crossfade>
         </div>
         <div className="flex flex-col gap-5 overflow-y-auto p-6 md:p-9">
           <div className="flex items-center justify-between gap-3">
@@ -229,8 +212,8 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
             </button>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
 
@@ -294,7 +277,8 @@ export default function WhatsOn({
         <Row key={r.id} id={r.id} title={r.title} hint={r.hint} items={r.items} more={r.more} solo={!!only} onOpen={(i) => setOpen({ row: ri, i })} />
       ))}
       {mounted &&
-        createPortal(<AnimatePresence>{open && <Viewer items={rows[open.row].items} index={open.i} onClose={close} onMove={move} />}</AnimatePresence>, document.body)}
+        open &&
+        createPortal(<Viewer items={rows[open.row].items} index={open.i} onClose={close} onMove={move} />, document.body)}
     </section>
   );
 }

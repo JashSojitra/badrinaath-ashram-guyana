@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { useExit } from "@/lib/use-exit";
 import Logo from "./Logo";
 import Magnetic from "./Magnetic";
 import { nav, settings } from "@/content/site";
@@ -13,6 +13,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
+  const menu = useExit(open, 350);
 
   return (
     <>
@@ -37,11 +38,7 @@ export default function Header() {
                     }`}
                   >
                     {active && (
-                      <motion.span
-                        layoutId="nav-active"
-                        className={`absolute inset-0 -z-10 rounded-full bg-terra-deep`}
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
+                      <span className="a-fade absolute inset-0 -z-10 rounded-full bg-terra-deep" />
                     )}
                     {item.label}
                   </Link>
@@ -80,24 +77,20 @@ export default function Header() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
+        {menu.shown && (
+          <div
             id="mobile-menu"
-            initial={{ clipPath: "circle(0% at 92% 36px)" }}
-            animate={{ clipPath: "circle(150% at 92% 36px)" }}
-            exit={{ clipPath: "circle(0% at 92% 36px)" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-ivory px-6 pb-32 pt-24 lg:hidden"
+            data-closing={menu.closing || undefined}
+            className="a-menu fixed inset-0 z-40 overflow-y-auto bg-ivory px-6 pb-32 pt-24 lg:hidden"
           >
             <ul className="space-y-1">
               {nav.map((item, i) => (
-                <motion.li key={item.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
+                <li key={item.label} className="a-rise" style={{ animationDelay: `${100 + i * 40}ms` }}>
                   <Link href={item.href} onClick={() => setOpen(false)} className="block border-b border-ink/10 py-4">
                     <span className="font-display t-2 block">{item.label}</span>
                     <span className="text-sm text-ink/65">{item.hint}</span>
                   </Link>
-                </motion.li>
+                </li>
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -108,9 +101,8 @@ export default function Header() {
                 WhatsApp us
               </a>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

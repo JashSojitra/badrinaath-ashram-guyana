@@ -5,7 +5,6 @@ import Image from "@/components/ui/SiteImage";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import SectionHead from "./ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { journey, type Photo } from "@/content/site";
@@ -25,20 +24,15 @@ function Stage({ active }: { active: number }) {
   const step = journey[active];
   return (
     <div className="relative aspect-[4/5] w-full max-w-[460px]">
-      <AnimatePresence mode="popLayout" initial={false}>
         {step.photos.map((ph, k) => (
-            <motion.figure
+            <figure
               key={`${step.year}-${ph.src}`}
-              className={`absolute overflow-hidden rounded-[1.6rem] bg-sand shadow-[0_30px_60px_-25px_rgba(74,5,20,.55)] ring-4 ring-ivory ${place(step.photos, k)}`}
-              initial={{ opacity: 0, scale: 0.8, rotate: k % 2 ? 6 : -6, y: 40 }}
-              animate={{ opacity: 1, scale: 1, rotate: k % 2 ? 2.5 : -2, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: -30, transition: { duration: 0.25 } }}
-              transition={{ type: "spring", stiffness: 220, damping: 20, delay: k * 0.12 }}
+              className={`a-pop absolute overflow-hidden rounded-[1.6rem] bg-sand shadow-[0_30px_60px_-25px_rgba(74,5,20,.55)] ring-4 ring-ivory ${place(step.photos, k)}`}
+              style={{ rotate: k % 2 ? "2.5deg" : "-2deg", animationDelay: `${k * 90}ms` }}
             >
               <Image src={ph.src} alt={ph.alt} fill sizes="(min-width: 768px) 30vw, 80vw" className="object-cover" />
-            </motion.figure>
+            </figure>
           ))}
-      </AnimatePresence>
     </div>
   );
 }
@@ -47,11 +41,11 @@ export default function MurtiJourney() {
   const ref = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: list, offset: ["start 60%", "end 60%"] });
-  const line = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
+  const line = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
+      gsap.fromTo(line.current, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: list.current, start: "top 60%", end: "bottom 60%", scrub: 0.4 } });
       const steps = gsap.utils.toArray<HTMLElement>(".journey-step");
       steps.forEach((el, i) => {
         ScrollTrigger.create({
@@ -79,7 +73,7 @@ export default function MurtiJourney() {
           </div>
           <ol ref={list} className="relative md:col-span-6 md:col-start-7">
             <span className="absolute bottom-4 left-[7px] top-4 w-[2px] bg-ink/10" aria-hidden />
-            <motion.span className="absolute left-[7px] top-4 w-[2px] origin-top bg-gradient-to-b from-gold to-terra" style={{ scaleY: line, bottom: 16 }} aria-hidden />
+            <span ref={line} className="absolute left-[7px] top-4 w-[2px] origin-top bg-gradient-to-b from-gold to-terra" style={{ bottom: 16 }} aria-hidden />
             {journey.map((s, i) => (
               <li key={s.year} className="journey-step relative pb-16 pl-10 last:pb-0 md:pb-[26svh]">
                 <span className={`absolute left-0 top-2 h-4 w-4 rounded-full border-2 transition-all duration-500 ${i <= active ? "scale-110 border-gold bg-gold" : "border-ink/25 bg-ivory"}`} aria-hidden />

@@ -30,12 +30,12 @@ export default function Page() {
             <>
               <h1 className={h1}>Timers</h1>
               <p className="mb-8 mt-2 max-w-2xl text-ink/70">
-                Times for the aarti timer and the &quot;Next at the ashram&quot; timer on the home and Visit pages. One-off events get their times on the Events page.
+                Aarti and weekly program times, shown on the home and Visit pages.
               </p>
               <section className={`${card} mb-8`}>
                 <h2 className="font-display text-2xl text-ink">From events and flyers</h2>
                 <p className={hint}>
-                  These come straight from the Events page, so there&apos;s nothing to copy here. When you add an event, its date and time are read from its When line. On their day they take over the &quot;Next at the ashram&quot; timer, ahead of the weekly programs.
+                  These come from the Events page by themselves. Nothing to copy here.
                 </p>
                 {withDate.length ? (
                   <ul className="mt-4 divide-y divide-ink/10">

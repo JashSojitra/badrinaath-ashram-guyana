@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { useToast } from "./Toast";
 
 /** Shows a value (like the e-transfer email) and copies it in one tap, with a visible confirmation. */
@@ -41,11 +40,7 @@ export default function CopyButton({ value, label, toastTitle = "Copied", light 
         )}
       </span>
       <span className={`relative grid h-8 min-w-[4.4rem] shrink-0 place-items-center overflow-hidden rounded-full px-3 text-xs ${done ? "bg-leaf text-ink" : light ? "bg-ivory/10 text-ivory" : "bg-ink text-ivory"}`}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span key={done ? "d" : "c"} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={{ duration: 0.2 }}>
-            {done ? "Copied" : "Copy"}
-          </motion.span>
-        </AnimatePresence>
+        <span key={done ? "d" : "c"} className="a-rise">{done ? "Copied" : "Copy"}</span>
       </span>
     </button>
   );

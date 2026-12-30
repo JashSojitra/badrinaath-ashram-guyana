@@ -3,13 +3,13 @@ import PageFade from "@/components/PageFade";
 import CrashWatch from "@/components/CrashWatch";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
-import { HelpdeskLive } from "@/components/Live";
 import StaffShortcut from "@/components/StaffShortcut";
 import MobileDock from "@/components/MobileDock";
 import Footer from "@/components/Footer";
 import Preloader from "@/components/Preloader";
 import Cursor from "@/components/Cursor";
 import ScrollChrome from "@/components/ui/ScrollChrome";
+import HelpdeskLive from "@/components/HelpdeskLive";
 import EventPopup from "@/components/EventPopup";
 import { features } from "@/content/site";
 import { getImageMap, getPopup, getTimers } from "@/lib/content";
@@ -41,7 +41,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <CrashWatch />
         <Footer />
         <MobileDock />
-        {features.helpdesk && <HelpdeskLive />}
+        {features.helpdesk && <Suspense><HelpdeskLive /></Suspense>}
         <StaffShortcut />
         <ScrollChrome />
       </SmoothScroll>

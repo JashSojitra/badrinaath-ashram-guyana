@@ -1,7 +1,7 @@
 "use client";
 
-import { useOnResult } from "./useOnce";
-import { useActionState, useEffect, useMemo, useState, useTransition } from "react";
+import { useOnResult, useSave } from "./useOnce";
+import { useMemo, useState, useTransition } from "react";
 import { deleteKnowledge, rebuildKnowledge, resetKnowledge, saveKnowledge, toggleKnowledge, type Result } from "@/app/admin/actions";
 import { useToast } from "@/components/ui/Toast";
 import type { KnowledgeRow } from "@/lib/knowledge";
@@ -143,7 +143,7 @@ function Entry({ r, today, orphan, sections, pending, run }: { r: KnowledgeRow; 
 }
 
 function EntryForm({ row, sections, onDone }: { row?: KnowledgeRow; sections: string[]; onDone: () => void }) {
-  const [state, action, pending] = useActionState(saveKnowledge, null);
+  const [state, submit, pending] = useSave(saveKnowledge);
   const toast = useToast();
   useOnResult(state, (s) => {
     toast({ title: s.ok ? "Saved" : "Didn't work", body: s.message, tone: s.ok ? "success" : "error" });
@@ -152,7 +152,7 @@ function EntryForm({ row, sections, onDone }: { row?: KnowledgeRow; sections: st
 
   const id = row?.id ?? "new";
   return (
-    <form action={action} className="grid gap-4">
+    <form onSubmit={submit} className="grid gap-4">
       {row && <input type="hidden" name="id" value={row.id} />}
       {row?.auto_key && !row.edited && (
         <p className="rounded-xl bg-gold/15 p-3 text-sm text-ink/80">

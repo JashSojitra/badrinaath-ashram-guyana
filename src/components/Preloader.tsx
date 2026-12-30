@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useImg } from "@/components/SiteImages";
 import Image from "@/components/ui/SiteImage";
-import { AnimatePresence, motion } from "motion/react";
+import { useExit } from "@/lib/use-exit";
 
-const ASSETS = ["/img/approach/sky.webp", "/img/approach/murti.webp", "/img/approach/mandir.webp", "/img/approach/canopy.webp", "/img/ring.svg"];
+// the daytime layers of the opening scene, as the page itself loads them
+const LAYERS = "[data-opening] img:not([fetchpriority=low])";
 
 /** A short veil while the opening scene's layers load. Never holds longer than about 2.5 seconds. */
 export default function Preloader() {
   const [pct, setPct] = useState(0);
   const [done, setDone] = useState(false);
-  const resolve = useImg();
+  const veil = useExit(!done, 900);
 
   useEffect(() => {
     const finish = () => {
@@ -25,44 +25,39 @@ export default function Preloader() {
     const html = document.documentElement;
     if (html.classList.contains("lite") || html.classList.contains("no-veil") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
 
-    let loaded = 0;
     let shown = 0;
     const start = performance.now();
     let raf = 0;
-    const target = () => (loaded / ASSETS.length) * 100;
+    const target = () => {
+      const all = [...document.querySelectorAll<HTMLImageElement>(LAYERS)];
+      return all.length ? (all.filter((i) => i.complete).length / all.length) * 100 : 0;
+    };
     const tick = () => {
       shown += (target() - shown) * 0.12;
       setPct(Math.round(shown));
       const elapsed = performance.now() - start;
-      if ((loaded === ASSETS.length && shown > 99 && elapsed > 900) || elapsed > 2500) {
+      if ((shown > 99 && elapsed > 900) || elapsed > 2500) {
         setPct(100);
         setTimeout(finish, 180);
         return;
       }
       raf = requestAnimationFrame(tick);
     };
-    ASSETS.forEach((src) => {
-      const img = new window.Image();
-      img.onload = img.onerror = () => loaded++;
-      img.src = resolve(src);
-    });
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [resolve]);
+  }, []);
 
   return (
-    <AnimatePresence>
-      {!done && (
-        <motion.div
-          className="preloader fixed inset-0 z-[200] grid place-items-center bg-sand text-ink"
-          exit={{ clipPath: "inset(0 0 100% 0)" }}
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+    veil.shown && (
+        <div
+          data-closing={veil.closing || undefined}
+          className="preloader a-veil fixed inset-0 z-[200] grid place-items-center bg-sand text-ink"
           aria-hidden
         >
           <div className="flex flex-col items-center">
-            <motion.div initial={{ rotate: -40, scale: 0.8, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}>
-              <Image src="/img/seal-colour.png" alt="" width={120} height={120} priority className="h-[120px] w-[120px]" />
-            </motion.div>
+            <div className="a-seal">
+              <Image src="/img/seal-colour.png" alt="" width={100} height={100} priority className="h-[120px] w-[120px]" />
+            </div>
             <p className="font-logo mt-6 text-2xl text-terra-deep">Badrinaath Ashram</p>
             <div className="mt-6 h-px w-56 overflow-hidden bg-terra-deep/15">
               <div className="h-full bg-gold transition-[width] duration-150" style={{ width: `${pct}%` }} />
@@ -72,8 +67,7 @@ export default function Preloader() {
               <span className="tabular-nums text-ink">{pct}%</span>
             </p>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+    )
   );
 }

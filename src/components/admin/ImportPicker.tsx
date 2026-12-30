@@ -125,7 +125,7 @@ export default function ImportPicker() {
       </div>
 
       {(picked.size > 0 || saving || log.length > 0) && (
-        <div className="sticky bottom-4 z-20 mt-8">
+        <div className="sticky bottom-20 z-20 lg:bottom-4 mt-8">
           <div className={`${card} flex flex-wrap items-center gap-4 !py-4`}>
             {saving ? (
               <p className="flex-1 text-sm font-semibold text-ink" role="status" aria-live="polite">

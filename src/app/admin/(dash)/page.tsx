@@ -1,31 +1,37 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Gate, { AdminLoading } from "@/components/admin/Gate";
-import { counts, listPopups } from "@/lib/admin-data";
+import { counts, listItems, listPopups } from "@/lib/admin-data";
 import { atLeast } from "@/lib/staff";
 import { ashramToday } from "@/lib/content";
 import { card, h1 } from "@/components/admin/ui";
+import { ADD, Icon } from "@/components/admin/icons";
 import { instagramStatus } from "@/lib/instagram";
 
-export const metadata = { title: "Overview" };
+export const metadata = { title: "Home" };
 
 export default function Page() {
   return (
     <Suspense fallback={<AdminLoading />}>
       <Gate min="editor">
         {async (me) => {
-          const [c, popups, ig] = await Promise.all([counts(), listPopups(), instagramStatus()]);
+          const [c, popups, ig, events, notices] = await Promise.all([counts(), listPopups(), instagramStatus(), listItems("event"), listItems("notice")]);
           const today = ashramToday();
           const live = popups.find((p) => p.active && (!p.ends_on || p.ends_on >= today));
-          const tiles = [
-            { n: c.events + c.notices, label: "events and notices live", href: "/admin/events" },
-            { n: c.classes, label: "classes live", href: "/admin/classes" },
-            { n: c.hidden, label: "hidden drafts", href: "/admin/events" },
-          ];
+          const shown = [...events, ...notices].filter((i) => i.visible && !(i.hide_after && i.hide_after < today));
           return (
             <>
               <h1 className={h1}>Namaste, {me.name.split(" ")[0]}</h1>
-              <p className="mt-2 text-ink/70">Changes you save here show on the website straight away.</p>
+              <p className="mt-2 text-ink/70">Anything you save shows on the website straight away.</p>
+
+              {me.role === "super_admin" && c.requests > 0 && (
+                <Link href="/admin/access" prefetch={false} className="mt-5 flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-gold/25 px-5 py-3 ring-1 ring-gold/60">
+                  <span className="font-semibold">
+                    {c.requests} {c.requests === 1 ? "person is" : "people are"} waiting for access
+                  </span>
+                  <span className="font-semibold text-terra-deep underline underline-offset-4">Review</span>
+                </Link>
+              )}
 
               {ig.connected && !ig.needsRenewal && ig.reminderSoon && (
                 <div className="mt-6 rounded-2xl bg-gold/20 p-5 ring-1 ring-gold/60">
@@ -44,49 +50,57 @@ export default function Page() {
                 </div>
               )}
 
-              <div className="mt-8 grid gap-3 sm:grid-cols-3">
-                {tiles.map((t) => (
-                  <Link key={t.label} href={t.href} className={`${card} transition-transform hover:-translate-y-0.5`}>
-                    <p className="font-display text-4xl">{t.n}</p>
-                    <p className="mt-1 text-ink/60">{t.label}</p>
-                  </Link>
-                ))}
-              </div>
-
-              <div className="mt-8 grid gap-4 md:grid-cols-2">
-                <div className={card}>
-                  <h2 className="font-display text-2xl">Add something new</h2>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <Link href="/admin/items/new?kind=event" className="btn btn-gold !py-2.5 !text-sm">New event flyer</Link>
-                    <Link href="/admin/items/new?kind=class" className="btn btn-ink !py-2.5 !text-sm">New class</Link>
-                    <Link href="/admin/items/new?kind=notice" className="btn !py-2.5 !text-sm ring-1 ring-ink/15">New notice</Link>
-                  </div>
-                </div>
-                <div className={card}>
-                  <h2 className="font-display text-2xl">Popup</h2>
-                  {live ? (
-                    <p className="mt-2 text-ink/70">
-                      <strong>{live.title}</strong> is showing to visitors{live.ends_on ? ` until ${new Date(live.ends_on + "T12:00").toLocaleDateString("en-CA", { month: "long", day: "numeric" })}` : ""}.
-                    </p>
-                  ) : (
-                    <p className="mt-2 text-ink/70">No popup is running.</p>
-                  )}
-                  {atLeast(me.role, "admin") && (
-                    <Link href="/admin/popup" className="mt-4 inline-block font-semibold text-terra-deep underline underline-offset-4">
-                      {live ? "Edit the popup" : "Set one up"}
+              <h2 className="mt-8 font-semibold text-ink/70">What would you like to do?</h2>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                {ADD.map((a) => (
+                  <li key={a.href}>
+                    <Link href={a.href} prefetch={false} className="flex min-h-20 items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-ink/10 transition-shadow hover:ring-2 hover:ring-gold">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gold text-ink"><Icon name={a.icon} className="h-6 w-6" /></span>
+                      <span>
+                        <span className="block font-display text-xl leading-tight">{a.title}</span>
+                        <span className="block text-sm text-ink/60">{a.text}</span>
+                      </span>
                     </Link>
-                  )}
-                </div>
-              </div>
+                  </li>
+                ))}
+              </ul>
 
-              {me.role === "super_admin" && c.requests > 0 && (
-                <Link href="/admin/access" className={`${card} mt-4 flex items-center justify-between bg-gold/20`}>
-                  <span className="font-semibold">
-                    {c.requests} {c.requests === 1 ? "person is" : "people are"} waiting for access
-                  </span>
-                  <span className="font-semibold text-terra-deep">Review</span>
-                </Link>
-              )}
+              <div className="mt-10 flex items-center justify-between gap-3">
+                <h2 className="font-display text-2xl">On the website now</h2>
+                <Link href="/admin/events" className="flex min-h-11 items-center font-semibold text-terra-deep underline underline-offset-4">See all</Link>
+              </div>
+              <ul className={`${card} mt-2 divide-y divide-ink/10 !py-1`}>
+                {shown.length === 0 && <li className="py-4 text-ink/70">No events or notices are up. Post one and it shows here.</li>}
+                {shown.slice(0, 5).map((it) => (
+                  <li key={it.id}>
+                    <Link href={`/admin/items/${it.id}`} prefetch={false} className="flex min-h-16 items-center gap-3 py-2.5">
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold">{it.title}</span>
+                        <span className="block truncate text-sm text-ink/60">{it.when_text || (it.kind === "notice" ? "Notice" : "No date yet")}</span>
+                      </span>
+                      <span className="text-sm font-semibold text-terra-deep">Edit</span>
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/admin/classes" className="flex min-h-14 items-center justify-between gap-3 py-2.5">
+                    <span className="font-semibold">{c.classes} {c.classes === 1 ? "class" : "classes"}</span>
+                    <span className="text-sm font-semibold text-terra-deep">See classes</span>
+                  </Link>
+                </li>
+                {atLeast(me.role, "admin") && (
+                  <li>
+                    <Link href="/admin/popup" prefetch={false} className="flex min-h-14 items-center justify-between gap-3 py-2.5">
+                      <span className="min-w-0 truncate">
+                        <span className="font-semibold">Popup: </span>
+                        {live ? live.title : "none running"}
+                      </span>
+                      <span className="shrink-0 text-sm font-semibold text-terra-deep">{live ? "Edit" : "Set one up"}</span>
+                    </Link>
+                  </li>
+                )}
+              </ul>
+              {c.hidden > 0 && <p className="mt-3 text-sm text-ink/60">{c.hidden} hidden {c.hidden === 1 ? "draft" : "drafts"} waiting in your lists.</p>}
             </>
           );
         }}

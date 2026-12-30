@@ -3,7 +3,6 @@
 import { TZ } from "@/lib/tz";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
 import type { GalleryEvent } from "@/lib/facebook";
 
 const fmt = new Intl.DateTimeFormat("en-CA", { month: "long", day: "numeric", year: "numeric", timeZone: TZ });
@@ -95,17 +94,12 @@ export default function EventGallery({ events }: { events: GalleryEvent[] }) {
         </div>
       )}
 
-      <AnimatePresence>
         {album && (
-          <motion.div
+          <div
             role="dialog"
             aria-modal="true"
             aria-label={album.title}
-            className="fixed inset-0 z-[200] overflow-y-auto bg-ivory"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 24 }}
-            transition={{ duration: 0.3 }}
+            className="a-rise fixed inset-0 z-[200] overflow-y-auto bg-ivory"
           >
             <div className="mx-auto max-w-6xl px-5 pb-20 pt-6 md:px-8">
               <div className="sticky top-0 z-10 -mx-5 flex items-start justify-between gap-4 bg-ivory/95 px-5 py-4 backdrop-blur md:-mx-8 md:px-8">
@@ -144,16 +138,12 @@ export default function EventGallery({ events }: { events: GalleryEvent[] }) {
               </ul>
             </div>
 
-            <AnimatePresence>
               {photo !== null && (
-                <motion.div
+                <div
                   role="dialog"
                   aria-modal="true"
                   aria-label={`Photo ${photo + 1} of ${album.photos.length}`}
-                  className="fixed inset-0 z-[210] grid place-items-center bg-night/95 p-4"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
+                  className="a-fade fixed inset-0 z-[210] grid place-items-center bg-night/95 p-4"
                   onClick={() => setPhoto(null)}
                 >
                   <p className="absolute inset-x-0 top-5 text-center text-sm text-ivory/70">{photo + 1} of {album.photos.length}</p>
@@ -163,12 +153,10 @@ export default function EventGallery({ events }: { events: GalleryEvent[] }) {
                     <button type="button" className="btn btn-ghost-light !py-2" onClick={() => setPhoto((photo + 1) % album.photos.length)}>Next</button>
                     <button type="button" className="btn btn-gold !py-2" onClick={() => setPhoto(null)}>Back to album</button>
                   </div>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

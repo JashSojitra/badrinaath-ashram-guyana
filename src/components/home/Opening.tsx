@@ -7,7 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Magnetic from "../Magnetic";
-import { isLite } from "@/lib/lite";
+import { isLite, isSlow } from "@/lib/lite";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -28,13 +28,26 @@ export default function Opening() {
   const box = useRef<HTMLDivElement>(null);
   const [reduced, setReduced] = useState(false);
   const [ready, setReady] = useState(false);
+  // the night photos and clouds wait until the daytime scene is on screen, and slow connections never fetch them
+  const [late, setLate] = useState(false);
 
   useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const still = isSlow() || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setReduced(still);
+    let wait = 0;
+    const later = () => (wait = window.setTimeout(() => setLate(true), 400));
+    if (!still) {
+      if (document.readyState === "complete") later();
+      else window.addEventListener("load", later, { once: true });
+    }
     const onReady = () => setReady(true);
     if ((window as unknown as { __trivReady?: boolean }).__trivReady) setReady(true);
     window.addEventListener("ashram:ready", onReady);
-    return () => window.removeEventListener("ashram:ready", onReady);
+    return () => {
+      window.clearTimeout(wait);
+      window.removeEventListener("load", later);
+      window.removeEventListener("ashram:ready", onReady);
+    };
   }, []);
 
   // entrance, after the loading veil lifts: the camera settles into the scene
@@ -246,7 +259,7 @@ export default function Opening() {
         <div className="sky-fly absolute inset-0 origin-[50%_60%]">
           <div data-depth="14" className="opening-sky">
             <div className="sky-in absolute inset-0 origin-[50%_70%]">
-              <Image src="/img/approach/sky.webp" alt="" fill priority sizes="(max-aspect-ratio: 4/5) 130vw, 120vw" className="object-cover object-[30%_0%]" />
+              <Image src="/img/approach/sky.webp" alt="" fill priority sizes="(max-aspect-ratio: 4/5) 100vw, 100vw" className="object-cover object-[30%_0%]" />
             </div>
           </div>
           <div className="opening-glow" aria-hidden />
@@ -267,8 +280,10 @@ export default function Opening() {
         <div data-depth="40" className="absolute inset-0">
           <div className="murti-fly opening-murti origin-[45%_18%]">
             <div className="murti-in absolute inset-0">
-              <Image src="/img/approach/murti.webp" alt="The 50 ft murti of Bhagwan Shiva at Badrinaath Ashram" fill priority sizes="(max-aspect-ratio: 4/5) 100vw, 45vw" className="object-contain object-top" />
-              <Image fetchPriority="low" src="/img/approach/murti-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 100vw, 45vw" className="after-dark object-contain object-top opacity-0" />
+              <Image src="/img/approach/murti.webp" alt="The 50 ft murti of Bhagwan Shiva at Badrinaath Ashram" fill priority sizes="(max-aspect-ratio: 4/5) 75vw, 36vw" className="object-contain object-top" />
+              <div className="after-dark absolute inset-0 opacity-0">
+                {late && <Image fetchPriority="low" src="/img/approach/murti-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 60vw, 34vw" className="object-contain object-top" />}
+              </div>
             </div>
           </div>
         </div>
@@ -280,8 +295,10 @@ export default function Opening() {
           <div ref={box} className="opening-mandir">
             <div className="mandir-fly absolute inset-0">
               <div className="mandir-in absolute inset-0">
-                <Image src="/img/approach/mandir.webp" alt="Triveni Mandir in Guyana, with its flags" fill priority sizes="(max-aspect-ratio: 4/5) 160vw, 90vw" className="object-contain" />
-                <Image fetchPriority="low" src="/img/approach/mandir-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 160vw, 90vw" className="after-dark object-contain opacity-0" />
+                <Image src="/img/approach/mandir.webp" alt="Triveni Mandir in Guyana, with its flags" fill priority sizes="(max-aspect-ratio: 4/5) 100vw, 75vw" className="object-contain" />
+                <div className="after-dark absolute inset-0 opacity-0">
+                  {late && <Image fetchPriority="low" src="/img/approach/mandir-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 100vw, 70vw" className="object-contain" />}
+                </div>
               </div>
             </div>
           </div>
@@ -301,7 +318,7 @@ export default function Opening() {
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           {(["l", "r"] as const).map((s, i) => (
             <div key={s} className={`cloud-${s} absolute left-1/2 top-[38%] -ml-[45vmin] aspect-[900/420] w-[90vmin] opacity-0`}>
-              <Image fetchPriority="low" src={`/img/approach/cloud-${i + 1}.webp`} alt="" fill sizes="90vmin" className="object-contain" />
+              {late && <Image fetchPriority="low" src={`/img/approach/cloud-${i + 1}.webp`} alt="" fill sizes="90vmin" className="object-contain" />}
             </div>
           ))}
         </div>
@@ -341,7 +358,7 @@ export default function Opening() {
           <div className="portal-img absolute inset-0 origin-[65%_42%] stack:origin-[50%_34%]">
             {/* set off to one side (or higher, on phones) so the words never cover the face */}
             <div className="absolute inset-0 wide:left-[14vw] wide:w-screen stack:-top-[30svh] stack:h-[130svh]">
-              <Image fetchPriority="low" src="/img/approach/night.webp" alt="The murti lit up in blue light at night" fill sizes="(orientation: portrait) 220vw, 100vw" className="object-cover object-[52%_40%]" />
+              {late && <Image fetchPriority="low" src="/img/approach/night.webp" alt="The murti lit up in blue light at night" fill sizes="(orientation: portrait) 200vw, 100vw" className="object-cover object-[52%_40%]" />}
             </div>
           </div>
           <div className="absolute inset-x-0 bottom-0 h-[58%] scrim-up [--scrim-a:0.98]" />

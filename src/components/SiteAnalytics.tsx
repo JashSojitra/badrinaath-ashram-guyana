@@ -1,6 +1,5 @@
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 /**
  * Visitor stats, both free and cookie-free:
@@ -12,7 +11,6 @@ export default function SiteAnalytics() {
   return (
     <>
       <Analytics />
-      <SpeedInsights />
       {cf && <Script src="https://static.cloudflareinsights.com/beacon.min.js" strategy="afterInteractive" data-cf-beacon={JSON.stringify({ token: cf })} />}
     </>
   );

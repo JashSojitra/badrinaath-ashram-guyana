@@ -6,10 +6,14 @@ The dashboard lives at **/admin**. Staff sign in with Google, so the ashram neve
 - The events and classes strips stay hidden until there is something to show.
 - **Classes**: the classes strip on the home page and the Learn page.
 - **Popup**: one featured event that pops up for visitors, with start and end dates.
-- **People and access**: approve requests and change roles (super admins only).
+- **People**: approve requests and change roles (super admins only).
 - **Activity**: who changed what.
 
 Saved changes show on the site straight away.
+
+On phones the main pages are tabs along the bottom, **Add** posts something new and **More** holds the rest. In lists, the three-dot button has Move and Delete. Forms keep a copy of unsaved work on the device, so a dropped connection never loses it.
+
+The chat window's answers page (/admin/knowledge) is left out of the menu while `features.helpdesk` is false in `src/content/site.ts`.
 
 ## Roles
 
@@ -19,7 +23,7 @@ Saved changes show on the site straight away.
 | Admin | Everything an editor can, plus delete items, run the popup and change the timers. |
 | Super admin | Everything, plus approve people and change anyone's access. There is always at least one. |
 
-A new person signs in with Google at /admin, sees their account ID and sends a request. A super admin approves them under **People and access** and picks a role, or pastes their ID into "Give, change or remove access by ID". Removing access signs them out everywhere.
+A new person signs in with Google at /admin, sees their account ID and sends a request. A super admin approves them under **People** and picks a role, or pastes their ID into "Give, change or remove access by ID". Removing access signs them out everywhere.
 
 ## One-time setup (about 15 minutes)
 

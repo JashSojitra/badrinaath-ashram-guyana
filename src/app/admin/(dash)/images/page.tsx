@@ -5,7 +5,7 @@ import { imageGroups } from "@/content/images";
 import { q } from "@/lib/db";
 import { h1 } from "@/components/admin/ui";
 
-export const metadata = { title: "Site images" };
+export const metadata = { title: "Site photos" };
 
 export default function Page() {
   return (
@@ -16,9 +16,9 @@ export default function Page() {
           const overrides = Object.fromEntries(rows.map((r) => [r.src, r.url]));
           return (
             <>
-              <h1 className={h1}>Site images</h1>
+              <h1 className={h1}>Site photos</h1>
               <p className="mb-8 mt-2 max-w-2xl text-ink/70">
-                Every photo on the website. Replace one and it changes everywhere it shows, straight away. Your originals stay safe, so you can always put one back. Flyers and the popup are changed on their own pages.
+                Replace a photo and it changes everywhere it shows. You can always put the original back.
               </p>
               <ImagesPanel groups={imageGroups} initial={overrides} />
             </>

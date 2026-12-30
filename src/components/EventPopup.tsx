@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "@/components/ui/SiteImage";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { useExit } from "@/lib/use-exit";
 import type { FeaturedPopup } from "@/content/whatsOn";
 
 const KEY = "event-popup-seen";
@@ -72,6 +72,8 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
   }, [path, popup.endsOn, popup.startsOn, version]);
 
   const close = () => setOpen(false);
+  const card = useExit(open, 250);
+  const downAt = useRef<number | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -85,24 +87,19 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
   const external = /^https?:/.test(popup.cta.href);
 
   return createPortal(
-    <AnimatePresence>
-      {open && (
-        // a small card that rises from the bottom; the page stays usable behind it
-        <motion.div
+    card.shown && (
+        // a small card that rises from the bottom; the page stays usable behind it. A swipe down closes it
+        <div
           ref={panel}
           role="dialog"
           aria-labelledby="event-popup-title"
-          initial={{ y: 140, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 140, opacity: 0 }}
-          transition={{ type: "spring", stiffness: 230, damping: 26 }}
-          drag="y"
-          dragConstraints={{ top: 0, bottom: 0 }}
-          dragElastic={{ top: 0, bottom: 0.7 }}
-          onDragEnd={(_, i) => {
-            if (i.offset.y > 60 || i.velocity.y > 500) close();
+          data-closing={card.closing || undefined}
+          onTouchStart={(e) => (downAt.current = e.touches[0].clientY)}
+          onTouchEnd={(e) => {
+            if (downAt.current !== null && e.changedTouches[0].clientY - downAt.current > 50) close();
+            downAt.current = null;
           }}
-          className="fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[150] mx-auto max-w-[26rem] overflow-hidden rounded-[1.4rem] bg-ivory text-ink shadow-[0_24px_60px_-18px_rgba(46,4,14,.55)] ring-1 ring-ink/10 md:inset-x-auto md:bottom-8 md:left-8 md:mx-0"
+          className="a-card fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[150] mx-auto max-w-[26rem] overflow-hidden rounded-[1.4rem] bg-ivory text-ink shadow-[0_24px_60px_-18px_rgba(46,4,14,.55)] ring-1 ring-ink/10 md:inset-x-auto md:bottom-8 md:left-8 md:mx-0"
         >
           <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-ganga via-gold to-leaf" aria-hidden />
           <div className="flex gap-4 p-4 pr-3">
@@ -153,9 +150,8 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
               )}
             </div>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>,
+        </div>
+    ),
     document.body,
   );
 }

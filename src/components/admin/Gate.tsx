@@ -4,7 +4,8 @@ import { hasDb } from "@/lib/db";
 import { counts } from "@/lib/admin-data";
 import { atLeast, getMe, ROLES, type Me, type Role } from "@/lib/staff";
 import { StaffMark } from "@/components/StaffShortcut";
-import SideNav from "./SideNav";
+import { features } from "@/content/site";
+import SideNav, { type NavItem } from "./SideNav";
 import RequestAccess from "./RequestAccess";
 import { card, h1 } from "./ui";
 
@@ -31,19 +32,20 @@ export function SetupNeeded() {
   );
 }
 
-const NAV = [
-  { href: "/admin", label: "Overview", icon: "home", min: "editor" },
-  { href: "/admin/events", label: "Events and notices", icon: "events", min: "editor" },
-  { href: "/admin/classes", label: "Classes", icon: "classes", min: "editor" },
-  { href: "/admin/stories", label: "Stories", icon: "stories", min: "editor" },
-  { href: "/admin/gallery", label: "Gallery", icon: "gallery", min: "editor" },
-  { href: "/admin/popup", label: "Popup", icon: "popup", min: "admin" },
-  { href: "/admin/timers", label: "Timers", icon: "timers", min: "admin" },
-  { href: "/admin/images", label: "Site images", icon: "images", min: "admin" },
-  { href: "/admin/knowledge", label: "AI knowledge", icon: "knowledge", min: "admin" },
-  { href: "/admin/access", label: "People and access", icon: "access", min: "super_admin" },
-  { href: "/admin/activity", label: "Activity", icon: "activity", min: "editor" },
-] as const;
+const NAV: (Omit<NavItem, "badge"> & { min: Role })[] = [
+  { href: "/admin", label: "Home", icon: "home", min: "editor", main: true, hint: "" },
+  { href: "/admin/events", label: "Events and notices", icon: "events", min: "editor", main: true, hint: "" },
+  { href: "/admin/classes", label: "Classes", icon: "classes", min: "editor", main: true, hint: "" },
+  { href: "/admin/stories", label: "Stories", icon: "stories", min: "editor", main: true, hint: "Write-ups of past events" },
+  { href: "/admin/gallery", label: "Gallery", icon: "gallery", min: "editor", main: true, hint: "Albums from Instagram" },
+  { href: "/admin/popup", label: "Popup", icon: "popup", min: "admin", main: false, hint: "The message visitors see when they arrive" },
+  { href: "/admin/timers", label: "Timers", icon: "timers", min: "admin", main: false, hint: "Aarti and weekly program times" },
+  { href: "/admin/images", label: "Site photos", icon: "images", min: "admin", main: false, hint: "Change photos around the website" },
+  // only useful while the chat window is switched on
+  ...(features.helpdesk ? [{ href: "/admin/knowledge", label: "Chat answers", icon: "knowledge", min: "admin", main: false, hint: "What the chat window knows" } as const] : []),
+  { href: "/admin/access", label: "People", icon: "access", min: "super_admin", main: false, hint: "Who can use this dashboard" },
+  { href: "/admin/activity", label: "Activity", icon: "activity", min: "editor", main: false, hint: "Who changed what" },
+];
 
 /**
  * The dashboard frame: signs people in, sends anyone without access to the request screen, and draws the
@@ -55,10 +57,8 @@ export async function Shell({ children }: { children: React.ReactNode }) {
   if (!me) redirect("/admin/sign-in");
   if (!me.role) return <RequestAccess me={me} />;
   const c = me.role === "super_admin" ? await counts() : null;
-  const items = NAV.filter((n) => atLeast(me.role, n.min)).map((n) => ({
-    href: n.href,
-    label: n.label,
-    icon: n.icon,
+  const items = NAV.filter((n) => atLeast(me.role, n.min)).map(({ min: _, ...n }) => ({
+    ...n,
     badge: n.href === "/admin/access" ? (c?.requests ?? 0) : 0,
   }));
   const roleLabel = ROLES.find((r) => r.value === me.role)!.label;
@@ -74,8 +74,8 @@ function Frame({ nav, children }: { nav: React.ReactNode; children: React.ReactN
   return (
     <div className="min-h-svh bg-sand/60 lg:flex">
       {nav}
-      <div className="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
-        <div className="mx-auto max-w-6xl">{children}</div>
+      <div className="min-w-0 flex-1 px-4 pb-28 pt-6 sm:px-8 lg:px-12 lg:py-12">
+        <div className="mx-auto max-w-5xl">{children}</div>
       </div>
     </div>
   );

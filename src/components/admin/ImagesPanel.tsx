@@ -28,7 +28,7 @@ export default function ImagesPanel({ groups, initial }: { groups: ImageGroup[];
 
   return (
     <div>
-      <div className="sticky top-0 z-10 -mx-1 mb-6 flex flex-wrap items-center gap-3 bg-ivory/95 px-1 py-3 backdrop-blur">
+      <div className="sticky top-[3.75rem] z-10 -mx-1 mb-6 rounded-xl lg:top-0 flex flex-wrap items-center gap-3 bg-ivory/95 px-1 py-3 backdrop-blur">
         <label htmlFor="img-search" className="sr-only">Find an image</label>
         <input id="img-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find by page or name, e.g. halls, logo, satsang" className={`${input} !mt-0 max-w-sm`} />
         <label className="flex items-center gap-2 text-sm font-semibold">

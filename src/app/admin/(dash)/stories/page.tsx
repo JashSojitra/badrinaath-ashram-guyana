@@ -23,7 +23,7 @@ export default function Page() {
                 <div>
                   <h1 className={h1}>Stories</h1>
                   <p className="mt-2 max-w-2xl text-ink/70">
-                    Articles with photos, like last year&apos;s Maha Shivratri. They appear on the Stories page, and a story tied to a festival is linked from that festival&apos;s card.
+                    Write-ups of past celebrations, with photos.
                   </p>
                 </div>
                 <Link href="/admin/stories/new" className={`${btn} btn-gold`}>New story</Link>

@@ -18,12 +18,12 @@ export default async function ListBody({ me, kinds, title, intro }: { me: Me; ki
         </div>
       </div>
       {kinds.map((k, i) => (
-        <section key={k.kind} className="mt-10" aria-labelledby={`h-${k.kind}`}>
+        <section key={k.kind} className="mt-8" aria-labelledby={`h-${k.kind}`}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 id={`h-${k.kind}`} className="font-display text-2xl">
-              {k.heading} <span className="text-ink/40">{lists[i].length}</span>
+              {kinds.length > 1 ? k.heading : "All classes"} <span className="text-ink/40">{lists[i].length}</span>
             </h2>
-            <Link href={`/admin/items/new?kind=${k.kind}`} className="btn btn-gold !py-2 !text-sm">
+            <Link prefetch={false} href={`/admin/items/new?kind=${k.kind}`} className="btn btn-gold !min-h-11 !py-2 !text-sm">
               + {k.add}
             </Link>
           </div>

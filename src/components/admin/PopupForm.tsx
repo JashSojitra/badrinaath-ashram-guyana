@@ -1,17 +1,16 @@
 "use client";
 
-import { useOnResult } from "./useOnce";
-import { useActionState, useEffect, useState, useTransition } from "react";
-import Image from "next/image";
+import { useOnResult, useSave } from "./useOnce";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { deletePopup, savePopup, type Result } from "@/app/admin/actions";
+import { deletePopup, savePopup } from "@/app/admin/actions";
 import { useToast } from "@/components/ui/Toast";
 import type { PopupRow } from "@/lib/content";
 import ImageField from "./ImageField";
 import { btn, card, hint, input, label } from "./ui";
 
 export default function PopupForm({ popup }: { popup: PopupRow | null }) {
-  const [state, action, pending] = useActionState<Result | null, FormData>(savePopup, null);
+  const [state, submit, pending] = useSave(savePopup);
   const [deleting, startDelete] = useTransition();
   const toast = useToast();
   const router = useRouter();
@@ -30,7 +29,7 @@ export default function PopupForm({ popup }: { popup: PopupRow | null }) {
   });
 
   return (
-    <form action={action} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <input type="hidden" name="id" value={popup?.id ?? ""} />
       <input type="hidden" name="kind" value={kind} />
       <div className="flex flex-col gap-6">
@@ -65,7 +64,7 @@ export default function PopupForm({ popup }: { popup: PopupRow | null }) {
           </label>
         </section>
         <section className={card}>
-          <ImageField title={isEvent ? "Flyer" : "Image (optional)"} initial={popup?.image_url ? { url: popup.image_url, w: popup.w, h: popup.h } : undefined} onChange={setSrc} />
+          <ImageField title={isEvent ? "Flyer" : "Image (optional)"} initial={popup?.image_url ? { url: popup.image_url, w: popup.w, h: popup.h } : undefined} onChange={(_, preview) => setSrc(preview)} />
         </section>
         <section className={`${card} grid gap-5`}>
           <div>
@@ -134,7 +133,8 @@ export default function PopupForm({ popup }: { popup: PopupRow | null }) {
         <div className="mt-2 overflow-hidden rounded-[1.4rem] bg-ivory shadow-[0_24px_50px_-28px_rgba(74,5,20,.7)] ring-1 ring-ink/10">
           {src && (
             <div className="relative aspect-square bg-night">
-              <Image src={src} alt="" fill sizes="352px" className="object-contain" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt="" className="absolute inset-0 h-full w-full object-contain" />
             </div>
           )}
           <div className="p-5">

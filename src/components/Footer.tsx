@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "@/components/ui/SiteImage";
 import { features, nav, settings } from "@/content/site";
-import NewsletterForm from "./NewsletterForm";
+import { NewsletterLater } from "./Later";
 import { BrandIcon } from "./ui/SocialIcons";
 
 const h = "font-display text-lg leading-tight text-gold-soft";
@@ -18,7 +18,7 @@ export default function Footer() {
               <h2 className="font-display t-2">Stay in the Loop</h2>
               <p className="mt-2 max-w-md text-ivory/70">News from the ashram and dates for upcoming celebrations.</p>
             </div>
-            <NewsletterForm />
+            <NewsletterLater />
           </div>
         )}
         <div className="col-span-2 flex items-center gap-4 md:col-span-12 lg:col-span-5">

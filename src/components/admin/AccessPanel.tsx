@@ -1,7 +1,7 @@
 "use client";
 
-import { useOnResult } from "./useOnce";
-import { useActionState, useEffect, useState, useTransition } from "react";
+import { reach, useOnResult } from "./useOnce";
+import { useActionState, useState, useTransition } from "react";
 import Image from "next/image";
 import { decideRequest, setRole, type Result } from "@/app/admin/actions";
 import { useToast } from "@/components/ui/Toast";
@@ -28,7 +28,7 @@ export default function AccessPanel({ requests, staff, roles, meId }: { requests
   const [targetRole, setTargetRole] = useState<string>("editor");
   const run = (fn: () => Promise<Result>) =>
     start(async () => {
-      const r = await fn();
+      const r = await reach(fn());
       toast({ title: r.ok ? "Done" : "Didn't work", body: r.message, tone: r.ok ? "success" : "error" });
     });
   useOnResult(state, (s) => toast({ title: s.ok ? "Access updated" : "Not changed", body: s.message, tone: s.ok ? "success" : "error" }));
@@ -79,7 +79,7 @@ export default function AccessPanel({ requests, staff, roles, meId }: { requests
           {staff.map((s) => (
             <li key={s.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-ink/10">
               <Avatar name={s.name} image={s.image} />
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 basis-44">
                 <p className="font-semibold">
                   {s.name} {s.id === meId && <span className="text-sm font-normal text-ink/50">(you)</span>}
                 </p>
