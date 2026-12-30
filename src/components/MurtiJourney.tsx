@@ -83,7 +83,7 @@ export default function MurtiJourney() {
             {journey.map((s, i) => (
               <li key={s.year} className="journey-step relative pb-16 pl-10 last:pb-0 md:pb-[26svh]">
                 <span className={`absolute left-0 top-2 h-4 w-4 rounded-full border-2 transition-all duration-500 ${i <= active ? "scale-110 border-gold bg-gold" : "border-ink/25 bg-ivory"}`} aria-hidden />
-                <h3 className={`font-display text-4xl font-black leading-none tracking-[-0.04em] transition-colors duration-500 ${i === active ? "text-terra-deep" : "text-ink/45"}`}>{s.year}</h3>
+                <h3 className={`font-display text-4xl font-black leading-none tracking-[-0.04em] transition-colors duration-500 ${i === active ? "text-terra-deep" : "text-ink/65"}`}>{s.year}</h3>
                 <p className="t-lede mt-3 max-w-md text-ink/85">{s.text}</p>
                 {s.photos.length > 0 && (
                   <div className="mt-5 grid grid-cols-2 gap-3 md:hidden">

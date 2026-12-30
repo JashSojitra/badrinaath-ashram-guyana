@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "@/components/ui/SiteImage";
 import PageHero from "@/components/PageHero";
@@ -6,11 +6,11 @@ import { getStories } from "@/lib/stories";
 import { festivals, settings } from "@/content/site";
 import { wrapCls } from "@/lib/ui";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/stories" },
-  title: "Stories",
+export const metadata = pageMeta({
+  title: "Stories from the Ashram",
+  path: "/stories",
   description: "Life and celebrations at Badrinaath Ashram, Guyana, in words and photos.",
-};
+});
 
 const fmtDate = (d: string | null) =>
   d ? new Date(`${d}T12:00:00Z`).toLocaleDateString("en-CA", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" }) : "";

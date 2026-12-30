@@ -1,11 +1,16 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Get Involved", alternates: { canonical: "/get-involved" }, description: "Support Badrinaath Ashram, a free school for pandits in Guyana: give, help out, or bring your mandir to Hanuman Jayanti." };
+export const metadata = pageMeta({
+  title: "Support a Free School for Pandits",
+  path: "/get-involved",
+  description: "Support Badrinaath Ashram, a free school for pandits in Guyana: give, help out, or bring your mandir to Hanuman Jayanti.",
+  card: "learn",
+});
 
 export default function GetInvolvedPage() {
   return (

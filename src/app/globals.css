@@ -39,9 +39,9 @@
   --color-night: #4a0514;
   --color-night-2: #650a20;
 
-  --font-display: "Marcellus", Georgia, serif;
-  --font-logo: "Cinzel", "Marcellus", serif;
-  --font-sans: "Mukta", system-ui, sans-serif;
+  --font-display: var(--f-marcellus), Georgia, serif;
+  --font-logo: var(--f-cinzel), serif;
+  --font-sans: var(--f-mukta), system-ui, sans-serif;
 
   --ease-river: cubic-bezier(0.22, 1, 0.36, 1);
 }

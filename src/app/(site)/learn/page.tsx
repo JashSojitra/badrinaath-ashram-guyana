@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { ASHRAM_ID, breadcrumb, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import Link from "next/link";
 import Image from "@/components/ui/SiteImage";
 import PageHero from "@/components/PageHero";
@@ -6,9 +7,14 @@ import SectionHead from "@/components/ui/SectionHead";
 import AutoCarousel from "@/components/ui/AutoCarousel";
 import { WhatsOnLive as WhatsOn } from "@/components/Live";
 import { wrapCls } from "@/lib/ui";
-import { curriculum, settings, teachers } from "@/content/site";
+import { curriculum, settings, SITE_URL, teachers } from "@/content/site";
 
-export const metadata: Metadata = { title: "Learn", alternates: { canonical: "/learn" }, description: "Train as a pandit or learn singing, harmonium and dholak at Badrinaath Ashram, Guyana. Every class is free." };
+export const metadata = pageMeta({
+  title: "Free Pandit Training and Music Classes in Guyana",
+  path: "/learn",
+  description: "Train as a pandit or learn singing, harmonium and dholak at Badrinaath Ashram, Essequibo Coast, Guyana. Purohit Karma certification, Sanskrit and Hindi. Every class is free.",
+  card: "learn",
+});
 
 const music = [
   { src: "/img/p/class-harmonium-group.webp", alt: "A harmonium class" },
@@ -17,9 +23,27 @@ const music = [
   { src: "/img/p/students-singing.webp", alt: "Students singing together" },
 ];
 
+const course = (name: string, id: string, description: string, teaches: string[]) => ({
+  "@type": "Course",
+  "@id": `${SITE_URL}/learn#${id}`,
+  name,
+  description,
+  url: `${SITE_URL}/learn#${id}`,
+  provider: { "@id": ASHRAM_ID },
+  isAccessibleForFree: true,
+  inLanguage: "en",
+  teaches,
+});
+const graph = [
+  breadcrumb("Learn", "/learn"),
+  course("Purohit Karma Certification", "curriculum", "Free training to become a certified pandit at Badrinaath Ashram, Guyana, blending the shastras with local Guyanese traditions.", curriculum.map((c) => c.name)),
+  course("Sangeet: singing, harmonium and dholak", "music", "Free music classes at Badrinaath Ashram, Guyana, for student pandits and anyone in the community.", ["Singing", "Harmonium", "Dholak"]),
+];
+
 export default function LearnPage() {
   return (
     <>
+      <JsonLd graph={graph} />
       <PageHero title="Learn at the Ashram" lede="Training for Guyana's future pandits, and music for everyone. All classes are free." image="/img/p/class-pavilion.webp">
         <Link href="/admissions" className="btn btn-gold">How to apply</Link>
         <a href="#music" className="btn btn-ghost-light">Music classes</a>

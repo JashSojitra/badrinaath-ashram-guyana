@@ -246,7 +246,7 @@ export default function Opening() {
         <div className="sky-fly absolute inset-0 origin-[50%_60%]">
           <div data-depth="14" className="opening-sky">
             <div className="sky-in absolute inset-0 origin-[50%_70%]">
-              <Image src="/img/approach/sky.webp" alt="" fill priority sizes="(max-aspect-ratio: 4/5) 230vw, 120vw" className="object-cover object-[30%_0%]" />
+              <Image src="/img/approach/sky.webp" alt="" fill priority sizes="(max-aspect-ratio: 4/5) 130vw, 120vw" className="object-cover object-[30%_0%]" />
             </div>
           </div>
           <div className="opening-glow" aria-hidden />
@@ -268,7 +268,7 @@ export default function Opening() {
           <div className="murti-fly opening-murti origin-[45%_18%]">
             <div className="murti-in absolute inset-0">
               <Image src="/img/approach/murti.webp" alt="The 50 ft murti of Bhagwan Shiva at Badrinaath Ashram" fill priority sizes="(max-aspect-ratio: 4/5) 100vw, 45vw" className="object-contain object-top" />
-              <Image src="/img/approach/murti-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 100vw, 45vw" className="after-dark object-contain object-top opacity-0" />
+              <Image fetchPriority="low" src="/img/approach/murti-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 100vw, 45vw" className="after-dark object-contain object-top opacity-0" />
             </div>
           </div>
         </div>
@@ -281,7 +281,7 @@ export default function Opening() {
             <div className="mandir-fly absolute inset-0">
               <div className="mandir-in absolute inset-0">
                 <Image src="/img/approach/mandir.webp" alt="Triveni Mandir in Guyana, with its flags" fill priority sizes="(max-aspect-ratio: 4/5) 160vw, 90vw" className="object-contain" />
-                <Image src="/img/approach/mandir-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 160vw, 90vw" className="after-dark object-contain opacity-0" />
+                <Image fetchPriority="low" src="/img/approach/mandir-night.webp" alt="" fill sizes="(max-aspect-ratio: 4/5) 160vw, 90vw" className="after-dark object-contain opacity-0" />
               </div>
             </div>
           </div>
@@ -291,7 +291,7 @@ export default function Opening() {
         <div data-depth="96" className="pointer-events-none absolute inset-0" aria-hidden>
           <div className="trees-fly opening-trees">
             <div className="trees-in absolute inset-0">
-              <Image src="/img/approach/canopy.webp" alt="" fill priority sizes="(max-aspect-ratio: 4/5) 260vw, 116vw" className="object-cover object-top" />
+              <Image src="/img/approach/canopy.webp" alt="" fill priority sizes="(max-aspect-ratio: 4/5) 130vw, 116vw" className="object-cover object-top" />
               <span className="absolute inset-x-0 top-[99%] h-[70svh] bg-[#0d0a07]" />
             </div>
           </div>
@@ -301,14 +301,14 @@ export default function Opening() {
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           {(["l", "r"] as const).map((s, i) => (
             <div key={s} className={`cloud-${s} absolute left-1/2 top-[38%] -ml-[45vmin] aspect-[900/420] w-[90vmin] opacity-0`}>
-              <Image src={`/img/approach/cloud-${i + 1}.webp`} alt="" fill sizes="90vmin" className="object-contain" />
+              <Image fetchPriority="low" src={`/img/approach/cloud-${i + 1}.webp`} alt="" fill sizes="90vmin" className="object-contain" />
             </div>
           ))}
         </div>
 
         {/* words over the scene */}
         <h1 className="copy-out font-logo absolute inset-x-0 top-[calc(72px+2.5svh)] px-5 text-center leading-[1.02] text-terra-deep wide:top-[calc(72px+7svh)] wide:text-left md:px-8 2xl:pl-[max(2rem,calc((100vw-92rem)/2+2rem))]">
-          <span className="in block text-[min(12.8vw,6.6svh)] wide:text-[min(5.6vw,12svh)]">Badrinaath</span>
+          <span className="in block text-[min(12.8vw,6.6svh)] wide:text-[min(5.6vw,12svh)]">Badrinaath</span>{" "}
           <span className="in block text-[min(8.6vw,4.4svh)] text-[#a8480a] wide:text-[min(3.9vw,8.4svh)]">Ashram</span>
         </h1>
         <div className="copy-out absolute inset-x-0 bottom-0 z-10">
@@ -341,7 +341,7 @@ export default function Opening() {
           <div className="portal-img absolute inset-0 origin-[65%_42%] stack:origin-[50%_34%]">
             {/* set off to one side (or higher, on phones) so the words never cover the face */}
             <div className="absolute inset-0 wide:left-[14vw] wide:w-screen stack:-top-[30svh] stack:h-[130svh]">
-              <Image src="/img/approach/night.webp" alt="The murti lit up in blue light at night" fill sizes="(orientation: portrait) 220vw, 100vw" className="object-cover object-[52%_40%]" />
+              <Image fetchPriority="low" src="/img/approach/night.webp" alt="The murti lit up in blue light at night" fill sizes="(orientation: portrait) 220vw, 100vw" className="object-cover object-[52%_40%]" />
             </div>
           </div>
           <div className="absolute inset-x-0 bottom-0 h-[58%] scrim-up [--scrim-a:0.98]" />

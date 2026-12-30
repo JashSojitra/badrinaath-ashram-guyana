@@ -1,11 +1,11 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 
 export type QA = { q: string; a: React.ReactNode };
 
-/** Questions that open smoothly. One open at a time keeps long answers from burying the list. */
+/** Questions that open smoothly. Closed answers stay in the page (folded, and skipped by keyboards and screen readers) so search engines can read them. One open at a time keeps long answers from burying the list. */
 export default function Accordion({ items, light = false }: { items: QA[]; light?: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
@@ -31,22 +31,17 @@ export default function Accordion({ items, light = false }: { items: QA[]; light
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={`${base}-a${i}`}
-                  role="region"
-                  aria-labelledby={`${base}-q${i}`}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className={`max-w-2xl pb-6 ${light ? "text-ivory/75" : "text-ink/75"}`}>{it.a}</div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <div
+              id={`${base}-a${i}`}
+              role="region"
+              aria-labelledby={`${base}-q${i}`}
+              inert={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-[350ms] ease-out motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+            >
+              <div className="min-h-0 overflow-hidden">
+                <div className={`max-w-2xl pb-6 ${light ? "text-ivory/75" : "text-ink/75"}`}>{it.a}</div>
+              </div>
+            </div>
           </li>
         );
       })}

@@ -9,9 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@fontsource/cinzel": "^6.0.0",
-    "@fontsource/marcellus": "^6.0.0",
-    "@fontsource/mukta": "^5.3.1",
     "@gsap/react": "^2.1.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^3.0.1",

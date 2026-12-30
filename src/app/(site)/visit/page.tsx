@@ -1,12 +1,19 @@
-import type { Metadata } from "next";
+import { breadcrumb, faqPage, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
+import Accordion from "@/components/ui/Accordion";
 import PageHero from "@/components/PageHero";
 import SectionHead from "@/components/ui/SectionHead";
 import { NextEventCardLive } from "@/components/Live";
 import { wrapCls } from "@/lib/ui";
 import { BrandIcon } from "@/components/ui/SocialIcons";
-import { settings } from "@/content/site";
+import { settings, visitFaqs } from "@/content/site";
 
-export const metadata: Metadata = { title: "Visit", alternates: { canonical: "/visit" }, description: "Visit the 50 ft Shiva murti at Badrinaath Ashram, Spring Garden, Essequibo Coast, Guyana. Darshan is open every day, all day and all night." };
+export const metadata = pageMeta({
+  title: "Visit: Darshan, Directions and Contact",
+  path: "/visit",
+  description: "Visit the 50 ft Shiva murti at Badrinaath Ashram, Spring Garden, Essequibo Coast, Guyana. Darshan is open every day, all day and all night.",
+  card: "visit",
+});
 
 // line icons for the contact list, in the same style as the phone dock
 const icons = {
@@ -29,6 +36,7 @@ const contacts: { title: string; icon: keyof typeof icons | "whatsapp"; text: st
 export default function VisitPage() {
   return (
     <>
+      <JsonLd graph={[breadcrumb("Visit", "/visit"), faqPage(visitFaqs, "/visit")]} />
       <PageHero title="Plan Your Visit" lede="Darshan of Bhagwan Shiva is open every day, all day and all night. Everyone is welcome." image="/img/p/murti-fields.webp" imageAlt="The murti beside the green fields of Spring Garden">
         <a href={settings.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-gold">Get directions</a>
         <a href={settings.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ghost-light">Message us</a>
@@ -68,6 +76,12 @@ export default function VisitPage() {
             <iframe title="Map of Spring Garden, Essequibo Coast" src={settings.mapEmbed} loading="lazy" className="h-[380px] w-full md:h-[480px]" referrerPolicy="no-referrer-when-downgrade" />
           </div>
           <p className="mt-3 text-sm text-ink/65">The pin marks Spring Garden village. Look for the murti, or call when you&apos;re close.</p>
+        </div>
+      </section>
+      <section aria-labelledby="questions" className="bg-sand py-24 md:py-32">
+        <div className={`${wrapCls} grid gap-12 md:grid-cols-12`}>
+          <div className="md:col-span-5"><SectionHead id="questions" title="Before You Come" /></div>
+          <div className="md:col-span-7"><Accordion items={visitFaqs} /></div>
         </div>
       </section>
     </>

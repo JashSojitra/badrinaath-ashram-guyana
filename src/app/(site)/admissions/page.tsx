@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { breadcrumb, faqPage, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import Image from "@/components/ui/SiteImage";
 import PageHero from "@/components/PageHero";
 import SectionHead from "@/components/ui/SectionHead";
@@ -6,20 +7,29 @@ import Accordion from "@/components/ui/Accordion";
 import { wrapCls } from "@/lib/ui";
 import { admissionSteps, provided, settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Admissions", alternates: { canonical: "/admissions" }, description: "Apply to study at Badrinaath Ashram, Guyana. Classes, accommodation and vegetarian meals are free, and applications are open all year." };
+export const metadata = pageMeta({
+  title: "Admissions: Study to Become a Pandit for Free",
+  path: "/admissions",
+  description: "Apply to study at Badrinaath Ashram, Guyana. Classes, accommodation and vegetarian meals are free, and applications are open all year.",
+  card: "admissions",
+});
 
 const link = "link-underline font-semibold text-ink";
 const faqs = [
-  { q: "When can I apply?", a: <>Any time. The ashram accepts students on an ongoing basis.</> },
-  { q: "Do I have to live at the ashram?", a: <>No. The form asks whether you want to live in, need transportation, or need neither.</> },
-  { q: "What are the house rules?", a: <>Students who live in follow the ashram&apos;s rules, treat everyone with respect and help with chores.</> },
-  { q: "Do I need to know Hindi or Sanskrit first?", a: <>The form asks about anything you already know, so the teachers can see where you are starting. Reading both languages is part of the program.</> },
+  { q: "When can I apply?", a: "Any time. The ashram accepts students on an ongoing basis." },
+  { q: "Do I have to live at the ashram?", a: "No. The form asks whether you want to live in, need transportation, or need neither." },
+  { q: "What are the house rules?", a: "Students who live in follow the ashram's rules, treat everyone with respect and help with chores." },
+  { q: "Do I need to know Hindi or Sanskrit first?", a: "The form asks about anything you already know, so the teachers can see where you are starting. Reading both languages is part of the program." },
   { q: "I can't fill out the form online. What should I do?", a: <>Email <a className={link} href={`mailto:${settings.email}`}>{settings.email}</a> or send Gauri Dhanrajh a message on <a className={link} href={settings.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>.</> },
 ];
+
+// the last answer has links in it, so its plain wording is written out for search
+const plain = faqs.map((f) => ({ q: f.q, a: typeof f.a === "string" ? f.a : `Email ${settings.email} or send a message on WhatsApp at ${settings.phone}.` }));
 
 export default function AdmissionsPage() {
   return (
     <>
+      <JsonLd graph={[breadcrumb("Admissions", "/admissions"), faqPage(plain, "/admissions")]} />
       <PageHero title="Study Here for Free" lede="Classes, a place to stay and vegetarian meals, all at no cost. Applications are open all year." image="/img/p/class-evening.webp">
         <a href={settings.applicationForm} target="_blank" rel="noreferrer" className="btn btn-gold">Fill out the application</a>
         <a href={settings.admissions.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ghost-light">WhatsApp admissions</a>

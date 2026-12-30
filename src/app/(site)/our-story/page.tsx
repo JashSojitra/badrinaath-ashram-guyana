@@ -1,18 +1,33 @@
-import type { Metadata } from "next";
+import { ASHRAM_ID, breadcrumb, image, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import Link from "next/link";
 import Image from "@/components/ui/SiteImage";
 import PageHero from "@/components/PageHero";
 import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
-import { archive, settings } from "@/content/site";
+import { archive, settings, SITE_URL } from "@/content/site";
 
-export const metadata: Metadata = { title: "Our Story", alternates: { canonical: "/our-story" }, description: "From Pandit Dhanrajh Senior of Essequibo to his son Pandit Munesh and grandson Dr. Yudhishthir Dhanrajh: how Badrinaath Ashram became a free school for pandits in Guyana." };
+export const metadata = pageMeta({
+  title: "Our Story: Three Generations of Pandits",
+  path: "/our-story",
+  description: "From Pandit Dhanrajh Senior of Essequibo to his son Pandit Munesh and grandson Dr. Yudhishthir Dhanrajh: how Badrinaath Ashram became a free school for pandits in Guyana.",
+  card: "our-story",
+});
 
 const p = "t-lede mt-5 max-w-[38rem] text-ink/80";
+
+const id = (s: string) => `${SITE_URL}/our-story#${s}`;
+const graph = [
+  breadcrumb("Our Story", "/our-story"),
+  { "@type": "Person", "@id": id("senior"), name: "Pandit Dhanrajh Senior", birthDate: "1934", deathDate: "2013", jobTitle: "Katha Vaachak and Jyotish Acharya", image: image("/img/p/dhanrajh-senior.webp"), children: { "@id": id("munesh") } },
+  { "@type": "Person", "@id": id("munesh"), name: "Pandit Munesh Dhanrajh", jobTitle: "Founder of Badrinaath Ashram", image: image("/img/p/leaders-pandit-munesh-dhanrajh.webp"), parent: { "@id": id("senior") }, children: { "@id": id("yudhishthir") }, affiliation: [{ "@id": ASHRAM_ID }, { "@type": "HinduTemple", name: settings.brampton.name, url: settings.brampton.url }] },
+  { "@type": "Person", "@id": id("yudhishthir"), name: "Dr. Yudhishthir Dhanrajh", jobTitle: "Katha vachak, jyotish acharya and spiritual leader", image: image("/img/p/leaders-dr-yudhishthir-dhanrajh.webp"), parent: { "@id": id("munesh") }, affiliation: { "@type": "HinduTemple", name: settings.brampton.name, url: settings.brampton.url } },
+];
 
 export default function OurStoryPage() {
   return (
     <>
+      <JsonLd graph={graph} />
       <PageHero title="Our Story" lede="Three generations of panditai: Pandit Dhanrajh Senior, his son Pandit Munesh, who opened this free school, and his grandson Dr. Yudhishthir." image="/img/p/ashram-front.webp" imageAlt="The ashram seen from the road" position="20% 30%" />
       <section aria-labelledby="senior" className="bg-ivory py-24 md:py-32">
         <div className={`${wrapCls} grid gap-12 md:grid-cols-12 md:items-center`}>

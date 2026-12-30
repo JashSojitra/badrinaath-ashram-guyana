@@ -30,6 +30,8 @@ export const settings = {
 };
 
 export const SITE_URL = "https://www.badrinaath.com";
+/** Told to search engines in the sitemap. Change it after a real content update. */
+export const UPDATED = "2026-12-30";
 
 // The newsletter boxes stay hidden until the ashram has its own email list.
 // The "Ask the Ashram" chat window is off for now; set helpdesk to true to bring it back.
@@ -159,3 +161,27 @@ export const albums = [
   { id: "class", title: "Lessons at the Ashram", photos: ["class-blackboard", "class-pavilion", "class-evening", "class-mandir"] },
   { id: "family", title: "The Ashram Family", photos: ["group-gate", "group-flags", "certificates", "group-celebration", "ashram-front"] },
 ].map((a) => ({ ...a, photos: a.photos.map((p) => `/img/p/${p}.webp`) }));
+
+// Questions people search for. Each shows on its page and is given to Google and AI search tools word for word,
+// so keep answers short, complete on their own, and true.
+export const murtiFaqs = [
+  { q: "How tall is the Shiva murti at Badrinaath Ashram?", a: "The murti of Bhagwan Shiva, called Badrinaath Mahadev, is 50 ft tall. It stands at Badrinaath Ashram in Spring Garden, on the Essequibo Coast of Guyana." },
+  { q: "When was the murti inaugurated?", a: "On Wednesday, February 12, 2025, on Magh Purnima, followed by a Maha Shivapuran Yajna until February 16. Thousands of devotees came, and President Irfaan Ali of Guyana attended." },
+  { q: "Who built the murti?", a: "Pandit Munesh Dhanrajh led the project. The murti was made in sections by a team in India, reached Spring Garden in 2023, and was raised by local Essequibo contractors." },
+  { q: "Why are the murti's eyes closed?", a: "Pandit Munesh asked for the eyes to be closed, to give Bhagwan Shiva a serene expression." },
+  { q: "When can I visit?", a: "Any time. Darshan is open every day, all day and all night, and everyone is welcome." },
+];
+
+export const visitFaqs = [
+  { q: "Where is Badrinaath Ashram?", a: "In Spring Garden, on the Essequibo Coast of Guyana. The 50 ft Shiva murti stands on the grounds." },
+  { q: "What are the darshan hours?", a: "There are no set hours. Darshan is open every day, all day and all night." },
+  { q: "Do I need to tell anyone before I come?", a: "Not for darshan. If you would like to meet someone or see a class, message ahead on WhatsApp at +1 (647) 573-6574 or call +592 627 7612 in Guyana." },
+  { q: "Is Badrinaath Ashram connected to Brampton Triveni Mandir?", a: "Yes. Pandit Munesh Dhanrajh opened both: Badrinaath Ashram in Guyana and Brampton Triveni Mandir in Canada." },
+];
+
+/** News coverage of the inauguration, checked December 30, 2026. */
+export const press = [
+  { outlet: "Guyana Chronicle", title: "President Ali joins Hindu community to inaugurate Guyana's largest Shiva Murti", date: "2025-02-13", url: "https://guyanachronicle.com/2025/02/13/president-ali-joins-hindu-community-to-inaugurate-guyanas-largest-shiva-murti-at-badrinauth-ashram/" },
+  { outlet: "Stabroek News", title: "50-ft Shiva murti unveiled at Spring Garden", date: "2025-02-15", url: "https://www.stabroeknews.com/2025/02/15/news/guyana/50-ft-shiva-murti-unveiled-at-spring-garden/" },
+  { outlet: "Hinduism Today", title: "South America's Largest Lord Shiva Statue Installed at Badrinath Ashram, Guyana", date: "2025-02-14", url: "https://www.hinduismtoday.com/hpi/2025/02/14/south-americas-largest-lord-shiva-statue-installed-at-badrinath-ashram-guyana/" },
+];

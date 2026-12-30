@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { getWhatsOn } from "@/lib/content";
-import { SITE_URL as SITE } from "@/content/site";
+import { murtiFaqs, press, SITE_URL as SITE, visitFaqs } from "@/content/site";
 import { mandirKnowledge } from "@/lib/helpdesk-knowledge";
 
 
@@ -26,6 +26,12 @@ async function body() {
   ];
   return [
     mandirKnowledge(live),
+    "",
+    "## Questions people ask",
+    ...[...murtiFaqs, ...visitFaqs].map((f) => `- ${f.q} ${f.a}`),
+    "",
+    "## News coverage of the inauguration",
+    ...press.map((n) => `- ${n.outlet}, ${n.date}: [${n.title}](${n.url})`),
     "",
     "## Pages",
     ...pages.map(([t, p]) => `- [${t}](${SITE}${p})`),

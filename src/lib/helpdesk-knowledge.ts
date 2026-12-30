@@ -18,6 +18,7 @@ export function mandirKnowledge(live?: { events: WhatsOnItem[]; announcements: W
   return [
     `# ${settings.fullName}`,
     "A tuition-free school that trains pandits and musicians, and home of the 50 ft murti of Bhagwan Shiva.",
+    "Also written: Badrinaath Aashram, Badrinath Ashram, Badrinauth Ashram.",
     `Address: ${settings.address}`,
     `Darshan of Bhagwan Shiva: ${settings.darshan}.`,
     `Call or WhatsApp: ${settings.phone}. In Guyana: ${settings.localPhone}. Email: ${settings.email}`,

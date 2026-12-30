@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import EventsJsonLd from "@/components/seo/EventsJsonLd";
 import PageHero from "@/components/PageHero";
@@ -6,7 +6,12 @@ import { WhatsOnLive as WhatsOn } from "@/components/Live";
 import { HanumanBand } from "@/components/home/Bands";
 import { settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Events", alternates: { canonical: "/events" }, description: "Events at Badrinaath Ashram, Spring Garden, Essequibo Coast, including the Hanuman Jayanti Chalisa competition for mandirs." };
+export const metadata = pageMeta({
+  title: "Events and Hanuman Jayanti",
+  path: "/events",
+  description: "Events at Badrinaath Ashram, Spring Garden, Essequibo Coast, including the Hanuman Jayanti Chalisa competition for mandirs across Guyana.",
+  card: "events",
+});
 
 export default function EventsPage() {
   return (

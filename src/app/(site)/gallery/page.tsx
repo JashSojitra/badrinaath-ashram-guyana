@@ -1,11 +1,16 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import EventGallery from "@/components/EventGallery";
 import { getGalleryEvents } from "@/lib/facebook";
 import { wrapCls } from "@/lib/ui";
 import { settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Gallery", alternates: { canonical: "/gallery" }, description: "Photos of classes, pujas, celebrations and the 50 ft Shiva murti at Badrinaath Ashram, Guyana." };
+export const metadata = pageMeta({
+  title: "Photos of the Ashram and the Shiva Murti",
+  path: "/gallery",
+  description: "Photos of classes, pujas, celebrations and the 50 ft Shiva murti at Badrinaath Ashram, Guyana.",
+  card: "gallery",
+});
 
 export default async function GalleryPage() {
   const { events } = await getGalleryEvents();

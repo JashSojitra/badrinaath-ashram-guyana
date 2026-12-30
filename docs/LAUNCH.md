@@ -29,6 +29,16 @@ The public site works without any of these. They switch on the dashboard, the he
 
 The site treats `https://www.badrinaath.com` as its main address (`SITE_URL` in `src/content/site.ts`), the same as today, so make `www` the primary domain in Vercel.
 
+### Getting found on Google, on launch day
+
+1. Google Search Console: add `badrinaath.com` as a Domain property, verify it, and submit `https://www.badrinaath.com/sitemap.xml`.
+2. Bing Webmaster Tools: import the site from Search Console. Bing's index also feeds some AI assistants.
+3. Google Business Profile for the ashram (free): correct pin, photos, open 24 hours, website link. This matters most for "near me" and Maps.
+4. Put the website link in the ashram's Instagram bio. The Brampton site should link here too.
+5. Search for "Shiva murti Guyana" after two weeks and check the listing.
+
+The site is hidden from Google on its vercel.app address on purpose. That lifts by itself on the real domain.
+
 ## 3. Old addresses
 
 All 14 addresses in the old site's sitemap still work. Redirects are in `next.config.ts`.
@@ -50,5 +60,6 @@ All 14 addresses in the old site's sitemap still work. Redirects are in `next.co
 - How donations are given in Guyana. For now the page asks people to message the ashram.
 - Date of the next Hanuman Jayanti competition.
 - Daily aarti times, if they are fixed.
+- When the idea for the murti began: the timeline says 2017 (from the old site), but news stories quote Pandit Munesh saying 2012.
 - The exact map pin. Google Maps has no listing for the ashram (checked Dec 29, 2026), so directions go to the middle of Spring Garden village. Creating a free Google Business Profile fixes this for every visitor; then update `mapsUrl` and `mapEmbed` in `src/content/site.ts`.
 - The Guyana number +592 627 7612, taken from the 2026 Hanuman Jayanti flyer and the Brampton site.

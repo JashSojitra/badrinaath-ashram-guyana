@@ -38,9 +38,9 @@ export default function Footer() {
         <div className="md:col-span-5 lg:col-span-3">
           <h2 className={h}>Contact</h2>
           <ul className="mt-1.5 text-sm leading-relaxed">
-            <li><a href={settings.localPhoneHref} className="link-underline">{settings.localPhone}</a></li>
-            <li><a href={settings.phoneHref} className="link-underline">{settings.phone}</a></li>
-            <li><a href={`mailto:${settings.email}`} className="link-underline break-words">{settings.email.split("@")[0]}<wbr />@{settings.email.split("@")[1]}</a></li>
+            <li><a href={settings.localPhoneHref} className="link-underline inline-block py-0.5">{settings.localPhone}</a></li>
+            <li><a href={settings.phoneHref} className="link-underline inline-block py-0.5">{settings.phone}</a></li>
+            <li><a href={`mailto:${settings.email}`} className="link-underline inline-block py-0.5 break-words">{settings.email.split("@")[0]}<wbr />@{settings.email.split("@")[1]}</a></li>
           </ul>
         </div>
         <div className="col-span-2 flex gap-2.5 md:col-span-3 md:justify-end lg:col-span-1">

@@ -25,7 +25,7 @@ export default function Logo() {
         className="h-14 w-auto transition-transform duration-700 ease-[var(--ease-river)] group-hover:rotate-[20deg]"
       />
       <span className="font-logo leading-none">
-        <span className="block whitespace-nowrap text-[1.15rem] text-terra-deep sm:text-[1.35rem]">Badrinaath</span>
+        <span className="block whitespace-nowrap text-[1.15rem] text-terra-deep sm:text-[1.35rem]">Badrinaath</span>{" "}
         <span className="mt-1 block text-[0.8rem] text-[#b9540f] sm:text-[0.9rem]">Ashram</span>
       </span>
     </Link>
